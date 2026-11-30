@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "docs/figma-component-inventory.json (cached; no Figma fetch)",
-  "next": "Table",
+  "next": "Footer",
   "components": {
     "Dialog": {
       "status": "completed",
@@ -98,6 +98,14 @@
       "implementation": ["packages/ui-web/src/components/LogoAsset/LogoAsset.tsx", "packages/ui-web/src/components/LogoTile/LogoTile.tsx", "packages/ui-web/src/components/PartnerLogoGrid/PartnerLogoGrid.tsx", "packages/css/src/components/logo-asset.css", "packages/css/src/components/logo-tile.css", "packages/css/src/components/partner-logo-grid.css"],
       "codeConnect": ["code-connect/LogoAsset.figma.ts", "code-connect/LogoTile.figma.ts", "code-connect/PartnerLogoGrid.figma.ts"],
       "remaining": "Verified with npm run build, full npm run check (196 tests), ADS audit on source folders, and playground checks (tile 184x112, default luminosity/72% opacity vs hover original, grid wraps and centers). By user decision ('dummy logo ekle') the Akbank artwork is NOT downloaded: packages/ui-web/src/assets/partner-logo-placeholder.svg is a neutral placeholder and real logos are passed via src/logoSrc. Logo Tile hover treatment follows the Figma description (original logo, no blend/opacity); the Logo Tile variants were not fetched individually. Next is the Table group (Table, Table/Cell, Table/Empty, Table/Footer, Table/Header Cell, Table/Row, Header)."
+    },
+    "Table": {
+      "status": "completed",
+      "figma": ["2992:2895", "2988:2508", "2987:2505", "2989:2553", "2990:2669", "2991:218", "2996:3110"],
+      "cache": "docs/figma-component-inventory.json",
+      "implementation": ["packages/ui-web/src/components/Table/Table.tsx", "packages/ui-web/src/components/TableHeader/TableHeader.tsx", "packages/ui-web/src/components/TableHeaderCell/TableHeaderCell.tsx", "packages/ui-web/src/components/TableRow/TableRow.tsx", "packages/ui-web/src/components/TableCell/TableCell.tsx", "packages/ui-web/src/components/TableFooter/TableFooter.tsx", "packages/ui-web/src/components/TableEmpty/TableEmpty.tsx", "packages/ui-web/src/hooks/useTableHeaderSort.ts", "packages/css/src/components/table.css"],
+      "codeConnect": ["code-connect/Table.figma.ts", "code-connect/TableHeader.figma.ts", "code-connect/TableHeaderCell.figma.ts", "code-connect/TableRow.figma.ts", "code-connect/TableCell.figma.ts", "code-connect/TableFooter.figma.ts", "code-connect/TableEmpty.figma.ts"],
+      "remaining": "Whole Table page implemented as a composition family (Table container, TableHeader, TableHeaderCell, TableRow, TableCell, TableFooter, TableEmpty) on top of ADS Checkbox, Avatar, Tag, Button and Pagination; header sort cycling lives in useTableHeaderSort. Verified with npm run build, full npm run check (203 tests), ADS audit on source folders, and playground measurements/visual comparison with the Figma screenshot (header 56, row 64, footer 64, empty 320; selected/hover/disabled backgrounds). Notes: Table is a container (children), so Figma's State/Show Footer are expressed by composition; the Figma Header node is exported as TableHeader to avoid clashing with the Brand Header; table footer pagination items are made transparent inside .ads-table-footer to match Figma. Only Brand Footer and Brand Header remain (phase 6)."
     },
     "inventoryPending": {
       "status": "pending",

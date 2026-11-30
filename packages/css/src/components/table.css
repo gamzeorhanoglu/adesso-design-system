@@ -1,0 +1,236 @@
+.ads-table {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 1120px;
+  max-width: 100%;
+  overflow: hidden;
+  background: var(--ads-color-background-page);
+  border: var(--ads-layout-layout-stroke-weight-sm) solid var(--ads-component-color-table-border-default);
+}
+
+/* Header */
+.ads-table-header {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--layout-space-2xs);
+  width: 100%;
+  height: 56px;
+  padding: var(--layout-space-2xs) var(--layout-space-sm);
+  background: var(--ads-color-table-background-secondary);
+}
+
+.ads-table-header-cell {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  gap: var(--layout-space-2xs);
+  min-width: 1px;
+  height: 40px;
+  padding: var(--layout-space-2xs) var(--layout-space-xs);
+  color: var(--ads-component-color-table-text-default);
+  font-family: var(--ads-typography-text-body-sm-medium-font);
+  font-size: var(--ads-typography-text-body-sm-medium-size);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ads-table-header-cell.is-actions {
+  justify-content: center;
+  max-width: 140px;
+  text-align: center;
+}
+
+.ads-table-header-cell-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--layout-space-2xs);
+  min-width: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.ads-table-header-cell-button:focus-visible {
+  outline: var(--ads-layout-layout-stroke-weight-sm) solid var(--ads-component-color-table-icon-default);
+  outline-offset: var(--ads-layout-space-4xs);
+}
+
+.ads-table-header-cell .ads-icon {
+  color: var(--ads-component-color-table-icon-default);
+}
+
+/* Row */
+.ads-table-row {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--layout-space-2xs);
+  width: 100%;
+  height: 64px;
+  padding: 0 var(--layout-space-sm);
+  background: var(--ads-component-color-table-background-default);
+  border-bottom: var(--ads-layout-layout-stroke-weight-sm) solid var(--ads-component-color-table-border-default);
+}
+
+.ads-table-row.state-hover,
+.ads-table-row.state-default:hover {
+  background: var(--ads-color-table-background-hover);
+}
+
+.ads-table-row.state-selected {
+  background: var(--ads-component-color-table-background-selected);
+}
+
+.ads-table-row.state-disabled {
+  background: var(--ads-component-color-table-background-disabled);
+  opacity: 0.48;
+}
+
+/* Cell */
+.ads-table-cell {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  gap: var(--layout-space-2xs);
+  min-width: 1px;
+  height: var(--ads-layout-layout-scale-lg);
+  padding: var(--layout-space-2xs) var(--layout-space-xs);
+  color: var(--ads-component-color-table-text-default);
+  font-family: var(--ads-typography-text-body-sm-regular-font);
+  font-size: var(--ads-typography-text-body-sm-regular-size);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.ads-table-cell.type-checkbox {
+  flex: none;
+  justify-content: center;
+  width: var(--ads-layout-layout-scale-lg);
+  padding: 0;
+}
+
+.ads-table-cell.type-actions {
+  justify-content: flex-end;
+  max-width: 140px;
+}
+
+.ads-table-cell-value,
+.ads-table-cell-name,
+.ads-table-cell-supporting {
+  white-space: nowrap;
+}
+
+.ads-table-cell-identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ads-layout-space-4xs);
+  overflow: hidden;
+}
+
+.ads-table-cell-name {
+  font-weight: 500;
+}
+
+.ads-table-cell-supporting {
+  color: var(--ads-component-color-table-text-secondary);
+  font-size: var(--ads-typography-text-body-xs-regular-size);
+}
+
+/* Footer */
+.ads-table-footer {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--layout-space-sm);
+  width: 100%;
+  height: 64px;
+  padding: var(--layout-space-xs) var(--layout-space-sm);
+  color: var(--ads-component-color-table-text-default);
+  font-family: var(--ads-typography-text-body-sm-regular-font);
+  font-size: var(--ads-typography-text-body-sm-regular-size);
+  font-weight: 400;
+  line-height: 1.2;
+  background: var(--ads-color-table-background-secondary);
+}
+
+/* The footer sits on a tinted surface: page items and controls stay transparent
+   (Figma PaginationItem default has no fill); active and hover keep their fills. */
+.ads-table-footer .ads-pagination-item:not([data-state="active"]),
+.ads-table-footer .ads-pagination-controls {
+  background: transparent;
+}
+
+.ads-table-footer .ads-pagination-item:not([data-state="active"]):hover,
+.ads-table-footer .ads-pagination-controls:hover:not(:disabled) {
+  background: var(--ads-component-color-pagination-background-hover);
+}
+
+.ads-table-footer-summary,
+.ads-table-footer-total {
+  white-space: nowrap;
+}
+
+.ads-table-footer-total {
+  font-weight: 500;
+}
+
+/* Empty */
+.ads-table-empty {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--layout-space-2xs);
+  width: 100%;
+  height: 320px;
+  padding: var(--ads-primitives-size-48);
+  text-align: center;
+  background: var(--ads-component-color-table-background-default);
+}
+
+.ads-table-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ads-layout-layout-scale-lg);
+  height: var(--ads-layout-layout-scale-lg);
+  color: var(--ads-component-color-table-icon-default);
+  background: var(--color-background-tinted-primary);
+  border-radius: var(--ads-layout-layout-radius-full);
+}
+
+.ads-table-empty-title,
+.ads-table-empty-description {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.ads-table-empty-title {
+  color: var(--ads-component-color-table-text-default);
+  font-family: var(--ads-typography-text-heading-xs-font);
+  font-size: var(--ads-typography-text-heading-xs-size);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ads-table-empty-description {
+  color: var(--ads-component-color-table-text-secondary);
+  font-family: var(--ads-typography-text-body-sm-regular-font);
+  font-size: var(--ads-typography-text-body-sm-regular-size);
+  font-weight: 400;
+  line-height: 1.2;
+}

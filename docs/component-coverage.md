@@ -10,9 +10,9 @@ taramasıdır. İki `--` sayfası dosya ayıracıdır ve ürün komponenti içer
 - 2.222 varyant veya standalone öğe
 - 281 icon seti kodda hazır: 280 ADS ikonu + 10 varyantlı `Flag` component seti
 - İkonlar dışında 57 component seti
-- Kod kapsamındaki non-icon set: 51 (önceki kapsam + `Card-Content`, `Card-ExternalLink`, `Card-KPI`, `Card-News&Blog`, `Notification/List`, `Notification/Message`, `Messages` ve `Logo Tile`)
-- Eksik non-icon set: 6
-- Kod kapsamındaki standalone component: 30 (önceki kapsam + `tabgroup/primary`, `tabgroup/secondary`, `Card-Stats`, `notificationgroup`, `Desktop/Carousel`, `Mobile/Carousel`, `Logo Asset / Akbank` ve `Partner Logo Grid/6`)
+- Kod kapsamındaki non-icon set: 57 (önceki kapsam + `Card-Content`, `Card-ExternalLink`, `Card-KPI`, `Card-News&Blog`, `Notification/List`, `Notification/Message`, `Messages`, `Logo Tile` ve Table ailesi: `Table`, `Table/Cell`, `Table/Empty`, `Table/Footer`, `Table/Header Cell`, `Table/Row`)
+- Eksik non-icon set: 0
+- Kod kapsamındaki standalone component: 31 (önceki kapsam + `tabgroup/primary`, `tabgroup/secondary`, `Card-Stats`, `notificationgroup`, `Desktop/Carousel`, `Mobile/Carousel`, `Logo Asset / Akbank`, `Partner Logo Grid/6` ve Table `Header`)
 
 Button ailesindeki altı ayrı Figma seti tek `Button` React API'sine karşılık
 gelir. Input, Search ve TextArea form kontrolleri hazırdır.
@@ -46,7 +46,7 @@ gelir. Input, Search ve TextArea form kontrolleri hazırdır.
 | Stepper | 3 | 1 | 14 | 4 | 0 |
 | Switch | 3 | 1 | 16 | 4 | 0 |
 | Tab | 2 | 2 | 26 | 4 | 0 |
-| Table | 6 | 1 | 23 | 0 | 7 |
+| Table | 6 | 1 | 23 | 7 | 0 |
 | Tags | 2 | 0 | 30 | 2 | 0 |
 | Toasts | 1 | 0 | 8 | 1 | 0 |
 | Tooltip | 1 | 0 | 8 | 1 | 0 |
@@ -98,6 +98,14 @@ title, subtitle, ADS Secondary Button and the existing `CarouselControl`.
 `LogoAsset`, `LogoTile` (default/hover) and `PartnerLogoGrid`. By design decision the
 Akbank artwork is replaced by a neutral placeholder logo; real partner logos are
 supplied through `src` / `logoSrc`.
+
+The Table page is implemented as a composition family: `Table` (container),
+`TableHeader` + `TableHeaderCell` (sort default/ascending/descending/actions via
+`useTableHeaderSort`), `TableRow` (default/hover/selected/disabled, optional
+selection checkbox), `TableCell` (value, person, identity, status, tag, actions,
+checkbox; built from ADS Avatar, Tag, Button and Checkbox), `TableFooter`
+(pagination via ADS Pagination, or summary) and `TableEmpty` (no-results, no-items,
+error).
 
 `Card-ExternalLink` is implemented as `CardExternalLink` with default/hover
 states, editable title and description, and an optional ADS Secondary Button

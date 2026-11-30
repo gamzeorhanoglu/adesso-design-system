@@ -212,6 +212,13 @@ h2 {
   gap: var(--layout-space-md);
 }
 
+.table-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-space-md);
+  overflow-x: auto;
+}
+
 .card-content-showcase {
   display: flex;
   align-items: flex-start;

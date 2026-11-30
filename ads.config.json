@@ -9,14 +9,14 @@
       "componentSetCount": 337,
       "standaloneComponentCount": 37,
       "implementedIconSetCount": 281,
-      "implementedNonIconSetCount": 51,
-      "missingNonIconSetCount": 6,
-      "implementedStandaloneComponentCount": 30
+      "implementedNonIconSetCount": 57,
+      "missingNonIconSetCount": 0,
+      "implementedStandaloneComponentCount": 31
     },
     "codeConnect": {
       "config": "figma.config.json",
       "label": "React",
-      "parserlessTemplateCount": 361,
+      "parserlessTemplateCount": 368,
       "iconMappingCount": 280,
       "buttonTemplate": "code-connect/Button.figma.ts",
       "inputTemplate": "code-connect/Input.figma.ts",
@@ -76,6 +76,13 @@
       , "logoAssetTemplate": "code-connect/LogoAsset.figma.ts"
       , "logoTileTemplate": "code-connect/LogoTile.figma.ts"
       , "partnerLogoGridTemplate": "code-connect/PartnerLogoGrid.figma.ts"
+      , "tableTemplate": "code-connect/Table.figma.ts"
+      , "tableHeaderTemplate": "code-connect/TableHeader.figma.ts"
+      , "tableHeaderCellTemplate": "code-connect/TableHeaderCell.figma.ts"
+      , "tableCellTemplate": "code-connect/TableCell.figma.ts"
+      , "tableRowTemplate": "code-connect/TableRow.figma.ts"
+      , "tableFooterTemplate": "code-connect/TableFooter.figma.ts"
+      , "tableEmptyTemplate": "code-connect/TableEmpty.figma.ts"
     },
     "variables": {
       "manifest": "packages/tokens/src/figma.tokens.json",
@@ -443,6 +450,80 @@
           "Tiles": "children (LogoTile)"
         },
         "primitives": ["LogoTile"]
+      },
+      "table": {
+        "componentSetNodeId": "2992:2895",
+        "code": "packages/ui-web/src/components/Table/Table.tsx",
+        "codeConnect": "code-connect/Table.figma.ts",
+        "states": ["default", "empty"],
+        "properties": {
+          "State": ["default", "empty"],
+          "Show Footer": "boolean"
+        },
+        "primitives": ["TableHeader", "TableRow", "TableFooter", "TableEmpty"]
+      },
+      "tableHeader": {
+        "componentNodeId": "2988:2508",
+        "code": "packages/ui-web/src/components/TableHeader/TableHeader.tsx",
+        "codeConnect": "code-connect/TableHeader.figma.ts",
+        "properties": {
+          "Selectable": "boolean"
+        },
+        "primitives": ["Checkbox", "TableHeaderCell"]
+      },
+      "tableHeaderCell": {
+        "componentSetNodeId": "2987:2505",
+        "code": "packages/ui-web/src/components/TableHeaderCell/TableHeaderCell.tsx",
+        "codeConnect": "code-connect/TableHeaderCell.figma.ts",
+        "states": ["default", "ascending", "descending", "actions"],
+        "properties": {
+          "Sort": ["default", "ascending", "descending", "actions"],
+          "Label": "string"
+        },
+        "primitives": [],
+        "hooks": ["useTableHeaderSort"]
+      },
+      "tableCell": {
+        "componentSetNodeId": "2989:2553",
+        "code": "packages/ui-web/src/components/TableCell/TableCell.tsx",
+        "codeConnect": "code-connect/TableCell.figma.ts",
+        "types": ["value", "person", "identity", "status", "tag", "actions", "checkbox"],
+        "properties": {
+          "Type": ["value", "person", "identity", "status", "tag", "actions", "checkbox"]
+        },
+        "primitives": ["Avatar", "Button", "Checkbox", "Tag"]
+      },
+      "tableRow": {
+        "componentSetNodeId": "2990:2669",
+        "code": "packages/ui-web/src/components/TableRow/TableRow.tsx",
+        "codeConnect": "code-connect/TableRow.figma.ts",
+        "states": ["default", "hover", "selected", "disabled"],
+        "properties": {
+          "State": ["default", "hover", "selected", "disabled"],
+          "Selectable": "boolean"
+        },
+        "primitives": ["TableCell"]
+      },
+      "tableFooter": {
+        "componentSetNodeId": "2991:218",
+        "code": "packages/ui-web/src/components/TableFooter/TableFooter.tsx",
+        "codeConnect": "code-connect/TableFooter.figma.ts",
+        "types": ["pagination", "summary"],
+        "properties": {
+          "Type": ["pagination", "summary"],
+          "Summary": "string"
+        },
+        "primitives": ["Pagination"]
+      },
+      "tableEmpty": {
+        "componentSetNodeId": "2996:3110",
+        "code": "packages/ui-web/src/components/TableEmpty/TableEmpty.tsx",
+        "codeConnect": "code-connect/TableEmpty.figma.ts",
+        "types": ["no-results", "no-items", "error"],
+        "properties": {
+          "Type": ["no-results", "no-items", "error"]
+        },
+        "primitives": []
       },
       "chip": {
         "componentSetNodeId": "2334:6047",

@@ -57,7 +57,14 @@ import {
   ToastMessage,
   Carousel,
   LogoTile,
-  PartnerLogoGrid
+  PartnerLogoGrid,
+  Table,
+  TableHeader,
+  TableHeaderCell,
+  TableRow,
+  TableCell,
+  TableFooter,
+  TableEmpty
 } from "@ads/ui-web";
 
 export function App() {
@@ -739,6 +746,59 @@ export function App() {
             <LogoTile alt={`Partner logo ${index + 1}`} key={index} />
           ))}
         </PartnerLogoGrid>
+      </section>
+
+      <section aria-labelledby="table-title">
+        <h2 id="table-title">Table</h2>
+        <div className="table-showcase">
+          <Table aria-label="Records">
+            <TableHeader>
+              <TableHeaderCell defaultSort="ascending" label="Lorem Ipsum" />
+              <TableHeaderCell label="Lorem Ipsum" />
+              <TableHeaderCell label="Lorem Ipsum" />
+              <TableHeaderCell label="Lorem Ipsum" />
+              <TableHeaderCell label="Lorem Ipsum" />
+              <TableHeaderCell sort="actions" />
+            </TableHeader>
+            {([
+              ["default", false],
+              ["default", false],
+              ["hover", false],
+              ["default", true],
+              ["default", false],
+              ["default", false]
+            ] as const).map(([state, selected], index) => (
+              <TableRow
+                disabled={index === 5}
+                key={index}
+                selected={selected}
+                state={state}
+              >
+                <TableCell name="John Doe" type="person" />
+                <TableCell name="John Doe" supportingText="Product Designer" type="identity" />
+                <TableCell type="status" />
+                <TableCell type="tag" />
+                <TableCell type="value" />
+                <TableCell type="actions" />
+              </TableRow>
+            ))}
+            <TableFooter />
+          </Table>
+          <Table aria-label="No records">
+            <TableHeader>
+              <TableHeaderCell label="Lorem Ipsum" sort="ascending" />
+              <TableHeaderCell label="Lorem Ipsum" />
+              <TableHeaderCell sort="actions" />
+            </TableHeader>
+            <TableEmpty />
+            <TableFooter pageCount={1} summary="1–10 of 0 records" />
+          </Table>
+          <Table aria-label="Summary">
+            <TableEmpty type="no-items" />
+            <TableEmpty type="error" />
+            <TableFooter type="summary" />
+          </Table>
+        </div>
       </section>
 
       <section aria-labelledby="feedback-primitives-title">
