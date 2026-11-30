@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "docs/figma-component-inventory.json (cached; no Figma fetch)",
-  "next": "Footer",
+  "next": null,
   "components": {
     "Dialog": {
       "status": "completed",
@@ -108,9 +108,9 @@
       "remaining": "Whole Table page implemented as a composition family (Table container, TableHeader, TableHeaderCell, TableRow, TableCell, TableFooter, TableEmpty) on top of ADS Checkbox, Avatar, Tag, Button and Pagination; header sort cycling lives in useTableHeaderSort. Verified with npm run build, full npm run check (203 tests), ADS audit on source folders, and playground measurements/visual comparison with the Figma screenshot (header 56, row 64, footer 64, empty 320; selected/hover/disabled backgrounds). Notes: Table is a container (children), so Figma's State/Show Footer are expressed by composition; the Figma Header node is exported as TableHeader to avoid clashing with the Brand Header; table footer pagination items are made transparent inside .ads-table-footer to match Figma. Only Brand Footer and Brand Header remain (phase 6)."
     },
     "inventoryPending": {
-      "status": "pending",
+      "status": "completed",
       "source": "docs/figma-component-inventory.json",
-      "remaining": "Process inventory items with status=missing by phase after Dialog; keep item-level status in inventory."
+      "remaining": "None. All required components are implemented. Brand Footer (134:735) and Brand Header (3192:10) are intentionally not implemented: by user decision they only exist for the Figma file structure, so their inventory status stays 'missing' on purpose."
     }
   },
   "policy": "Use cached inventory; inspect only tracked incomplete items. Update this file after each implementation."
