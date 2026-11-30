@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "docs/figma-component-inventory.json (cached; no Figma fetch)",
-  "next": "Logo Asset / Akbank",
+  "next": "Table",
   "components": {
     "Dialog": {
       "status": "completed",
@@ -90,6 +90,14 @@
       "implementation": ["packages/ui-web/src/components/Carousel/Carousel.tsx", "packages/css/src/components/carousel.css"],
       "codeConnect": ["code-connect/Carousel.figma.ts", "code-connect/CarouselMobile.figma.ts"],
       "remaining": "Desktop/Carousel and Mobile/Carousel implemented as one Carousel with a device prop. Verified with npm run build, full npm run check (192 tests), ADS audit on source folders, and playground size/typography check against Figma (1440x720, 393x720). The Figma sample slide image (one 2560x1440 JPEG used by both devices, ~582 KB, downloaded with user approval) is bundled as packages/ui-web/src/assets/carousel-image-1.jpeg and is the default imageSrc; mobile uses object-position 85% to match the Figma crop. Next is the Partner Logo Grid group (Logo Asset / Akbank, Logo Tile, Partner Logo Grid/6)."
+    },
+    "Partner Logo Grid": {
+      "status": "completed",
+      "figma": ["2947:37", "2948:36", "2948:2420"],
+      "cache": "docs/figma-component-inventory.json",
+      "implementation": ["packages/ui-web/src/components/LogoAsset/LogoAsset.tsx", "packages/ui-web/src/components/LogoTile/LogoTile.tsx", "packages/ui-web/src/components/PartnerLogoGrid/PartnerLogoGrid.tsx", "packages/css/src/components/logo-asset.css", "packages/css/src/components/logo-tile.css", "packages/css/src/components/partner-logo-grid.css"],
+      "codeConnect": ["code-connect/LogoAsset.figma.ts", "code-connect/LogoTile.figma.ts", "code-connect/PartnerLogoGrid.figma.ts"],
+      "remaining": "Verified with npm run build, full npm run check (196 tests), ADS audit on source folders, and playground checks (tile 184x112, default luminosity/72% opacity vs hover original, grid wraps and centers). By user decision ('dummy logo ekle') the Akbank artwork is NOT downloaded: packages/ui-web/src/assets/partner-logo-placeholder.svg is a neutral placeholder and real logos are passed via src/logoSrc. Logo Tile hover treatment follows the Figma description (original logo, no blend/opacity); the Logo Tile variants were not fetched individually. Next is the Table group (Table, Table/Cell, Table/Empty, Table/Footer, Table/Header Cell, Table/Row, Header)."
     },
     "inventoryPending": {
       "status": "pending",

@@ -62,6 +62,9 @@ const requiredSelectors = [
   ".ads-toast-message-row",
   ".ads-carousel",
   ".ads-carousel-content",
+  ".ads-logo-asset",
+  ".ads-logo-tile",
+  ".ads-partner-logo-grid",
   ".ads-chip",
   ".ads-chip-group",
   ".ads-breadcrumb",
@@ -110,7 +113,7 @@ const requiredSelectors = [
   ".ads-progress-bar"
 ];
 
-const [tokens, icon, button, buttonGroupStyles, input, selection, switchStyles, groupStyles, avatarStyles, tagStyles, tooltipStyles, progressBarStyles, dialogStyles, cardStyles, externalLinkStyles, kpiStyles, newsBlogStyles, statsStyles, notificationListStyles, notificationMessageStyles, notificationGroupStyles, toastMessageStyles, carouselStyles, config, figmaManifest, generatedCss, generatedIconIndex, figmaConfig, buttonTemplate, inputTemplate, checkboxTemplate, radioButtonTemplate, desktopSwitchTemplate, mobileSwitchTemplate, selectionItemTemplate, selectionGroupTemplate, switchGroupTemplate, avatarTemplate, tagSoftTemplate, tagSolidTemplate, tooltipTemplate, progressBarTemplate, componentInventory] = await Promise.all([
+const [tokens, icon, button, buttonGroupStyles, input, selection, switchStyles, groupStyles, avatarStyles, tagStyles, tooltipStyles, progressBarStyles, dialogStyles, cardStyles, externalLinkStyles, kpiStyles, newsBlogStyles, statsStyles, notificationListStyles, notificationMessageStyles, notificationGroupStyles, toastMessageStyles, carouselStyles, logoAssetStyles, logoTileStyles, partnerLogoGridStyles, config, figmaManifest, generatedCss, generatedIconIndex, figmaConfig, buttonTemplate, inputTemplate, checkboxTemplate, radioButtonTemplate, desktopSwitchTemplate, mobileSwitchTemplate, selectionItemTemplate, selectionGroupTemplate, switchGroupTemplate, avatarTemplate, tagSoftTemplate, tagSolidTemplate, tooltipTemplate, progressBarTemplate, componentInventory] = await Promise.all([
   readFile(new URL("../packages/tokens/src/index.css", import.meta.url), "utf8"),
   readFile(new URL("../packages/css/src/components/icon.css", import.meta.url), "utf8"),
   readFile(new URL("../packages/css/src/components/button.css", import.meta.url), "utf8"),
@@ -134,6 +137,9 @@ const [tokens, icon, button, buttonGroupStyles, input, selection, switchStyles, 
   readFile(new URL("../packages/css/src/components/notification-group.css", import.meta.url), "utf8"),
   readFile(new URL("../packages/css/src/components/toast-message.css", import.meta.url), "utf8"),
   readFile(new URL("../packages/css/src/components/carousel.css", import.meta.url), "utf8"),
+  readFile(new URL("../packages/css/src/components/logo-asset.css", import.meta.url), "utf8"),
+  readFile(new URL("../packages/css/src/components/logo-tile.css", import.meta.url), "utf8"),
+  readFile(new URL("../packages/css/src/components/partner-logo-grid.css", import.meta.url), "utf8"),
   readFile(new URL("../ads.config.json", import.meta.url), "utf8"),
   readFile(new URL("../packages/tokens/src/figma.tokens.json", import.meta.url), "utf8"),
   readFile(new URL("../packages/tokens/src/generated/figma.css", import.meta.url), "utf8"),
@@ -179,7 +185,7 @@ const paginationStyles = await readFile(new URL("../packages/css/src/components/
 const sidebarStyles = await readFile(new URL("../packages/css/src/components/sidebar.css", import.meta.url), "utf8");
 const stepperStyles = await readFile(new URL("../packages/css/src/components/stepper.css", import.meta.url), "utf8");
 const tabStyles = await readFile(new URL("../packages/css/src/components/tab.css", import.meta.url), "utf8");
-const styles = `${icon}\n${button}\n${buttonGroupStyles}\n${flagStyles}\n${listItemStyles}\n${input}\n${searchInputStyles}\n${textAreaStyles}\n${dropdownListStyles}\n${dropdownStyles}\n${languageStyles}\n${calendarItemStyles}\n${calendarStyles}\n${datePickerStyles}\n${dialogStyles}\n${cardStyles}\n${externalLinkStyles}\n${kpiStyles}\n${newsBlogStyles}\n${statsStyles}\n${notificationListStyles}\n${notificationMessageStyles}\n${notificationGroupStyles}\n${toastMessageStyles}\n${carouselStyles}\n${chipStyles}\n${breadcrumbStyles}\n${carouselControlStyles}\n${navigationItemStyles}\n${logoStyles}\n${footerStyles}\n${accordionStyles}\n${navigationGroupStyles}\n${topNavigationStyles}\n${paginationStyles}\n${sidebarStyles}\n${stepperStyles}\n${tabStyles}\n${selection}\n${switchStyles}\n${groupStyles}\n${avatarStyles}\n${tagStyles}\n${tooltipStyles}\n${progressBarStyles}`;
+const styles = `${icon}\n${button}\n${buttonGroupStyles}\n${flagStyles}\n${listItemStyles}\n${input}\n${searchInputStyles}\n${textAreaStyles}\n${dropdownListStyles}\n${dropdownStyles}\n${languageStyles}\n${calendarItemStyles}\n${calendarStyles}\n${datePickerStyles}\n${dialogStyles}\n${cardStyles}\n${externalLinkStyles}\n${kpiStyles}\n${newsBlogStyles}\n${statsStyles}\n${notificationListStyles}\n${notificationMessageStyles}\n${notificationGroupStyles}\n${toastMessageStyles}\n${carouselStyles}\n${logoAssetStyles}\n${logoTileStyles}\n${partnerLogoGridStyles}\n${chipStyles}\n${breadcrumbStyles}\n${carouselControlStyles}\n${navigationItemStyles}\n${logoStyles}\n${footerStyles}\n${accordionStyles}\n${navigationGroupStyles}\n${topNavigationStyles}\n${paginationStyles}\n${sidebarStyles}\n${stepperStyles}\n${tabStyles}\n${selection}\n${switchStyles}\n${groupStyles}\n${avatarStyles}\n${tagStyles}\n${tooltipStyles}\n${progressBarStyles}`;
 const errors = [];
 
 for (const token of requiredTokens) {
@@ -246,8 +252,8 @@ if (
 ) {
   errors.push("figma.config.json must target the parserless ADS React templates.");
 }
-if (parsedConfig.figma.codeConnect?.parserlessTemplateCount !== 358) {
-  errors.push("ads.config.json must record 358 parserless Code Connect templates.");
+if (parsedConfig.figma.codeConnect?.parserlessTemplateCount !== 361) {
+  errors.push("ads.config.json must record 361 parserless Code Connect templates.");
 }
 if (!buttonTemplate.includes("figma.code") || buttonTemplate.includes("figma.connect(")) {
   errors.push("Button Code Connect must use a parserless figma.code template.");
@@ -256,17 +262,17 @@ if (
   parsedComponentInventory.summary?.componentSetCount !== 337 ||
   parsedComponentInventory.summary?.standaloneComponentCount !== 37 ||
   parsedComponentInventory.summary?.implementedIconSetCount !== 281 ||
-  parsedComponentInventory.summary?.implementedStandaloneComponentCount !== 28 ||
-  parsedComponentInventory.summary?.implementedNonIconSetCount !== 50 ||
-  parsedComponentInventory.summary?.missingNonIconSetCount !== 7
+  parsedComponentInventory.summary?.implementedStandaloneComponentCount !== 30 ||
+  parsedComponentInventory.summary?.implementedNonIconSetCount !== 51 ||
+  parsedComponentInventory.summary?.missingNonIconSetCount !== 6
 ) {
   errors.push("Figma component inventory counts are incomplete or stale.");
 }
 if (
   parsedConfig.figma.inventory?.componentSetCount !== 337 ||
   parsedConfig.figma.inventory?.implementedIconSetCount !== 281 ||
-  parsedConfig.figma.inventory?.implementedNonIconSetCount !== 50 ||
-  parsedConfig.figma.inventory?.missingNonIconSetCount !== 7
+  parsedConfig.figma.inventory?.implementedNonIconSetCount !== 51 ||
+  parsedConfig.figma.inventory?.missingNonIconSetCount !== 6
 ) {
   errors.push("ads.config.json must record the ADS component coverage counts.");
 }
@@ -327,6 +333,9 @@ const additionalButtonTemplateContracts = [
   ["ToastMessage", "ToastMessage.figma.ts", "ads-toast-message"],
   ["Carousel", "Carousel.figma.ts", "ads-carousel"],
   ["CarouselMobile", "CarouselMobile.figma.ts", "ads-carousel-mobile"],
+  ["LogoAsset", "LogoAsset.figma.ts", "ads-logo-asset"],
+  ["LogoTile", "LogoTile.figma.ts", "ads-logo-tile"],
+  ["PartnerLogoGrid", "PartnerLogoGrid.figma.ts", "ads-partner-logo-grid"],
   ["Chip", "Chip.figma.ts", "ads-chip"],
   ["ChipGroup", "ChipGroup.figma.ts", "ads-chip-group"],
   ["Breadcrumb", "Breadcrumb.figma.ts", "ads-breadcrumb"],

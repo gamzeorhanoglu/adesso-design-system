@@ -55,7 +55,9 @@ import {
   NotificationGroup,
   NotificationGroupHeading,
   ToastMessage,
-  Carousel
+  Carousel,
+  LogoTile,
+  PartnerLogoGrid
 } from "@ads/ui-web";
 
 export function App() {
@@ -724,6 +726,19 @@ export function App() {
           <Carousel />
           <Carousel device="mobile" />
         </div>
+      </section>
+
+      <section aria-labelledby="partner-logo-grid-title">
+        <h2 id="partner-logo-grid-title">Partner Logo Grid</h2>
+        <div className="card-content-showcase">
+          <LogoTile alt="Partner logo" />
+          <LogoTile alt="Partner logo" state="hover" />
+        </div>
+        <PartnerLogoGrid>
+          {Array.from({ length: 11 }, (_, index) => (
+            <LogoTile alt={`Partner logo ${index + 1}`} key={index} />
+          ))}
+        </PartnerLogoGrid>
       </section>
 
       <section aria-labelledby="feedback-primitives-title">

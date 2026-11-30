@@ -9,14 +9,14 @@
       "componentSetCount": 337,
       "standaloneComponentCount": 37,
       "implementedIconSetCount": 281,
-      "implementedNonIconSetCount": 50,
-      "missingNonIconSetCount": 7,
-      "implementedStandaloneComponentCount": 28
+      "implementedNonIconSetCount": 51,
+      "missingNonIconSetCount": 6,
+      "implementedStandaloneComponentCount": 30
     },
     "codeConnect": {
       "config": "figma.config.json",
       "label": "React",
-      "parserlessTemplateCount": 358,
+      "parserlessTemplateCount": 361,
       "iconMappingCount": 280,
       "buttonTemplate": "code-connect/Button.figma.ts",
       "inputTemplate": "code-connect/Input.figma.ts",
@@ -73,6 +73,9 @@
       , "toastMessageTemplate": "code-connect/ToastMessage.figma.ts"
       , "carouselTemplate": "code-connect/Carousel.figma.ts"
       , "carouselMobileTemplate": "code-connect/CarouselMobile.figma.ts"
+      , "logoAssetTemplate": "code-connect/LogoAsset.figma.ts"
+      , "logoTileTemplate": "code-connect/LogoTile.figma.ts"
+      , "partnerLogoGridTemplate": "code-connect/PartnerLogoGrid.figma.ts"
     },
     "variables": {
       "manifest": "packages/tokens/src/figma.tokens.json",
@@ -410,6 +413,36 @@
           "Show Button": "boolean"
         },
         "primitives": ["Button", "CarouselControl"]
+      },
+      "logoAsset": {
+        "componentNodeId": "2947:37",
+        "code": "packages/ui-web/src/components/LogoAsset/LogoAsset.tsx",
+        "codeConnect": "code-connect/LogoAsset.figma.ts",
+        "properties": {
+          "Logo": "instance-swap (src, alt)"
+        },
+        "primitives": [],
+        "note": "Figma 'Logo Asset / Akbank' is represented by a neutral placeholder logo (partner-logo-placeholder.svg) by design decision; real partner artwork is supplied through src."
+      },
+      "logoTile": {
+        "componentSetNodeId": "2948:36",
+        "code": "packages/ui-web/src/components/LogoTile/LogoTile.tsx",
+        "codeConnect": "code-connect/LogoTile.figma.ts",
+        "states": ["default", "hover"],
+        "properties": {
+          "State": ["default", "hover"],
+          "Logo": "instance-swap (logoSrc, alt)"
+        },
+        "primitives": ["LogoAsset"]
+      },
+      "partnerLogoGrid": {
+        "componentNodeId": "2948:2420",
+        "code": "packages/ui-web/src/components/PartnerLogoGrid/PartnerLogoGrid.tsx",
+        "codeConnect": "code-connect/PartnerLogoGrid.figma.ts",
+        "properties": {
+          "Tiles": "children (LogoTile)"
+        },
+        "primitives": ["LogoTile"]
       },
       "chip": {
         "componentSetNodeId": "2334:6047",

@@ -10,9 +10,9 @@ taramasıdır. İki `--` sayfası dosya ayıracıdır ve ürün komponenti içer
 - 2.222 varyant veya standalone öğe
 - 281 icon seti kodda hazır: 280 ADS ikonu + 10 varyantlı `Flag` component seti
 - İkonlar dışında 57 component seti
-- Kod kapsamındaki non-icon set: 50 (önceki kapsam + `Card-Content`, `Card-ExternalLink`, `Card-KPI`, `Card-News&Blog`, `Notification/List`, `Notification/Message` ve `Messages`)
-- Eksik non-icon set: 7
-- Kod kapsamındaki standalone component: 28 (önceki kapsam + `tabgroup/primary`, `tabgroup/secondary`, `Card-Stats`, `notificationgroup`, `Desktop/Carousel` ve `Mobile/Carousel`)
+- Kod kapsamındaki non-icon set: 51 (önceki kapsam + `Card-Content`, `Card-ExternalLink`, `Card-KPI`, `Card-News&Blog`, `Notification/List`, `Notification/Message`, `Messages` ve `Logo Tile`)
+- Eksik non-icon set: 6
+- Kod kapsamındaki standalone component: 30 (önceki kapsam + `tabgroup/primary`, `tabgroup/secondary`, `Card-Stats`, `notificationgroup`, `Desktop/Carousel`, `Mobile/Carousel`, `Logo Asset / Akbank` ve `Partner Logo Grid/6`)
 
 Button ailesindeki altı ayrı Figma seti tek `Button` React API'sine karşılık
 gelir. Input, Search ve TextArea form kontrolleri hazırdır.
@@ -39,7 +39,7 @@ gelir. Input, Search ve TextArea form kontrolleri hazırdır.
 | Navigation | 2 | 8 | 17 | 10 | 0 |
 | Notification | 2 | 1 | 13 | 3 | 0 |
 | Pagination | 2 | 1 | 11 | 3 | 0 |
-| Partner Logo Grid | 1 | 2 | 4 | 0 | 3 |
+| Partner Logo Grid | 1 | 2 | 4 | 3 | 0 |
 | Progress Bar | 1 | 0 | 15 | 1 | 0 |
 | Selection | 2 | 2 | 16 | 4 | 0 |
 | Sidebar | 3 | 0 | 18 | 3 | 0 |
@@ -93,6 +93,11 @@ action, plus a dismiss control.
 `Desktop/Carousel` and `Mobile/Carousel` are implemented as one `Carousel` with a
 `device` prop: a full-bleed slide (image via `imageSrc`, accent gradient overlay),
 title, subtitle, ADS Secondary Button and the existing `CarouselControl`.
+
+`Logo Asset / Akbank`, `Logo Tile` and `Partner Logo Grid/6` are implemented as
+`LogoAsset`, `LogoTile` (default/hover) and `PartnerLogoGrid`. By design decision the
+Akbank artwork is replaced by a neutral placeholder logo; real partner logos are
+supplied through `src` / `logoSrc`.
 
 `Card-ExternalLink` is implemented as `CardExternalLink` with default/hover
 states, editable title and description, and an optional ADS Secondary Button

@@ -1,0 +1,22 @@
+.ads-logo-tile {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 184px;
+  height: 112px;
+  padding: var(--layout-space-md);
+  overflow: hidden;
+}
+
+.ads-logo-tile .ads-logo-asset {
+  mix-blend-mode: luminosity;
+  opacity: 0.72;
+}
+
+.ads-logo-tile.state-hover .ads-logo-asset,
+.ads-logo-tile:hover .ads-logo-asset {
+  mix-blend-mode: normal;
+  opacity: 1;
+}

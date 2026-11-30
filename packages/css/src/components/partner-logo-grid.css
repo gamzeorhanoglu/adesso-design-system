@@ -1,0 +1,11 @@
+.ads-partner-logo-grid {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--layout-space-sm);
+  width: 1312px;
+  max-width: 100%;
+}

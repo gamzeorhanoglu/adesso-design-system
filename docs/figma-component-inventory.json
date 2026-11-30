@@ -23,11 +23,11 @@
     "variantOrComponentCount": 2222,
     "iconComponentSetCount": 281,
     "implementedIconSetCount": 281,
-    "implementedStandaloneComponentCount": 28,
+    "implementedStandaloneComponentCount": 30,
     "nonIconInventoryItemCount": 96,
     "nonIconComponentSetCount": 57,
-    "implementedNonIconSetCount": 50,
-    "missingNonIconSetCount": 7
+    "implementedNonIconSetCount": 51,
+    "missingNonIconSetCount": 6
   },
   "iconFamily": {
     "pageId": "2020:844",
@@ -708,9 +708,9 @@
       "name": "Logo Asset / Akbank",
       "nodeType": "COMPONENT",
       "variantCount": 1,
-      "status": "missing",
+      "status": "implemented-connected",
       "phase": 5,
-      "target": null
+      "target": "packages/ui-web/src/components/LogoAsset/LogoAsset.tsx"
     },
     {
       "page": "Partner Logo Grid",
@@ -719,9 +719,9 @@
       "name": "Logo Tile",
       "nodeType": "COMPONENT_SET",
       "variantCount": 2,
-      "status": "missing",
+      "status": "implemented-connected",
       "phase": 5,
-      "target": null
+      "target": "packages/ui-web/src/components/LogoTile/LogoTile.tsx"
     },
     {
       "page": "Partner Logo Grid",
@@ -730,9 +730,9 @@
       "name": "Partner Logo Grid/6",
       "nodeType": "COMPONENT",
       "variantCount": 1,
-      "status": "missing",
+      "status": "implemented-connected",
       "phase": 5,
-      "target": null
+      "target": "packages/ui-web/src/components/PartnerLogoGrid/PartnerLogoGrid.tsx"
     },
     {
       "page": "Progress Bar",
