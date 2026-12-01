@@ -5,12 +5,12 @@ taramasıdır. İki `--` sayfası dosya ayıracıdır ve ürün komponenti içer
 
 ## Özet
 
-- 337 component seti
-- 37 standalone component
-- 2.222 varyant veya standalone öğe
+- 341 component seti
+- 38 standalone component
+- 2.263 varyant veya standalone öğe
 - 281 icon seti kodda hazır: 280 ADS ikonu + 10 varyantlı `Flag` component seti
-- İkonlar dışında 57 component seti
-- Kod kapsamındaki non-icon set: 57 (önceki kapsam + `Card-Content`, `Card-ExternalLink`, `Card-KPI`, `Card-News&Blog`, `Notification/List`, `Notification/Message`, `Messages`, `Logo Tile` ve Table ailesi: `Table`, `Table/Cell`, `Table/Empty`, `Table/Footer`, `Table/Header Cell`, `Table/Row`)
+- İkonlar dışında 61 component seti
+- Kod kapsamındaki non-icon set: 61 (önceki kapsam + layout primitive'leri `Section`, `Container`, `Stack`, `Grid`, `Card-Content`, `Card-ExternalLink`, `Card-KPI`, `Card-News&Blog`, `Notification/List`, `Notification/Message`, `Messages`, `Logo Tile` ve Table ailesi: `Table`, `Table/Cell`, `Table/Empty`, `Table/Footer`, `Table/Header Cell`, `Table/Row`)
 - Eksik non-icon set: 0
 - Kod kapsamındaki standalone component: 31 (önceki kapsam + `tabgroup/primary`, `tabgroup/secondary`, `Card-Stats`, `notificationgroup`, `Desktop/Carousel`, `Mobile/Carousel`, `Logo Asset / Akbank`, `Partner Logo Grid/6` ve Table `Header`)
 
@@ -98,6 +98,13 @@ title, subtitle, ADS Secondary Button and the existing `CarouselControl`.
 `LogoAsset`, `LogoTile` (default/hover) and `PartnerLogoGrid`. By design decision the
 Akbank artwork is replaced by a neutral placeholder logo; real partner logos are
 supplied through `src` / `logoSrc`.
+
+The Layout page adds four layout primitives built only from existing semantic
+tokens: `Section` (Surface base/surface/raised/inset, Spacing sm-xl), `Container`
+(Device desktop/mobile horizontal padding, no maximum width), `Stack` (Direction,
+Gap xs-xl) and `Grid` (Columns 1-4, Gap sm-lg). `Slot` is a documentation-only
+placeholder and has no code component. No new tokens were introduced; surfaces map to
+`--ads-color-background-page/surface/raised/inset` and spacing to `layout/scale`.
 
 The Table page is implemented as a composition family: `Table` (container),
 `TableHeader` + `TableHeaderCell` (sort default/ascending/descending/actions via

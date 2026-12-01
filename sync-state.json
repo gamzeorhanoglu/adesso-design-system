@@ -107,6 +107,14 @@
       "codeConnect": ["code-connect/Table.figma.ts", "code-connect/TableHeader.figma.ts", "code-connect/TableHeaderCell.figma.ts", "code-connect/TableRow.figma.ts", "code-connect/TableCell.figma.ts", "code-connect/TableFooter.figma.ts", "code-connect/TableEmpty.figma.ts"],
       "remaining": "Whole Table page implemented as a composition family (Table container, TableHeader, TableHeaderCell, TableRow, TableCell, TableFooter, TableEmpty) on top of ADS Checkbox, Avatar, Tag, Button and Pagination; header sort cycling lives in useTableHeaderSort. Verified with npm run build, full npm run check (203 tests), ADS audit on source folders, and playground measurements/visual comparison with the Figma screenshot (header 56, row 64, footer 64, empty 320; selected/hover/disabled backgrounds). Notes: Table is a container (children), so Figma's State/Show Footer are expressed by composition; the Figma Header node is exported as TableHeader to avoid clashing with the Brand Header; table footer pagination items are made transparent inside .ads-table-footer to match Figma. Only Brand Footer and Brand Header remain (phase 6)."
     },
+    "Layout-Primitives": {
+      "status": "completed",
+      "figma": ["5683:202", "5683:137", "5683:273", "5683:430", "5683:129"],
+      "cache": "docs/figma-component-inventory.json",
+      "implementation": ["packages/ui-web/src/components/Section/Section.tsx", "packages/ui-web/src/components/Container/Container.tsx", "packages/ui-web/src/components/Stack/Stack.tsx", "packages/ui-web/src/components/Grid/Grid.tsx", "packages/css/src/components/section.css", "packages/css/src/components/container.css", "packages/css/src/components/stack.css", "packages/css/src/components/grid.css"],
+      "codeConnect": ["code-connect/Section.figma.ts", "code-connect/Container.figma.ts", "code-connect/Stack.figma.ts", "code-connect/Grid.figma.ts"],
+      "remaining": "Implemented on branch feat/ads-layout-primitives (uncommitted, pending ADS admin review). Figma page Layout (5683:112) holds Section (16 variants), Container (2), Stack (10), Grid (12) plus documentation-only Slot. Presentation-only components, no new tokens: surfaces map to --ads-color-background-page/surface/raised/inset, spacing to layout/scale. Container sets no max width (consumer decides). Verified with full npm run check (230 tests). Code Connect templates not yet published (npm run code-connect:publish)."
+    },
     "inventoryPending": {
       "status": "completed",
       "source": "docs/figma-component-inventory.json",

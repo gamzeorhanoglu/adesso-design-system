@@ -6,17 +6,17 @@
     "inventory": {
       "manifest": "docs/figma-component-inventory.json",
       "coverage": "docs/component-coverage.md",
-      "componentSetCount": 337,
+      "componentSetCount": 341,
       "standaloneComponentCount": 37,
       "implementedIconSetCount": 281,
-      "implementedNonIconSetCount": 57,
+      "implementedNonIconSetCount": 61,
       "missingNonIconSetCount": 0,
       "implementedStandaloneComponentCount": 31
     },
     "codeConnect": {
       "config": "figma.config.json",
       "label": "React",
-      "parserlessTemplateCount": 368,
+      "parserlessTemplateCount": 372,
       "iconMappingCount": 280,
       "buttonTemplate": "code-connect/Button.figma.ts",
       "inputTemplate": "code-connect/Input.figma.ts",
@@ -83,6 +83,10 @@
       , "tableRowTemplate": "code-connect/TableRow.figma.ts"
       , "tableFooterTemplate": "code-connect/TableFooter.figma.ts"
       , "tableEmptyTemplate": "code-connect/TableEmpty.figma.ts"
+      , "sectionTemplate": "code-connect/Section.figma.ts"
+      , "containerTemplate": "code-connect/Container.figma.ts"
+      , "stackTemplate": "code-connect/Stack.figma.ts"
+      , "gridTemplate": "code-connect/Grid.figma.ts"
     },
     "variables": {
       "manifest": "packages/tokens/src/figma.tokens.json",
@@ -441,6 +445,46 @@
           "Logo": "instance-swap (logoSrc, alt)"
         },
         "primitives": ["LogoAsset"]
+      },
+      "section": {
+        "componentSetNodeId": "5683:202",
+        "code": "packages/ui-web/src/components/Section/Section.tsx",
+        "codeConnect": "code-connect/Section.figma.ts",
+        "properties": {
+          "Surface": ["base", "surface", "raised", "inset"],
+          "Spacing": ["sm", "md", "lg", "xl"]
+        },
+        "primitives": ["Container"]
+      },
+      "container": {
+        "componentSetNodeId": "5683:137",
+        "code": "packages/ui-web/src/components/Container/Container.tsx",
+        "codeConnect": "code-connect/Container.figma.ts",
+        "devices": ["desktop", "mobile"],
+        "properties": {
+          "Device": ["desktop", "mobile"]
+        },
+        "primitives": []
+      },
+      "stack": {
+        "componentSetNodeId": "5683:273",
+        "code": "packages/ui-web/src/components/Stack/Stack.tsx",
+        "codeConnect": "code-connect/Stack.figma.ts",
+        "properties": {
+          "Direction": ["vertical", "horizontal"],
+          "Gap": ["xs", "sm", "md", "lg", "xl"]
+        },
+        "primitives": []
+      },
+      "grid": {
+        "componentSetNodeId": "5683:430",
+        "code": "packages/ui-web/src/components/Grid/Grid.tsx",
+        "codeConnect": "code-connect/Grid.figma.ts",
+        "properties": {
+          "Columns": ["1", "2", "3", "4"],
+          "Gap": ["sm", "md", "lg"]
+        },
+        "primitives": []
       },
       "partnerLogoGrid": {
         "componentNodeId": "2948:2420",

@@ -36,7 +36,7 @@ runtime behavior rather than exposing Figma-only states as application props.
 ## Component coverage
 
 The complete ADS Figma file has been inventoried across all component pages:
-337 component sets, 37 standalone components, and 2,222 variants or standalone
+341 component sets, 38 standalone components, and 2,263 variants or standalone
 items. All 281 icon sets are implemented: 280 canonical ADS icons plus the
 country `Flag` component set.
 Outside icons, six Button families, Input, Input/Search, Input/TextArea, DropdownList, Dropdown, Language, Calendar, Calendar-Item, DatePicker, Desktop/Mobile Dialog, Chips-Filter, Breadcrumb-Item, Dots, Navigation-Item, Checkbox,

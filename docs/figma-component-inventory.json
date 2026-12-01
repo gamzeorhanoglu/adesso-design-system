@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": {
     "fileKey": "amS8gweXJwZXhCNWE8tB1o",
-    "scannedAt": "2026-11-20",
-    "pages": 33,
+    "scannedAt": "2026-12-01",
+    "pages": 34,
     "separatorPages": [
       {
         "pageId": "246:812",
@@ -18,15 +18,15 @@
     ]
   },
   "summary": {
-    "componentSetCount": 337,
-    "standaloneComponentCount": 37,
-    "variantOrComponentCount": 2222,
+    "componentSetCount": 341,
+    "standaloneComponentCount": 38,
+    "variantOrComponentCount": 2263,
     "iconComponentSetCount": 281,
     "implementedIconSetCount": 281,
     "implementedStandaloneComponentCount": 31,
-    "nonIconInventoryItemCount": 96,
-    "nonIconComponentSetCount": 57,
-    "implementedNonIconSetCount": 57,
+    "nonIconInventoryItemCount": 101,
+    "nonIconComponentSetCount": 61,
+    "implementedNonIconSetCount": 61,
     "missingNonIconSetCount": 0
   },
   "iconFamily": {
@@ -1074,6 +1074,61 @@
       "status": "implemented",
       "phase": 1,
       "target": "packages/ui-web/src/components/Tooltip/Tooltip.tsx"
+    },
+    {
+      "page": "Layout",
+      "pageId": "5683:112",
+      "nodeId": "5683:137",
+      "name": "Container",
+      "nodeType": "COMPONENT_SET",
+      "variantCount": 2,
+      "status": "implemented-connected",
+      "phase": 7,
+      "target": "packages/ui-web/src/components/Container/Container.tsx"
+    },
+    {
+      "page": "Layout",
+      "pageId": "5683:112",
+      "nodeId": "5683:202",
+      "name": "Section",
+      "nodeType": "COMPONENT_SET",
+      "variantCount": 16,
+      "status": "implemented-connected",
+      "phase": 7,
+      "target": "packages/ui-web/src/components/Section/Section.tsx"
+    },
+    {
+      "page": "Layout",
+      "pageId": "5683:112",
+      "nodeId": "5683:273",
+      "name": "Stack",
+      "nodeType": "COMPONENT_SET",
+      "variantCount": 10,
+      "status": "implemented-connected",
+      "phase": 7,
+      "target": "packages/ui-web/src/components/Stack/Stack.tsx"
+    },
+    {
+      "page": "Layout",
+      "pageId": "5683:112",
+      "nodeId": "5683:430",
+      "name": "Grid",
+      "nodeType": "COMPONENT_SET",
+      "variantCount": 12,
+      "status": "implemented-connected",
+      "phase": 7,
+      "target": "packages/ui-web/src/components/Grid/Grid.tsx"
+    },
+    {
+      "page": "Layout",
+      "pageId": "5683:112",
+      "nodeId": "5683:129",
+      "name": "Slot",
+      "nodeType": "COMPONENT",
+      "variantCount": 1,
+      "status": "documentation-only",
+      "phase": 7,
+      "target": null
     }
   ]
 }
