@@ -1,0 +1,314 @@
+#!/usr/bin/env node
+// ads-ai: install tool adapters into a consuming project and check that page code
+// is composed from ADS only. No dependencies; runs on Node 18+.
+import { existsSync } from "node:fs";
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, extname, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const [command, ...args] = process.argv.slice(2);
+
+const sourceExtensions = new Set([".tsx", ".jsx"]);
+const styleExtensions = new Set([".css", ".scss", ".sass", ".less"]);
+const skipDirectories = new Set(["node_modules", "dist", "build", ".next", ".git", "coverage"]);
+
+async function filesUnder(path) {
+  if (!existsSync(path)) return [];
+  const entries = await readdir(path, { withFileTypes: true }).catch(() => null);
+  if (!entries) return [path];
+  const files = [];
+  for (const entry of entries) {
+    if (entry.isDirectory() && skipDirectories.has(entry.name)) continue;
+    const child = join(path, entry.name);
+    if (entry.isDirectory()) files.push(...(await filesUnder(child)));
+    else files.push(child);
+  }
+  return files;
+}
+
+function lineOf(source, index) {
+  return source.slice(0, index).split("\n").length;
+}
+
+// Opening JSX tags with their attribute text, e.g. { name: "Button", attrs: ' variant="primary"' }.
+function jsxTags(source) {
+  const tags = [];
+  const pattern = /<([A-Za-z][\w.]*)((?:\s+(?:[^\s=>{}]+(?:=(?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}))?)|\s*\{\.\.\.[^}]*\})*)\s*\/?>/g;
+  for (const match of source.matchAll(pattern)) {
+    tags.push({ name: match[1], attrs: match[2] ?? "", index: match.index });
+  }
+  return tags;
+}
+
+let placeholderDefaults = {};
+try {
+  placeholderDefaults = JSON.parse(await readFile(join(packageRoot, "catalog/placeholder-defaults.json"), "utf8"));
+} catch {
+  placeholderDefaults = {};
+}
+
+// Props that only render for one value of a discriminating prop: { Component: { prop: [discriminator, values, default] } }.
+const conditionalProps = {
+  TableCell: {
+    value: ["type", ["value"], "value"],
+    name: ["type", ["person", "identity"], "value"],
+    supportingText: ["type", ["identity"], "value"],
+    statusLabel: ["type", ["status"], "value"],
+    tagLabel: ["type", ["tag"], "value"]
+  },
+  TableFooter: {
+    total: ["type", ["summary"], "pagination"]
+  }
+};
+
+function isInactive(component, propName, attrs) {
+  const rule = conditionalProps[component]?.[propName];
+  if (!rule) return false;
+  const [discriminator, values, fallback] = rule;
+  const current = attrs.match(new RegExp(`\\s${discriminator}=["']([^"']+)["']`))?.[1] ?? fallback;
+  return !values.includes(current);
+}
+
+// A prop is considered hidden when the matching show<Prop> flag is false
+// (e.g. showButton={false} hides buttonLabel).
+function isHidden(propName, attrs) {
+  for (const match of attrs.matchAll(/\sshow(\w+)=\{false\}/g)) {
+    if (propName.toLowerCase().startsWith(match[1].toLowerCase())) return true;
+  }
+  return false;
+}
+
+export function checkSource(path, source) {
+  const findings = [];
+  const add = (index, rule, message) => findings.push({ path, line: lineOf(source, index), rule, message });
+  const extension = extname(path);
+
+  if (styleExtensions.has(extension)) {
+    const withoutComments = source.replace(/\/\*[\s\S]*?\*\//g, "");
+    const declarations = withoutComments.replace(/@import[^;]+;/g, "").trim();
+    if (declarations) {
+      add(withoutComments.indexOf(declarations), "no-app-css", "Application CSS is forbidden; compose with ADS primitives and props. Only @import of @ads/css is allowed.");
+    }
+    return findings;
+  }
+
+  if (!sourceExtensions.has(extension) && extension !== ".ts" && extension !== ".js") return findings;
+
+  for (const match of source.matchAll(/from\s+["'](@ads\/[\w-]+)\/(?!css\b)[^"']+["']/g)) {
+    add(match.index, "no-deep-import", `Import from the ${match[1]} package entry, not its internals.`);
+  }
+  for (const match of source.matchAll(/lorem ipsum/gi)) {
+    add(match.index, "no-placeholder-copy", "Replace placeholder copy with realistic content.");
+  }
+  if (!sourceExtensions.has(extension)) return findings;
+
+  let h1Count = 0;
+  for (const tag of jsxTags(source)) {
+    const { name, attrs, index } = tag;
+    if (/^(button|input|select|textarea)$/.test(name)) {
+      add(index, "no-native-control", `Native <${name}> is forbidden; use the ADS component.`);
+    }
+    if (name === "svg") add(index, "no-inline-svg", "Inline SVG is forbidden; use @ads/icons.");
+    if (name === "img") add(index, "no-native-img", "Images go into ADS image props (Carousel, CardContent, Avatar), not <img>.");
+    if (/\sstyle=\{/.test(attrs)) add(index, "no-inline-style", `Inline style on <${name}>; use ADS primitives and props.`);
+    if (/\sclassName=/.test(attrs)) add(index, "no-classname", `className on <${name}>; ADS pages are styled only through ADS props.`);
+    if (/^h[1-6]$/.test(name) || /^(p|span)$/.test(name)) {
+      add(index, "use-text", `Use <Text as="${name}"> instead of a bare <${name}>.`);
+    }
+    if (name === "Button" && /variant=["']icon-only["']/.test(attrs) && !/aria-label(ledby)?=/.test(attrs)) {
+      add(index, "icon-only-name", "Icon-only Button needs aria-label.");
+    }
+    if (name === "Section" && !/\sas=["'](?!section)/.test(attrs) && !/aria-label(ledby)?=/.test(attrs)) {
+      add(index, "section-name", "A <Section> landmark needs aria-label or aria-labelledby.");
+    }
+    if (/\sas=["']h1["']/.test(attrs) || name === "h1") h1Count += 1;
+    if (placeholderDefaults[name] && !/\{\.\.\./.test(attrs)) {
+      const missing = placeholderDefaults[name].filter(
+        (propName) =>
+          !new RegExp(`\\s${propName}=`).test(attrs) && !isHidden(propName, attrs) && !isInactive(name, propName, attrs)
+      );
+      if (missing.length) {
+        add(index, "placeholder-default", `<${name}> shows demo default text; set ${missing.join(", ")} (or hide it with its show* prop).`);
+      }
+    }
+  }
+  if (h1Count > 1) add(0, "single-h1", `Found ${h1Count} h1 headings in one file; keep one per page.`);
+  return findings;
+}
+
+async function check(paths) {
+  const targets = paths.length ? paths : ["src"];
+  const findings = [];
+  for (const target of targets) {
+    for (const file of await filesUnder(resolve(target))) {
+      const extension = extname(file);
+      if (![...sourceExtensions, ...styleExtensions, ".ts", ".js"].includes(extension)) continue;
+      if (/\.(test|spec|d)\.[jt]sx?$/.test(file)) continue;
+      findings.push(...checkSource(relative(process.cwd(), file), await readFile(file, "utf8")));
+    }
+  }
+  for (const finding of findings) {
+    console.error(`${finding.path}:${finding.line}  ${finding.rule}  ${finding.message}`);
+  }
+  if (findings.length) {
+    console.error(`\nads-ai check: ${findings.length} finding(s).`);
+    process.exit(1);
+  }
+  console.log(`ads-ai check passed: ${targets.join(", ")}`);
+}
+
+const adapterTargets = {
+  claude: [
+    ["adapters/claude/ads-page-planner.md", ".claude/agents/ads-page-planner.md"],
+    ["adapters/claude/ads-media-curator.md", ".claude/agents/ads-media-curator.md"],
+    ["adapters/claude/ads-page-builder.md", ".claude/agents/ads-page-builder.md"],
+    ["adapters/claude/ads-page-reviewer.md", ".claude/agents/ads-page-reviewer.md"]
+  ],
+  gemini: [["adapters/gemini/ads-page.toml", ".gemini/commands/ads/page.toml"]],
+  codex: []
+};
+const blockStart = "<!-- ads-ai:start -->";
+const blockEnd = "<!-- ads-ai:end -->";
+
+async function upsertBlock(path, block) {
+  const current = existsSync(path) ? await readFile(path, "utf8") : "";
+  const wrapped = `${blockStart}\n${block.trim()}\n${blockEnd}`;
+  const pattern = new RegExp(`${blockStart}[\\s\\S]*?${blockEnd}`);
+  const next = pattern.test(current)
+    ? current.replace(pattern, wrapped)
+    : `${current.trimEnd()}${current.trim() ? "\n\n" : ""}${wrapped}\n`;
+  await writeFile(path, next);
+}
+
+async function init(options, { quiet = false } = {}) {
+  const projectRoot = resolve(options.find((arg) => !arg.startsWith("--")) ?? ".");
+  const toolsArg = options.find((arg) => arg.startsWith("--tools="));
+  const tools = toolsArg ? toolsArg.split("=")[1].split(",") : ["claude", "gemini", "codex"];
+  const written = [];
+  for (const tool of tools) {
+    for (const [from, to] of adapterTargets[tool] ?? []) {
+      const destination = join(projectRoot, to);
+      await mkdir(dirname(destination), { recursive: true });
+      await writeFile(destination, await readFile(join(packageRoot, from), "utf8"));
+      written.push(to);
+    }
+  }
+  await upsertBlock(join(projectRoot, "AGENTS.md"), await readFile(join(packageRoot, "adapters/codex/AGENTS.section.md"), "utf8"));
+  written.push("AGENTS.md (ads-ai block)");
+  for (const [tool, file] of [["claude", "CLAUDE.md"], ["gemini", "GEMINI.md"]]) {
+    if (!tools.includes(tool)) continue;
+    const path = join(projectRoot, file);
+    const current = existsSync(path) ? await readFile(path, "utf8") : "";
+    if (!current.includes("@./AGENTS.md")) {
+      await writeFile(path, `@./AGENTS.md\n${current ? `\n${current}` : ""}`);
+      written.push(`${file} (imports AGENTS.md)`);
+    }
+  }
+  if (!quiet) console.log(`ads-ai init wrote:\n- ${written.join("\n- ")}`);
+}
+
+async function selftest() {
+  const failures = [];
+  const expect = (label, path, source, rules) => {
+    const found = checkSource(path, source).map((finding) => finding.rule).sort();
+    const wanted = [...rules].sort();
+    if (JSON.stringify(found) !== JSON.stringify(wanted)) {
+      failures.push(`${label}: expected [${wanted}] got [${found}]`);
+    }
+  };
+  expect(
+    "clean page",
+    "Page.tsx",
+    `import { Section, Container, Text, Button } from "@ads/ui-web";
+export function Page() {
+  return (
+    <Section as="main" aria-label="Orders">
+      <Container size="wide">
+        <Text variant="heading-xl" as="h1">Orders</Text>
+        <Button variant="icon-only" aria-label="Refresh"><RefreshIcon /></Button>
+      </Container>
+    </Section>
+  );
+}`,
+    []
+  );
+  expect(
+    "violations",
+    "Bad.tsx",
+    `import { Grid } from "@ads/ui-web/src/components/Grid/Grid";
+export const Bad = () => (
+  <div className="hero" style={{ padding: 8 }}>
+    <h1>Title</h1>
+    <Section><button>Go</button><img src="a.jpg" /><svg /></Section>
+    <Button variant="icon-only"><XIcon /></Button>
+    <Text as="h1">A</Text><Text as="h1">B</Text>
+    <p>Lorem ipsum</p>
+  </div>
+);`,
+    [
+      "no-deep-import",
+      "no-placeholder-copy",
+      "no-classname",
+      "no-inline-style",
+      "use-text",
+      "section-name",
+      "no-native-control",
+      "no-native-img",
+      "no-inline-svg",
+      "icon-only-name",
+      "use-text",
+      "single-h1"
+    ]
+  );
+  expect(
+    "placeholder defaults",
+    "Shell.tsx",
+    `<><Sidebar items={items} /><Sidebar items={items} errorItemLabel="Sign out" /><TableCell type="status" statusLabel="Open" /></>`,
+    ["placeholder-default"]
+  );
+  expect("app css", "app.css", `@import "@ads/css";\n.hero { padding: 8px; }`, ["no-app-css"]);
+  expect("import-only css", "app.css", `/* ADS */\n@import "@ads/css";`, []);
+
+  const project = await mkdtemp(join(tmpdir(), "ads-ai-"));
+  try {
+    await writeFile(join(project, "AGENTS.md"), "# Project rules\n");
+    await init([project], { quiet: true });
+    await init([project], { quiet: true });
+    const agents = await readFile(join(project, "AGENTS.md"), "utf8");
+    if (agents.split(blockStart).length !== 2) failures.push("init: AGENTS.md block must be written exactly once");
+    for (const path of [".claude/agents/ads-page-builder.md", ".gemini/commands/ads/page.toml", "CLAUDE.md", "GEMINI.md"]) {
+      if (!existsSync(join(project, path))) failures.push(`init: missing ${path}`);
+    }
+  } finally {
+    await rm(project, { recursive: true, force: true });
+  }
+
+  for (const file of ["workflow.md", "roles/page-planner.md", "roles/media-curator.md", "roles/page-builder.md", "roles/page-reviewer.md", "references/composition.md", "references/imagery.md", "references/recipes/index.md"]) {
+    if (!existsSync(join(packageRoot, file))) failures.push(`missing ${file}`);
+  }
+  const index = await readFile(join(packageRoot, "references/recipes/index.md"), "utf8");
+  for (const match of index.matchAll(/`(\w[\w-]*\.md)`/g)) {
+    if (!existsSync(join(packageRoot, "references/recipes", match[1]))) failures.push(`recipe index points to missing ${match[1]}`);
+  }
+
+  if (failures.length) {
+    console.error(`ads-ai selftest failed:\n- ${failures.join("\n- ")}`);
+    process.exit(1);
+  }
+  console.log("ads-ai selftest passed: check rules, init adapters and package files.");
+}
+
+const usage = `Usage:
+  ads-ai init [projectDir] [--tools=claude,gemini,codex]   install tool adapters + AGENTS.md block
+  ads-ai check [paths...]                                   verify page code uses ADS only (default: src)
+  ads-ai selftest                                           verify this package`;
+
+if (command === "check") await check(args);
+else if (command === "init") await init(args);
+else if (command === "selftest") await selftest();
+else {
+  console.log(usage);
+  process.exit(command ? 1 : 0);
+}

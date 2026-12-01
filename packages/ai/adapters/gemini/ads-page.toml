@@ -1,0 +1,9 @@
+description = "Compose a page from ADS (@ads/ui-web) using the @ads/ai workflow. Args: [quick|full] <page request>"
+prompt = """
+Follow node_modules/@ads/ai/workflow.md, where <ai> means node_modules/@ads/ai.
+Mode: use `full` only if the request below starts with "full"; otherwise `quick`.
+Run the roles in order in this session, writing the hand-off files under ads-work/<page-slug>/.
+The project AGENTS.md rules take precedence.
+
+Request: {{args}}
+"""

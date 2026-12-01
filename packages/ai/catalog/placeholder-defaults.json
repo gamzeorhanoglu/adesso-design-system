@@ -1,0 +1,78 @@
+{
+  "CardContent": [
+    "bodyText",
+    "buttonLabel",
+    "title"
+  ],
+  "CardExternalLink": [
+    "bodyText",
+    "title"
+  ],
+  "CardNewsBlog": [
+    "date"
+  ],
+  "CardStats": [
+    "caption",
+    "label",
+    "value"
+  ],
+  "Carousel": [
+    "buttonLabel",
+    "subtitle",
+    "title"
+  ],
+  "Dialog": [
+    "primaryLabel",
+    "secondaryLabel",
+    "title"
+  ],
+  "Dropdown": [
+    "placeholder"
+  ],
+  "DropdownList": [
+    "searchPlaceholder"
+  ],
+  "NotificationList": [
+    "buttonLabel",
+    "date",
+    "description",
+    "title"
+  ],
+  "NotificationMessage": [
+    "buttonLabel",
+    "description",
+    "title"
+  ],
+  "Sidebar": [
+    "errorItemLabel"
+  ],
+  "SidebarProfile": [
+    "name",
+    "role"
+  ],
+  "Step": [
+    "title"
+  ],
+  "Tab": [
+    "children"
+  ],
+  "TableCell": [
+    "name",
+    "statusLabel",
+    "supportingText",
+    "tagLabel",
+    "type",
+    "value"
+  ],
+  "TableFooter": [
+    "summary",
+    "total"
+  ],
+  "TableHeaderCell": [
+    "label"
+  ],
+  "ToastMessage": [
+    "buttonLabel",
+    "description"
+  ]
+}

@@ -1,0 +1,31 @@
+# Role: page reviewer
+
+Runs only in `full` mode, after the builder's scripted checks pass. Reports; never
+edits code. A fix round goes back to the builder with `review.md`.
+
+## Read
+
+1. `ads-work/<page-slug>/layout-plan.md`
+2. `ads-work/<page-slug>/media-manifest.json` (if present)
+3. `<ai>/references/composition.md` — section `Review rubric` only
+
+## Steps
+
+1. `npx ads-ai check <changed-dir>` must pass; if not, return its output as the
+   only finding.
+2. Open the page in a browser and take one screenshot at each width:
+   375, 900 and 1440 px. No more screenshots unless a finding needs a close-up.
+3. Score the rubric. Report only findings that change what the builder must do,
+   each tied to a plan section and an ADS-only fix (prop, primitive, order).
+4. Stop after the second fix round even if minor findings remain; list them as
+   `deferred`.
+
+## Write `ads-work/<page-slug>/review.md`
+
+```md
+round: 1|2 · verdict: pass|fix
+- [section 2] Grid ratio=8-4 collapses the KPI cards under the table at 900px → use columns=4 above the table
+- …
+deferred:
+- …
+```
