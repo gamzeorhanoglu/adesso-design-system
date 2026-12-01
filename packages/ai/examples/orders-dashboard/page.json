@@ -1,0 +1,665 @@
+{
+ "page": "orders",
+ "type": "dashboard",
+ "tree": [
+  {
+   "component": "Stack",
+   "props": {
+    "direction": "horizontal",
+    "gap": "xs",
+    "align": "stretch"
+   },
+   "children": [
+    {
+     "component": "Sidebar",
+     "props": {
+      "logoLabel": "adesso",
+      "navLabel": "Ana gezinme",
+      "errorItemLabel": "Çıkış yap",
+      "collapseLabel": "Kenar çubuğunu daralt",
+      "expandLabel": "Kenar çubuğunu genişlet",
+      "profile": {
+       "initials": "SK",
+       "name": "Selin Kara",
+       "role": "Operasyon Müdürü"
+      },
+      "items": [
+       {
+        "id": "overview",
+        "label": "Genel bakış",
+        "icon": {
+         "component": "HomeIcon"
+        },
+        "active": true
+       },
+       {
+        "id": "orders",
+        "label": "Siparişler",
+        "icon": {
+         "component": "PackageIcon"
+        },
+        "badge": "12"
+       },
+       {
+        "id": "customers",
+        "label": "Müşteriler",
+        "icon": {
+         "component": "UsersIcon"
+        }
+       },
+       {
+        "id": "reports",
+        "label": "Raporlar",
+        "icon": {
+         "component": "BarChartIcon"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "component": "Section",
+     "props": {
+      "as": "main",
+      "surface": "base",
+      "spacing": "md",
+      "aria-label": "Sipariş paneli"
+     },
+     "children": [
+      {
+       "component": "Container",
+       "props": {
+        "size": "wide"
+       },
+       "children": [
+        {
+         "component": "Stack",
+         "props": {
+          "gap": "lg"
+         },
+         "children": [
+          {
+           "component": "Stack",
+           "props": {
+            "direction": "horizontal",
+            "justify": "between",
+            "align": "end",
+            "wrap": true
+           },
+           "children": [
+            {
+             "component": "Stack",
+             "props": {
+              "gap": "xs"
+             },
+             "children": [
+              {
+               "component": "Breadcrumb",
+               "props": {
+                "aria-label": "Sayfa yolu"
+               },
+               "children": [
+                {
+                 "component": "BreadcrumbItem",
+                 "props": {
+                  "href": "#"
+                 },
+                 "children": "Genel bakış"
+                },
+                {
+                 "component": "BreadcrumbItem",
+                 "props": {
+                  "current": true
+                 },
+                 "children": "Siparişler"
+                }
+               ]
+              },
+              {
+               "component": "Text",
+               "props": {
+                "variant": "heading-xl",
+                "as": "h1"
+               },
+               "children": "Sipariş paneli"
+              },
+              {
+               "component": "Text",
+               "props": {
+                "variant": "body-md-regular"
+               },
+               "children": "Son 7 gün · 248 sipariş"
+              }
+             ]
+            },
+            {
+             "component": "ButtonGroup",
+             "props": {
+              "aria-label": "Sayfa eylemleri"
+             },
+             "children": [
+              {
+               "component": "Button",
+               "props": {
+                "variant": "outline"
+               },
+               "children": "Dışa aktar"
+              },
+              {
+               "component": "Button",
+               "props": {
+                "variant": "primary"
+               },
+               "children": "Yeni sipariş"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "component": "Grid",
+           "props": {
+            "columns": 2,
+            "gap": "md"
+           },
+           "children": [
+            {
+             "component": "CardKpi",
+             "props": {
+              "showMore": false,
+              "showDecrease": false,
+              "showIncrease": true,
+              "metrics": [
+               {
+                "label": "Açık siparişler",
+                "value": "128",
+                "increase": "+12%",
+                "description": "Geçen haftaya göre"
+               }
+              ]
+             }
+            },
+            {
+             "component": "CardKpi",
+             "props": {
+              "showMore": false,
+              "showDecrease": false,
+              "showIncrease": true,
+              "metrics": [
+               {
+                "label": "Haftalık ciro",
+                "value": "₺412.600",
+                "increase": "+8%",
+                "description": "Geçen haftaya göre"
+               }
+              ]
+             }
+            },
+            {
+             "component": "CardKpi",
+             "props": {
+              "showMore": false,
+              "showDecrease": false,
+              "showIncrease": true,
+              "metrics": [
+               {
+                "label": "Ortalama sepet",
+                "value": "₺1.664",
+                "increase": "+3%",
+                "description": "Geçen haftaya göre"
+               }
+              ]
+             }
+            },
+            {
+             "component": "CardKpi",
+             "props": {
+              "showMore": false,
+              "showDecrease": false,
+              "showIncrease": true,
+              "metrics": [
+               {
+                "label": "Zamanında teslimat",
+                "value": "%96,4",
+                "increase": "+1,2 puan",
+                "description": "Geçen haftaya göre"
+               }
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "component": "Grid",
+           "props": {
+            "ratio": "8-4",
+            "gap": "md"
+           },
+           "children": [
+            {
+             "component": "Stack",
+             "props": {
+              "gap": "sm"
+             },
+             "children": [
+              {
+               "component": "Text",
+               "props": {
+                "variant": "heading-md",
+                "as": "h2"
+               },
+               "children": "Son siparişler"
+              },
+              {
+               "component": "Table",
+               "props": {
+                "aria-label": "Son siparişler"
+               },
+               "children": [
+                {
+                 "component": "TableHeader",
+                 "children": [
+                  {
+                   "component": "TableHeaderCell",
+                   "props": {
+                    "label": "Müşteri",
+                    "defaultSort": "ascending",
+                    "sortable": true
+                   }
+                  },
+                  {
+                   "component": "TableHeaderCell",
+                   "props": {
+                    "label": "Durum"
+                   }
+                  },
+                  {
+                   "component": "TableHeaderCell",
+                   "props": {
+                    "label": "Segment"
+                   }
+                  },
+                  {
+                   "component": "TableHeaderCell",
+                   "props": {
+                    "label": "Tutar"
+                   }
+                  },
+                  {
+                   "component": "TableHeaderCell",
+                   "props": {
+                    "sort": "actions"
+                   }
+                  }
+                 ],
+                 "props": {
+                  "selectLabel": "Tüm satırları seç"
+                 }
+                },
+                {
+                 "component": "TableRow",
+                 "children": [
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "identity",
+                    "name": "Elif Demir",
+                    "supportingText": "Kurumsal",
+                    "initials": "ED"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "status",
+                    "statusLabel": "Hazırlanıyor"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "tag",
+                    "tagLabel": "Kurumsal"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "value",
+                    "value": "₺12.480"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "actions",
+                    "viewLabel": "Siparişi görüntüle",
+                    "editLabel": "Siparişi düzenle",
+                    "deleteLabel": "Siparişi sil"
+                   }
+                  }
+                 ],
+                 "props": {
+                  "selectLabel": "Satırı seç"
+                 }
+                },
+                {
+                 "component": "TableRow",
+                 "children": [
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "identity",
+                    "name": "Mert Aksoy",
+                    "supportingText": "Bireysel",
+                    "initials": "MA"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "status",
+                    "statusLabel": "Kargoda"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "tag",
+                    "tagLabel": "Bireysel"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "value",
+                    "value": "₺1.940"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "actions",
+                    "viewLabel": "Siparişi görüntüle",
+                    "editLabel": "Siparişi düzenle",
+                    "deleteLabel": "Siparişi sil"
+                   }
+                  }
+                 ],
+                 "props": {
+                  "selectLabel": "Satırı seç"
+                 }
+                },
+                {
+                 "component": "TableRow",
+                 "children": [
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "identity",
+                    "name": "Zeynep Kaya",
+                    "supportingText": "Kurumsal",
+                    "initials": "ZK"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "status",
+                    "statusLabel": "Teslim edildi"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "tag",
+                    "tagLabel": "Kurumsal"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "value",
+                    "value": "₺8.250"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "actions",
+                    "viewLabel": "Siparişi görüntüle",
+                    "editLabel": "Siparişi düzenle",
+                    "deleteLabel": "Siparişi sil"
+                   }
+                  }
+                 ],
+                 "props": {
+                  "selectLabel": "Satırı seç"
+                 }
+                },
+                {
+                 "component": "TableRow",
+                 "children": [
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "identity",
+                    "name": "Can Yıldız",
+                    "supportingText": "Bireysel",
+                    "initials": "CY"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "status",
+                    "statusLabel": "İptal edildi"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "tag",
+                    "tagLabel": "Bireysel"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "value",
+                    "value": "₺640"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "actions",
+                    "viewLabel": "Siparişi görüntüle",
+                    "editLabel": "Siparişi düzenle",
+                    "deleteLabel": "Siparişi sil"
+                   }
+                  }
+                 ],
+                 "props": {
+                  "selectLabel": "Satırı seç"
+                 }
+                },
+                {
+                 "component": "TableRow",
+                 "children": [
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "identity",
+                    "name": "Ayşe Çelik",
+                    "supportingText": "Kurumsal",
+                    "initials": "AÇ"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "status",
+                    "statusLabel": "Hazırlanıyor"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "tag",
+                    "tagLabel": "Kurumsal"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "value",
+                    "value": "₺21.300"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "actions",
+                    "viewLabel": "Siparişi görüntüle",
+                    "editLabel": "Siparişi düzenle",
+                    "deleteLabel": "Siparişi sil"
+                   }
+                  }
+                 ],
+                 "props": {
+                  "selectLabel": "Satırı seç"
+                 }
+                },
+                {
+                 "component": "TableRow",
+                 "children": [
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "identity",
+                    "name": "Burak Şahin",
+                    "supportingText": "Bireysel",
+                    "initials": "BŞ"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "status",
+                    "statusLabel": "Kargoda"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "tag",
+                    "tagLabel": "Bireysel"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "value",
+                    "value": "₺3.120"
+                   }
+                  },
+                  {
+                   "component": "TableCell",
+                   "props": {
+                    "type": "actions",
+                    "viewLabel": "Siparişi görüntüle",
+                    "editLabel": "Siparişi düzenle",
+                    "deleteLabel": "Siparişi sil"
+                   }
+                  }
+                 ],
+                 "props": {
+                  "selectLabel": "Satırı seç"
+                 }
+                },
+                {
+                 "component": "TableFooter",
+                 "props": {
+                  "summary": "1–6 / 248 sipariş",
+                  "pageCount": 42
+                 }
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "component": "Stack",
+             "props": {
+              "gap": "md"
+             },
+             "children": [
+              {
+               "component": "Text",
+               "props": {
+                "variant": "heading-md",
+                "as": "h2"
+               },
+               "children": "Bildirimler"
+              },
+              {
+               "component": "NotificationList",
+               "props": {
+                "title": "Sipariş #4821 kargoya verildi",
+                "description": "Kargo takip numarası müşteriye iletildi.",
+                "date": "01.12.2026",
+                "read": false,
+                "showButton": false,
+                "markAsReadLabel": "Okundu olarak işaretle",
+                "markAsUnreadLabel": "Okunmadı olarak işaretle",
+                "deleteLabel": "Bildirimi sil",
+                "moreLabel": "İşlemleri göster",
+                "closeActionsLabel": "İşlemleri kapat"
+               }
+              },
+              {
+               "component": "NotificationList",
+               "props": {
+                "title": "Stok uyarısı",
+                "description": "Kablosuz kulaklık stoğu 10 adetin altına düştü.",
+                "date": "30.11.2026",
+                "read": false,
+                "showButton": false,
+                "markAsReadLabel": "Okundu olarak işaretle",
+                "markAsUnreadLabel": "Okunmadı olarak işaretle",
+                "deleteLabel": "Bildirimi sil",
+                "moreLabel": "İşlemleri göster",
+                "closeActionsLabel": "İşlemleri kapat"
+               }
+              },
+              {
+               "component": "NotificationList",
+               "props": {
+                "title": "Haftalık rapor hazır",
+                "description": "Kasım ayı satış raporunu indirebilirsiniz.",
+                "date": "29.11.2026",
+                "read": true,
+                "showButton": false,
+                "markAsReadLabel": "Okundu olarak işaretle",
+                "markAsUnreadLabel": "Okunmadı olarak işaretle",
+                "deleteLabel": "Bildirimi sil",
+                "moreLabel": "İşlemleri göster",
+                "closeActionsLabel": "İşlemleri kapat"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lang": "tr"
+}

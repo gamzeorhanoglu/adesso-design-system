@@ -131,7 +131,7 @@ export async function renderPage({ page: sourcePage, projectRoot, outDir, manife
 
     const title = escapeHtml(findH1Text(page.tree) ?? page.page);
     const document = `<!doctype html>
-<html lang="en">
+<html lang="${escapeHtml(page.lang ?? "en")}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

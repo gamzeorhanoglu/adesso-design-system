@@ -8,6 +8,38 @@
 
 export const pageTypes = ["landing", "dashboard", "form", "settings", "article", "list-detail", "other"];
 
+// Props that only render for one value of a discriminating prop:
+// { Component: { prop: [discriminator, values, defaultDiscriminatorValue] } }.
+export const conditionalProps = {
+  TableFooter: {
+    total: ["type", ["summary"], "pagination"]
+  },
+  TableCell: {
+    value: ["type", ["value"], "value"],
+    name: ["type", ["person", "identity"], "value"],
+    supportingText: ["type", ["identity"], "value"],
+    statusLabel: ["type", ["status"], "value"],
+    tagLabel: ["type", ["tag"], "value"],
+    checkboxLabel: ["type", ["checkbox"], "value"],
+    viewLabel: ["type", ["actions"], "value"],
+    editLabel: ["type", ["actions"], "value"],
+    deleteLabel: ["type", ["actions"], "value"]
+  },
+  // The actions column header shows no label ("!x" means any value except x).
+  TableHeaderCell: {
+    label: ["sort", ["!actions"], "none"]
+  }
+};
+
+// Shared by `validate` (page.json) and `check` (JSX): is `prop` irrelevant for this variant?
+export function isInactiveProp(component, prop, valueOf) {
+  const rule = conditionalProps[component]?.[prop];
+  if (!rule) return false;
+  const [discriminator, values, fallback] = rule;
+  const current = valueOf(discriminator) ?? fallback;
+  return !values.some((allowed) => (allowed.startsWith("!") ? current !== allowed.slice(1) : current === allowed));
+}
+
 const passthroughProps = new Set(["id", "role", "title", "lang", "href", "target", "rel", "name", "value", "type"]);
 const forbiddenProps = new Set(["className", "style", "dangerouslySetInnerHTML", "ref", "key"]);
 const nodeKeys = new Set(["component", "props", "children"]);
@@ -32,6 +64,8 @@ export function validatePage(page, catalog, placeholderDefaults = {}) {
   const findings = [];
   const add = (path, message, severity = "error") => findings.push({ path, message, severity });
   const warn = (path, message) => add(path, message, "warn");
+  const pageLang = typeof page?.lang === "string" ? page.lang : "en";
+  const englishDefaults = new Map();
   const headings = [];
   const landmarks = [];
   let mains = 0;
@@ -200,11 +234,28 @@ export function validatePage(page, catalog, placeholderDefaults = {}) {
       if (!(key in props)) add(here, `Missing required prop \`${key}\`.`);
     }
 
-    // placeholder copy: demo defaults must be overridden or hidden with a show* prop
+    const hiddenByFlag = (key) =>
+      Object.entries(props).some(([flag, flagValue]) => /^show[A-Z]/.test(flag) && flagValue === false && key.toLowerCase().startsWith(flag.slice(4).toLowerCase()));
+    // Language: untouched `*Label` defaults are English strings that would leak into a non-English page.
+    if (pageLang && !pageLang.startsWith("en")) {
+      for (const [key, prop] of Object.entries(component.props)) {
+        if (!/Label$/.test(key) || key in props || !/^"[A-Za-z]/.test(prop.default ?? "")) continue;
+        if (hiddenByFlag(key) || isInactiveProp(name, key, (discriminator) => props[discriminator])) continue;
+        const labelKey = `${name}.${key}`;
+        const seen = englishDefaults.get(labelKey);
+        if (seen) seen.count += 1;
+        else englishDefaults.set(labelKey, { count: 1, here, key, default: prop.default });
+      }
+    }
+
+    // placeholder copy: demo defaults must be overridden, inactive for this variant, or hidden
+    // by a show* flag (showButton=false hides buttonLabel).
     const placeholders = placeholderDefaults[name] ?? [];
-    const hidden = Object.entries(props).some(([key, value]) => /^show[A-Z]/.test(key) && value === false);
+    const isHidden = (key) =>
+      Object.entries(props).some(([flag, flagValue]) => /^show[A-Z]/.test(flag) && flagValue === false && key.toLowerCase().startsWith(flag.slice(4).toLowerCase()));
+    const isInactive = (key) => isInactiveProp(name, key, (discriminator) => props[discriminator]);
     for (const key of placeholders) {
-      if (!(key in props) && !hidden) add(here, `\`${key}\` shows demo default text; set it (or hide it with a show* prop).`);
+      if (!(key in props) && !isHidden(key) && !isInactive(key)) add(here, `\`${key}\` shows demo default text; set it (or hide it with a show* prop).`);
     }
 
     mechanicalRules(name, props, node, here, ancestors);
@@ -243,13 +294,17 @@ export function validatePage(page, catalog, placeholderDefaults = {}) {
       if (seen.has(key)) add(landmark.here, `Landmark name "${landmark.label}" is already used by another ${landmark.element}; names must be unique.`);
       seen.set(key, true);
     }
+    for (const item of englishDefaults.values()) {
+      warn(item.here, `\`${item.key}\` still has the English default ${item.default}${item.count > 1 ? ` (×${item.count})` : ""}; translate it for lang "${pageLang}".`);
+    }
     if (primaryButtons > 1) warn("tree", `${primaryButtons} primary Buttons; use one primary action per view.`);
   }
   if (page.blocked !== undefined && !(Array.isArray(page.blocked) && page.blocked.every((item) => typeof item === "string"))) {
     add("blocked", "`blocked` must be an array of strings.");
   }
+  if (page.lang !== undefined && !/^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(page.lang)) add("lang", "`lang` must be a language tag such as `en` or `tr`.");
   for (const key of Object.keys(page)) {
-    if (!["page", "type", "tree", "blocked"].includes(key)) add(key, `Unknown top-level key \`${key}\`.`);
+    if (!["page", "type", "tree", "blocked", "lang"].includes(key)) add(key, `Unknown top-level key \`${key}\`.`);
   }
   return findings;
 }

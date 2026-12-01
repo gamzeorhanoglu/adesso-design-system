@@ -7,6 +7,7 @@
   "additionalProperties": false,
   "properties": {
     "page": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "lang": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z]{2,4})?$", "description": "Page language; default en. Non-English pages must translate every *Label prop." },
     "type": { "enum": ["landing", "dashboard", "form", "settings", "article", "list-detail", "other"] },
     "tree": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/node" } },
     "blocked": { "type": "array", "items": { "type": "string" } }

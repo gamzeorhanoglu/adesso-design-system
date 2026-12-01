@@ -16,6 +16,10 @@ In `quick` mode the same agent continues as the builder right after this step.
 
 ## Decide
 
+Only when the page uses data-heavy components (Sidebar items, CardKpi metrics, Table rows) or a
+non-English language: search `<ai>/examples/orders-dashboard/page.json` for that component
+(~19 KB, do not read it whole, do not copy its content).
+
 - **Page type** from the recipe index. If none fits, take the closest recipe and
   note the deviation; do not invent new components.
 - **Sections** in reading order: purpose, `Section` surface and spacing, the
@@ -48,6 +52,9 @@ as `leadingIcon`. Rules:
 - Image slots: put `"@slot:<id>"` in the `src` prop and `"@slot:<id>.alt"` in the
   alt prop; `<id>` is a short kebab-case name (e.g. `hero-1`) listed in `layout-plan.md`.
 - Set every prop whose ADS default is demo copy (the validator reports them).
+- Set `"lang"` (e.g. `"tr"`) when the page is not English and translate **every**
+  `*Label` prop that has an English default (`selectLabel`, `moreLabel`, `collapseLabel`…);
+  the validator warns about the ones left over.
 
 Then run `npx ads-ai validate ads-work/<page-slug>/page.json` and fix until clean.
 

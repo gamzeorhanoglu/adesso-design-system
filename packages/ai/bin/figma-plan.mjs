@@ -75,5 +75,13 @@ export function buildFigmaPlan(page, figma) {
   }
 
   const ops = page.tree.map((node, index) => planNode(node, `tree[${index}]`));
-  return { page: page.page, type: page.type, fileKey: figma.fileKey, ops, needsInspection, missing };
+  // One entry per component + prop set, with a count and the first path as example.
+  const grouped = new Map();
+  for (const item of needsInspection) {
+    const key = `${item.component}|${item.props.join(",")}`;
+    const existing = grouped.get(key);
+    if (existing) existing.count += 1;
+    else grouped.set(key, { component: item.component, nodeId: item.nodeId, props: item.props, count: 1, example: item.path });
+  }
+  return { page: page.page, type: page.type, fileKey: figma.fileKey, ops, needsInspection: [...grouped.values()], missing };
 }

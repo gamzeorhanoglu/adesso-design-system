@@ -6,7 +6,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { resolveSlots, validatePage } from "./validate-page.mjs";
+import { isInactiveProp, resolveSlots, validatePage } from "./validate-page.mjs";
 import { renderPage } from "./render-page.mjs";
 import { buildFigmaPlan } from "./figma-plan.mjs";
 
@@ -52,26 +52,8 @@ try {
   placeholderDefaults = {};
 }
 
-// Props that only render for one value of a discriminating prop: { Component: { prop: [discriminator, values, default] } }.
-const conditionalProps = {
-  TableCell: {
-    value: ["type", ["value"], "value"],
-    name: ["type", ["person", "identity"], "value"],
-    supportingText: ["type", ["identity"], "value"],
-    statusLabel: ["type", ["status"], "value"],
-    tagLabel: ["type", ["tag"], "value"]
-  },
-  TableFooter: {
-    total: ["type", ["summary"], "pagination"]
-  }
-};
-
 function isInactive(component, propName, attrs) {
-  const rule = conditionalProps[component]?.[propName];
-  if (!rule) return false;
-  const [discriminator, values, fallback] = rule;
-  const current = attrs.match(new RegExp(`\\s${discriminator}=["']([^"']+)["']`))?.[1] ?? fallback;
-  return !values.includes(current);
+  return isInactiveProp(component, propName, (discriminator) => attrs.match(new RegExp(`\\s${discriminator}=["']([^"']+)["']`))?.[1]);
 }
 
 // A prop is considered hidden when the matching show<Prop> flag is false
@@ -220,6 +202,9 @@ async function loadCatalog() {
   return { catalog: await read("components.json"), placeholders: await read("placeholder-defaults.json") };
 }
 
+// Long node paths cost tokens and are unreadable; keep the last segments.
+const shortPath = (path) => (path.length > 80 ? `…${path.slice(-79)}` : path);
+
 async function validate(paths) {
   if (!paths.length) {
     console.error("Usage: ads-ai validate <ads-work/page/page.json> [...]");
@@ -239,7 +224,7 @@ async function validate(paths) {
     }
     for (const finding of validatePage(page, catalog, placeholders)) {
       const warning = finding.severity === "warn";
-      console.error(`${path}  ${warning ? "warn  " : ""}${finding.path}  ${finding.message}`);
+      console.error(`${path}  ${warning ? "warn  " : ""}${shortPath(finding.path)}  ${finding.message}`);
       if (!warning) total += 1;
       else warnings += 1;
     }
@@ -263,7 +248,7 @@ async function render(rest) {
   const findings = all.filter((finding) => finding.severity !== "warn");
   for (const finding of all.filter((item) => item.severity === "warn")) console.error(`${path}  warn  ${finding.path}  ${finding.message}`);
   if (findings.length) {
-    for (const finding of findings) console.error(`${path}  ${finding.path}  ${finding.message}`);
+    for (const finding of findings) console.error(`${path}  ${shortPath(finding.path)}  ${finding.message}`);
     console.error(`\nads-ai render: fix ${findings.length} validation finding(s) first.`);
     process.exit(1);
   }
@@ -445,6 +430,18 @@ export const Bad = () => (
   if (buildFigmaPlan({ page: "x", type: "other", tree: [{ component: "Nope" }] }, figmaCatalog).missing.length !== 1) {
     failures.push("figma-plan: unknown component must be reported as missing");
   }
+  const langTree = { page: "x", type: "other", lang: "tr", tree: [{ component: "Section", props: { as: "main", "aria-label": "A" }, children: [{ component: "Text", props: { as: "h1" }, children: "Başlık" }, { component: "TableCell", props: { type: "value", value: "1" } }, { component: "TableCell", props: { type: "value", value: "2" } }] }] };
+  const langWarnings = validatePage(langTree, catalog, placeholders).filter((finding) => finding.severity === "warn" && /English default/.test(finding.message));
+  if (langWarnings.length !== 0) failures.push(`validate: inactive TableCell labels must not warn, got ${JSON.stringify(langWarnings)}`);
+  const langTree2 = { ...langTree, tree: [{ ...langTree.tree[0], children: [langTree.tree[0].children[0], { component: "TableRow", props: {}, children: [] }, { component: "TableRow", props: {}, children: [] }] }] };
+  const langWarnings2 = validatePage(langTree2, catalog, placeholders).filter((finding) => /English default.*×2/.test(finding.message));
+  if (langWarnings2.length !== 1) failures.push(`validate: repeated English defaults must be grouped, got ${JSON.stringify(langWarnings2)}`);
+  const groupedPlan = buildFigmaPlan({ page: "x", type: "other", tree: [{ component: "Stack", children: [{ component: "TableCell", props: { type: "status", statusLabel: "A" } }, { component: "TableCell", props: { type: "status", statusLabel: "B" } }] }] }, figmaCatalog);
+  if (groupedPlan.needsInspection.length !== 1 || groupedPlan.needsInspection[0].count !== 2) failures.push(`figma-plan: needsInspection must be grouped, got ${JSON.stringify(groupedPlan.needsInspection)}`);
+  const example = JSON.parse(await readFile(join(packageRoot, "examples/orders-dashboard/page.json"), "utf8"));
+  const exampleErrors = validatePage(example, catalog, placeholders).filter((finding) => finding.severity !== "warn");
+  if (exampleErrors.length) failures.push(`examples/orders-dashboard/page.json is invalid: ${exampleErrors[0].message}`);
+  if (buildFigmaPlan(example, figmaCatalog).missing.length) failures.push("examples/orders-dashboard/page.json uses a component without a Figma node");
   if (!existsSync(join(packageRoot, "schema/page.schema.json"))) failures.push("missing schema/page.schema.json");
 
   const project = await mkdtemp(join(tmpdir(), "ads-ai-"));
