@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "docs/figma-component-inventory.json (cached; no Figma fetch)",
-  "next": null,
+  "next": "Layout-Extensions",
   "components": {
     "Dialog": {
       "status": "completed",
@@ -119,7 +119,9 @@
       "status": "completed",
       "source": "docs/figma-component-inventory.json",
       "remaining": "None. All required components are implemented. Brand Footer (134:735) and Brand Header (3192:10) are intentionally not implemented: by user decision they only exist for the Figma file structure, so their inventory status stays 'missing' on purpose."
-    }
+    },
+    "Typography-Token-Output": {"status": "completed", "implementation": ["scripts/build-figma-tokens.mjs", "packages/tokens/src/generated/figma.css"], "remaining": "None. Token build now emits unitless line heights and opacities, numeric font weights (Light 300, Regular 400, Medium 500, Bold 700; italic styles map to the same weight) and rounded floats. Verified with npm run check (230 tests). Components that hardcoded literal line-height/weight because of this bug can now switch to the typography tokens."},
+    "Layout-Extensions": {"status": "blocked", "approved": "2026-12-01 by design owner: Stack align/justify/wrap; Grid columns 6/12, GridItem span 1-12, ratios 8-4/4-8/9-3/3-9; Text component over existing text/<role> typography variables; breakpoint tokens 768/1200 px; Container max-width tokens narrow 720 / default 1200 / wide 1440.", "branch": "feat/ads-layout-extensions", "implementation": ["packages/ui-web/src/components/Stack/Stack.tsx", "packages/ui-web/src/components/Grid/Grid.tsx", "packages/ui-web/src/components/GridItem/GridItem.tsx", "packages/ui-web/src/components/Text/Text.tsx", "packages/css/src/components/stack.css", "packages/css/src/components/grid.css", "packages/css/src/components/text.css"], "remaining": "Blocked on Figma: the MCP call limit for the current View seat was reached and a View seat cannot write. Needed in Figma (Layout page 5683:112): Stack set 5683:273 gains Align/Justify/Wrap properties; Grid set 5683:430 gains Columns 6/12 and a Ratio property; new GridItem and Text components; Layout collection gains layout/breakpoint/tablet=768, layout/breakpoint/desktop=1200, layout/container/narrow=720, default=1200, wide=1440. Then re-export figma.tokens.json, add ads.config.json mappings and Code Connect templates for GridItem and Text, implement Container size and responsive Grid collapse, update docs, and merge. Stack/Grid code is committed on the branch; GridItem and Text exist on the branch but cannot pass the ADS guard until their Figma nodes exist."}
   },
   "policy": "Use cached inventory; inspect only tracked incomplete items. Update this file after each implementation."
 }

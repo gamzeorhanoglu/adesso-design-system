@@ -79,10 +79,31 @@ function colorToHex(value) {
   }`;
 }
 
+function roundFloat(value) {
+  return Number(value.toFixed(4));
+}
+
+// Unscoped primitives whose values are ratios: Figma line heights (1.2) and opacities (0.4).
+function isUnitlessPrimitive(variable) {
+  return ["font/line-height/", "opacity/"].some((prefix) => variable.name.startsWith(prefix));
+}
+
 function floatToCss(variable, value) {
   const unitlessScopes = new Set(["OPACITY", "FONT_WEIGHT"]);
-  const isUnitless = variable.scopes?.some((scope) => unitlessScopes.has(scope));
-  return isUnitless || value === 0 ? String(value) : `${value}px`;
+  const isUnitless =
+    isUnitlessPrimitive(variable) ||
+    variable.scopes?.some((scope) => unitlessScopes.has(scope));
+  const rounded = roundFloat(value);
+  return isUnitless || rounded === 0 ? String(rounded) : `${rounded}px`;
+}
+
+// Figma font styles are names ("Bold Italic"); CSS font-weight needs the numeric weight.
+const fontWeightByStyle = { light: 300, regular: 400, medium: 500, bold: 700 };
+
+function fontStyleToCss(value) {
+  const weight = fontWeightByStyle[String(value).toLowerCase().replace(/\s*italic$/, "").trim()];
+  if (weight === undefined) throw new Error(`Unknown Figma font style "${value}"`);
+  return String(weight);
 }
 
 function directCssValue(variable, modeName) {
@@ -97,6 +118,9 @@ function directCssValue(variable, modeName) {
 
   if (variable.resolvedType === "COLOR") return colorToHex(raw);
   if (variable.resolvedType === "FLOAT") return floatToCss(variable, raw);
+  if (variable.resolvedType === "STRING" && variable.scopes?.includes("FONT_STYLE")) {
+    return fontStyleToCss(raw);
+  }
   if (variable.resolvedType === "STRING") return JSON.stringify(raw);
   return String(raw);
 }
