@@ -108,7 +108,6 @@
   width: max-content;
   height: max-content;
   display: flex;
-  align-self: flex-start;
   align-items: center;
   gap: var(--layout-space-2xs);
 }

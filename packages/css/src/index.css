@@ -55,3 +55,18 @@
 @import "./components/grid.css";
 @import "./components/text.css";
 @import "./components/grid-item.css";
+
+/*
+ * Components are specified in Figma with border-box sizing (a 48px control is 48px including
+ * padding and border). Not every component sets it itself (e.g. SearchInput rendered 66px), and
+ * product apps may not add application CSS, so ADS applies it to all of its own elements and everything inside them.
+ * :where() keeps the specificity at zero so a component can still override it.
+ */
+:where([class^="ads-"], [class*=" ads-"]),
+:where([class^="ads-"], [class*=" ads-"]) *,
+:where([class^="ads-"], [class*=" ads-"])::before,
+:where([class^="ads-"], [class*=" ads-"])::after,
+:where([class^="ads-"], [class*=" ads-"]) *::before,
+:where([class^="ads-"], [class*=" ads-"]) *::after {
+  box-sizing: border-box;
+}
