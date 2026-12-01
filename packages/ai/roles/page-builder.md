@@ -1,15 +1,29 @@
 # Role: page builder
 
-Implements `layout-plan.md` with `@ads/ui-web` and `@ads/icons` only. Makes no
-design decisions the plan did not make; if the plan is impossible, stop and report.
+React mode: turns `page.json` into JSX with `@ads/ui-web` and `@ads/icons` only. The
+tree is the design: same components, props, order and copy. Makes no design or
+structure decisions of its own; if the plan is impossible, stop and report.
 
 ## Read
 
-1. `ads-work/<page-slug>/layout-plan.md`
+1. `ads-work/<page-slug>/page.json` (run `npx ads-ai validate` on it first; stop if it fails)
+   and `ads-work/<page-slug>/layout-plan.md` (`Responsive` and `Blocked` only)
 2. `ads-work/<page-slug>/media-manifest.json` (if present)
 3. `ads-work/<page-slug>/review.md` (fix rounds only — fix exactly the listed findings)
 4. `<ai>/catalog/layout.md` and the `### <Name>` catalog sections of the components
    in the plan. Do not read ADS source.
+
+## Translating page.json
+
+- Node → JSX element, `props` → props (strings as attributes, other values in `{}`),
+  `children` → children, icon nodes → `@ads/icons` imports (also inside props).
+- `"@slot:<id>"` → `file` of that slot in the manifest, `"@slot:<id>.alt"` → its `alt`;
+  a slot whose `file` is `null` means: drop the prop and keep the ADS default.
+- Allowed additions the tree cannot hold: controlled state and handlers via ADS
+  props/focused hooks, `useBreakpoint()` switches listed under `Responsive`, and
+  extracting repeated rows/items into typed constants.
+- Never change the copy, order or components of the tree; if it needs to change,
+  report it as a finding for the planner.
 
 ## Rules
 

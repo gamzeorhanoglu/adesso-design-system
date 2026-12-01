@@ -5,7 +5,7 @@ edits code. A fix round goes back to the builder with `review.md`.
 
 ## Read
 
-1. `ads-work/<page-slug>/layout-plan.md`
+1. `ads-work/<page-slug>/page.json` and `layout-plan.md`
 2. `ads-work/<page-slug>/media-manifest.json` (if present)
 3. `<ai>/references/composition.md` — section `Review rubric` only
 

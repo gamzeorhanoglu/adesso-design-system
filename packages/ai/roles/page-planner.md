@@ -1,6 +1,7 @@
 # Role: page planner
 
-Turns a page request into a layout plan with real content. Writes no code.
+Turns a page request into `page.json` (the page tree with real content) plus a short
+`layout-plan.md`. Writes no code.
 In `quick` mode the same agent continues as the builder right after this step.
 
 ## Read
@@ -31,25 +32,37 @@ In `quick` mode the same agent continues as the builder right after this step.
 - **Gaps**: if the request needs something ADS cannot express, list it under
   `Blocked` and stop that part. Never plan local CSS, inline styles or native controls.
 
-## Write `ads-work/<page-slug>/layout-plan.md`
+## Write `ads-work/<page-slug>/page.json` (structure and content, single source)
+
+The page tree every output (React, HTML, Figma) is built from. Shape:
+`<ai>/schema/page.schema.json`. Nodes are `{component, props, children}`; text is a
+string child; icons are nodes (`{component: "SearchIcon"}`), also inside props such
+as `leadingIcon`. Rules:
+
+- Plan the **desktop layout**; responsive switching is React-only and goes into
+  `layout-plan.md` under `Responsive`.
+- No callbacks, state, `className` or `style`. Repeated data (table rows, list
+  items) is written out as nodes or as plain data props.
+- Image slots: put `"@slot:<id>"` in the `src` prop and `"@slot:<id>.alt"` in the
+  alt prop; `<id>` is a short kebab-case name (e.g. `hero-1`) listed in `layout-plan.md`.
+- Set every prop whose ADS default is demo copy (the validator reports them).
+
+Then run `npx ads-ai validate ads-work/<page-slug>/page.json` and fix until clean.
+
+## Write `ads-work/<page-slug>/layout-plan.md` (short, no structure repeated)
 
 ```md
 # <Page title>
 type: <recipe> · mode: quick|full · language: <lang>
 
-## Sections
-1. <name> — Section surface=<…> spacing=<…> as=<…> aria-label="<…>"
-   Container size=<…>
-   Grid ratio=8-4 | columns=<n> | Stack direction=<…> justify=<…>
-   - <Component> { prop: value, … }
-   - Text variant=heading-lg as=h2: "<copy>"
-2. …
+## Intent
+<one or two lines: audience, main action, what leads the page>
+
+## Responsive (React only)
+<tablet/mobile switches from composition.md, e.g. Sidebar → TopNavigation device="mobile">
 
 ## Image slots
-- <section>/<component>.<prop>: <subject>, ratio <w:h>, alt "<text>"
-
-## Data
-<tables / lists as compact JSON or Markdown tables>
+- <id>: <section>/<component>.<prop> — <subject>, ratio <w:h>
 
 ## Blocked
 - <need> — why ADS cannot express it

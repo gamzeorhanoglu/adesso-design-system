@@ -182,3 +182,31 @@ export function validatePage(page, catalog, placeholderDefaults = {}) {
   }
   return findings;
 }
+
+// Substitutes "@slot:<id>" (file) and "@slot:<id>.alt" values from a media manifest.
+// A slot without a file drops every prop that points at it, keeping the ADS default.
+export function resolveSlots(page, manifest) {
+  const slots = new Map((manifest?.slots ?? []).map((slot) => [slot.slot, slot]));
+  const resolveString = (value) => {
+    const match = /^@slot:([a-z0-9-]+)(\.alt)?$/.exec(value);
+    if (!match) return { value };
+    const slot = slots.get(match[1]);
+    if (!slot || !slot.file) return { drop: true };
+    return { value: match[2] ? slot.alt ?? "" : slot.file };
+  };
+  const walk = (value) => {
+    if (Array.isArray(value)) return value.map(walk);
+    if (value !== null && typeof value === "object") {
+      const result = {};
+      for (const [key, item] of Object.entries(value)) {
+        if (typeof item === "string") {
+          const resolved = resolveString(item);
+          if (!resolved.drop) result[key] = resolved.value;
+        } else result[key] = walk(item);
+      }
+      return result;
+    }
+    return value;
+  };
+  return { ...page, tree: walk(page.tree) };
+}

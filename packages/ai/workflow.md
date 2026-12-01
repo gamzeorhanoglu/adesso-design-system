@@ -23,8 +23,8 @@ files listed for it, never the conversation history of the previous role.
 
 | File | Written by | Read by |
 |---|---|---|
+| `page.json` | planner | media, builder, reviewer, renderers |
 | `layout-plan.md` | planner | media, builder, reviewer |
-| `page.json` | planner (optional until the HTML/Figma modes exist) | builder, renderers |
 | `media-manifest.json` | media | builder, reviewer |
 | `review.md` | reviewer | builder (fix round) |
 
@@ -37,7 +37,7 @@ nodes are `{component, props, children}`, no callbacks or styling). Validate it 
 
 ## Roles
 
-- `<ai>/roles/page-planner.md` — page type, section structure, real content.
+- `<ai>/roles/page-planner.md` — page type, `page.json` (structure and real content).
 - `<ai>/roles/media-curator.md` — images for ADS image slots only.
 - `<ai>/roles/page-builder.md` — code from `@ads/ui-web` only.
 - `<ai>/roles/page-reviewer.md` — scripted checks first, then one visual review.

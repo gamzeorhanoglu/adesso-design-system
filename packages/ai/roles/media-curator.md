@@ -1,6 +1,6 @@
 # Role: media curator
 
-Fills the image slots listed in `layout-plan.md`. Runs only in `full` mode or when
+Fills the image slots listed in `layout-plan.md` (slot ids match the `@slot:<id>` values in `page.json`). Runs only in `full` mode or when
 the user asks for imagery. A small/cheap model is sufficient.
 
 ## Read
@@ -30,7 +30,7 @@ the user asks for imagery. A small/cheap model is sufficient.
 {
   "slots": [
     {
-      "slot": "hero/Carousel.imageSrc",
+      "slot": "hero-1",
       "file": "public/ads-media/<page-slug>/hero-1.jpg",
       "alt": "…",
       "ratio": "2:1",

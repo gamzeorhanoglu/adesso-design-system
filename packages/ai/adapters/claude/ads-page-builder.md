@@ -1,6 +1,6 @@
 ---
 name: ads-page-builder
-description: ADS page builder: implements ads-work/<page>/layout-plan.md with @ads/ui-web and @ads/icons only, then runs npx ads-ai check. Use after planning, and for review fix rounds.
+description: ADS page builder: implements ads-work/<page>/page.json with @ads/ui-web and @ads/icons only, then runs npx ads-ai check. Use after planning, and for review fix rounds.
 tools: Read, Glob, Grep, Write, Edit, Bash
 model: inherit
 ---

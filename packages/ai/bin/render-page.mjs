@@ -4,9 +4,10 @@
 // ADS packages are built for bundlers (extensionless imports, SVG imports), so the
 // page is bundled with the project's own esbuild (shipped with Vite) before it runs.
 import { existsSync } from "node:fs";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
+import { resolveSlots } from "./validate-page.mjs";
 import { pathToFileURL } from "node:url";
 
 const assetLoaders = {
@@ -81,13 +82,26 @@ function findH1Text(nodes) {
 
 const escapeHtml = (text) => text.replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]);
 
-export async function renderPage({ page, projectRoot, outDir }) {
+export async function renderPage({ page: sourcePage, projectRoot, outDir, manifest }) {
   const root = resolve(projectRoot);
+  // Media: copy slot files next to the HTML and point the tree at the copies.
+  const copied = { slots: [] };
+  for (const slot of manifest?.slots ?? []) {
+    if (!slot.file) {
+      copied.slots.push(slot);
+      continue;
+    }
+    await mkdir(join(outDir, "media"), { recursive: true });
+    await copyFile(resolve(root, slot.file), join(outDir, "media", basename(slot.file)));
+    copied.slots.push({ ...slot, file: `media/${basename(slot.file)}` });
+  }
+  const page = resolveSlots(sourcePage, copied);
   const esbuild = loadEsbuild(root);
   const work = join(root, "node_modules", ".cache", "ads-ai");
   await mkdir(work, { recursive: true });
   const entry = join(work, "render-entry.mjs");
-  const bundle = join(work, "render-bundle.cjs");
+  // Unique name: Node caches CJS modules by path, so a reused name would return stale HTML.
+  const bundle = join(work, `render-bundle-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}.cjs`);
   const cssEntry = join(work, "render-styles.css");
   await mkdir(outDir, { recursive: true });
 
@@ -103,7 +117,7 @@ export async function renderPage({ page, projectRoot, outDir }) {
       define: { "process.env.NODE_ENV": '"production"' },
       logLevel: "silent"
     });
-    const { html } = await import(`${pathToFileURL(bundle).href}?t=${Date.now()}`);
+    const { html } = await import(pathToFileURL(bundle).href);
 
     await writeFile(cssEntry, '@import "@ads/css";\n');
     const css = await esbuild.build({

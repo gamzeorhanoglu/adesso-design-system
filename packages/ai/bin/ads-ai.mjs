@@ -6,7 +6,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { validatePage } from "./validate-page.mjs";
+import { resolveSlots, validatePage } from "./validate-page.mjs";
 import { renderPage } from "./render-page.mjs";
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -260,7 +260,9 @@ async function render(rest) {
   }
   const outArg = options.find((option) => option.startsWith("--out="));
   const outDir = resolve(outArg ? outArg.split("=")[1] : join(dirname(resolve(path)), "html"));
-  const result = await renderPage({ page, projectRoot: process.cwd(), outDir });
+  const manifestPath = join(dirname(resolve(path)), "media-manifest.json");
+  const manifest = existsSync(manifestPath) ? JSON.parse(await readFile(manifestPath, "utf8")) : undefined;
+  const result = await renderPage({ page, projectRoot: process.cwd(), outDir, manifest });
   console.log(`ads-ai render wrote:\n- ${relative(process.cwd(), result.html)}\n- ${relative(process.cwd(), result.css)}`);
 }
 
@@ -361,6 +363,11 @@ export const Bad = () => (
   const badMessages = validatePage(badTree, catalog, placeholders).map((finding) => finding.message).join("\n");
   for (const expected of ["lowercase slug", "`type` must be one of", "must be one of", "not allowed", "not exported", "Icon-only Button", "`section` landmark", "exactly one h1"]) {
     if (!badMessages.includes(expected)) failures.push(`validate: bad tree did not report "${expected}"`);
+  }
+  const slotTree = { page: "x", type: "other", tree: [{ component: "CardContent", props: { imageSrc: "@slot:a", imageAlt: "@slot:a.alt", other: "@slot:b" } }] };
+  const resolved = resolveSlots(slotTree, { slots: [{ slot: "a", file: "m/a.jpg", alt: "A" }, { slot: "b", file: null }] }).tree[0].props;
+  if (resolved.imageSrc !== "m/a.jpg" || resolved.imageAlt !== "A" || "other" in resolved) {
+    failures.push(`validate: slot resolution gave ${JSON.stringify(resolved)}`);
   }
   if (!existsSync(join(packageRoot, "schema/page.schema.json"))) failures.push("missing schema/page.schema.json");
 
