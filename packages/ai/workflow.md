@@ -98,7 +98,7 @@ nodes are `{component, props, children}`, no callbacks or styling). Validate it 
 - `<ai>/roles/page-reviewer.md` — scripted checks first, then one visual review.
 - `<ai>/roles/ux-reviewer.md` — full mode: heuristic judgement, evidence-marked findings.
 - `<ai>/roles/visual-designer.md` — full mode: composes layout at plan time, critiques the
-  screenshots after the build; rules live in `<ai>/references/house-style.md`.
+  screenshots after the build; rules live in `<ai>/references/layout-rules.md`.
 
 ## Context budget rules (every role)
 

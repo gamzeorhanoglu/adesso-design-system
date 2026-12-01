@@ -8,8 +8,8 @@ In `quick` mode the same agent continues as the builder right after this step.
 
 0. `ads-work/<page-slug>/brief.md` if the art director wrote one; in `full` mode also
    `<ai>/roles/ux-designer.md` and the **Phase 1** part of `<ai>/roles/visual-designer.md`
-   with `<ai>/references/house-style.md` (and `ads-house-style.md` at the project root if it
-   exists); apply them while deciding sections. The house-style `user` rules are binding.
+   with `<ai>/references/layout-rules.md` (and `ads-layout-rules.md` at the project root if it
+   exists); apply them while deciding sections. The layout-rules `user` rules are binding.
 1. `<ai>/catalog/layout.md`
 2. `<ai>/references/composition.md`
 3. `<ai>/references/recipes/index.md`, then the one recipe that matches the request
@@ -73,7 +73,7 @@ type: <recipe> · mode: quick|full · language: <lang>
 <per `<ai>/roles/ux-designer.md`>
 
 ## Layout decisions (full mode)
-<per `<ai>/roles/visual-designer.md`, one line each with the house-style rule id>
+<per `<ai>/roles/visual-designer.md`, one line each with the layout-rule id>
 
 ## Responsive (React only)
 <tablet/mobile switches from composition.md, e.g. Sidebar → TopNavigation device="mobile">

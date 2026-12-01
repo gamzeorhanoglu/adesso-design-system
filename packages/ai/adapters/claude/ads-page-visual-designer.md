@@ -1,6 +1,6 @@
 ---
 name: ads-page-visual-designer
-description: ADS visual designer (full mode only): decides placement, grouping, reading order and visual weight from the house-style rules; critiques the built page from the reviewer screenshots; writes review-visual.md. Never edits code.
+description: ADS visual designer (full mode only): decides placement, grouping, reading order and visual weight from the layout-rules rules; critiques the built page from the reviewer screenshots; writes review-visual.md. Never edits code.
 tools: Read, Glob, Grep, Write, Bash
 model: sonnet
 ---

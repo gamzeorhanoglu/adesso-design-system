@@ -1,4 +1,4 @@
-# House style: layout decisions
+# Layout rules
 
 Placement, grouping and hierarchy rules for ADS pages. The visual designer applies them at
 plan time and checks them after the build. ADS fixes colour, type, spacing and variants; these
@@ -38,7 +38,7 @@ Each rule: what, why, source. `user` rules come from a design decision and alway
 When the user corrects a placement, grouping or hierarchy decision:
 
 1. Restate it as one rule (what, why) and confirm it with the user.
-2. In a product project, append it to `ads-house-style.md` at the project root (read together
+2. In a product project, append it to `ads-layout-rules.md` at the project root (read together
    with this file; project rules override). In the ADS repository, add it here with the next id
    and `user`.
 3. Re-run the visual designer's plan check on pages that already exist only when asked.

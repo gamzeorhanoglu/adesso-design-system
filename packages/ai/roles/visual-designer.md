@@ -6,7 +6,7 @@ variants are fixed; this role decides composition only. `full` mode, two phases.
 
 ## Read
 
-1. `<ai>/references/house-style.md`, plus `ads-house-style.md` at the project root if it exists
+1. `<ai>/references/layout-rules.md`, plus `ads-layout-rules.md` at the project root if it exists
    (project rules override). `user` rules always win over `default` rules.
 2. Phase 1: `brief.md`, `page.json`, `layout-plan.md`. Phase 2: the screenshots in
    `shots/`, `review.md` (the layout audit findings) and `page.json`.
@@ -59,4 +59,4 @@ ADS gaps:
 ```
 
 Never change tokens, colours, type or variants, and never edit code. When the user overrides a
-decision, follow `house-style.md` → "Adding a rule".
+decision, follow `layout-rules.md` → "Adding a rule".
