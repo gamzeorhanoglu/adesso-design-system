@@ -1,9 +1,10 @@
-description = "Compose a page from ADS (@ads/ui-web) using the @ads/ai workflow. Args: [quick|full] <page request>"
+description = "Compose a page from ADS (@ads/ui-web) using the @ads/ai workflow. Args: <page request>"
 prompt = """
 Follow node_modules/@ads/ai/workflow.md, where <ai> means node_modules/@ads/ai.
-First ask the one start question from "Start: ask once" in workflow.md (depth quick/full,
-output React/HTML/Figma), skipping what the request already states ("full" prefix = full),
-and wait for the answer before planning.
+New page: run `full`; ask the output once (React, HTML or Figma; skip if stated), plan, show
+`npx ads-ai outline` of page.json and wait for approval before building. Existing ads-work page: route by
+request type per "Existing page" in workflow.md (design change = full on affected sections,
+content/behaviour = quick).
 Run the roles in order in this session, writing the hand-off files under ads-work/<page-slug>/.
 The project AGENTS.md rules take precedence.
 

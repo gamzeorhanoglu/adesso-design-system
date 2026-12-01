@@ -31,9 +31,12 @@ npx ads-ai init                      # or --tools=claude,codex
 `ads-ai` block in `AGENTS.md` (read natively by Codex) and makes `CLAUDE.md` /
 `GEMINI.md` import `AGENTS.md`. Re-running it updates the same files.
 
-Then ask any tool for a page, e.g. "build the orders dashboard". The agent first asks
-once for the depth (`quick` or `full`) and the output (React, HTML or Figma); state them
-in the request ("full: build the product landing page as HTML") to skip the question. Gemini: `/ads:page full …`. Hand-off
+Then ask any tool for a page, e.g. "build the orders dashboard". New pages run in `full` mode: the agent asks once for the output (React, HTML or Figma),
+plans, shows a short outline (`npx ads-ai outline`) and waits for your approval before building.
+Later updates go by request type: design changes (layout, cards, hierarchy…) run `full` on the
+affected sections, content or behaviour edits run `quick`.
+
+Hand-off
 files go to `ads-work/<page-slug>/`; commit or ignore them per project.
 
 ```bash
@@ -53,8 +56,7 @@ document base (box-sizing, body margin and font). Serve the folder over HTTP to 
 
 - Agents read the generated catalog (~30 KB total, read by section) instead of
   ADS source, one recipe instead of all, and hand-off files instead of history.
-- `quick` mode (default) is planner + builder in one pass with scripted checks only.
-- `full` mode adds media and one visual review with at most two fix rounds; the
+- `full` mode (default) adds art direction, UX decisions, media and one visual plus one UX review with at most two fix rounds; the
   Claude adapters run media on Haiku and planning/review on Sonnet.
 - Compliance is a script (`ads-ai check`), not an agent.
 

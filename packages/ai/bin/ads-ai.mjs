@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { isInactiveProp, resolveSlots, validatePage } from "./validate-page.mjs";
 import { renderPage } from "./render-page.mjs";
 import { buildFigmaPlan } from "./figma-plan.mjs";
+import { outlinePage } from "./outline-page.mjs";
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const [command, ...args] = process.argv.slice(2);
@@ -282,6 +283,14 @@ async function figmaPlan(rest) {
   console.log(`ads-ai figma-plan wrote ${relative(process.cwd(), out)}: ${plan.ops.length} top-level node(s), ${plan.needsInspection.length} need inspection, ${plan.missing.length} missing.`);
 }
 
+async function outline(rest) {
+  if (!rest[0]) {
+    console.error("Usage: ads-ai outline <ads-work/page/page.json>");
+    process.exit(1);
+  }
+  console.log(outlinePage(JSON.parse(await readFile(rest[0], "utf8"))));
+}
+
 async function selftest() {
   const failures = [];
   const expect = (label, path, source, rules) => {
@@ -442,6 +451,10 @@ export const Bad = () => (
   const exampleErrors = validatePage(example, catalog, placeholders).filter((finding) => finding.severity !== "warn");
   if (exampleErrors.length) failures.push(`examples/orders-dashboard/page.json is invalid: ${exampleErrors[0].message}`);
   if (buildFigmaPlan(example, figmaCatalog).missing.length) failures.push("examples/orders-dashboard/page.json uses a component without a Figma node");
+  const outlineText = outlinePage(example);
+  if (!/Sidebar/.test(outlineText) || !/TableRow ×6/.test(outlineText) || outlineText.length > 2500) {
+    failures.push(`outline: example outline looks wrong (${outlineText.length} chars)`);
+  }
   if (!existsSync(join(packageRoot, "schema/page.schema.json"))) failures.push("missing schema/page.schema.json");
 
   const project = await mkdtemp(join(tmpdir(), "ads-ai-"));
@@ -479,12 +492,14 @@ const usage = `Usage:
   ads-ai validate <page.json...>                            verify an ads-work page tree against the catalog
   ads-ai render <page.json> [--out=dir]                     render a page tree to static HTML + CSS (needs esbuild)
   ads-ai figma-plan <page.json> [--out=file]                build an ordered Figma build plan from a page tree
+  ads-ai outline <page.json>                                short readable outline for plan approval
   ads-ai selftest                                           verify this package`;
 
 if (command === "check") await check(args);
 else if (command === "validate") await validate(args);
 else if (command === "render") await render(args);
 else if (command === "figma-plan") await figmaPlan(args);
+else if (command === "outline") await outline(args);
 else if (command === "init") await init(args);
 else if (command === "selftest") await selftest();
 else {

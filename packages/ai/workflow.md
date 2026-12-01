@@ -7,31 +7,42 @@ tools with subagents may run a role as a subagent, the contract stays the same.
 `<ai>` below means this package's directory: `node_modules/@ads/ai` in a
 consuming project, `packages/ai` inside the ADS repository.
 
-## Start: ask once
+## New page: ask, plan, approve, build
 
-Before any work on a new page, ask the user **one short question** that settles the two
-choices below. Skip every part they already stated in the request ("full", "prototype",
-"in Figma", "as HTML", "React"). If both are stated, do not ask; just start.
+1. **Ask the output once** (skip if the request states it):
+   > What should I produce: **React code** (default), **static HTML**, or a **Figma frame**?
+2. **Plan** in `full` mode: art director, planner with UX decisions (`brief.md`,
+   `page.json`, `layout-plan.md`). Validate `page.json`.
+3. **Approval gate.** Show the user the intent (from `brief.md`), the UX decisions and
+   `npx ads-ai outline ads-work/<page>/page.json`, then **wait for approval or changes**.
+   Do not run media or build before approval. Changes go back to the planner.
+4. **Build** the chosen output, then reviewer and UX reviewer, at most 2 fix rounds.
 
-> Two quick questions so I build the right thing:
-> 1. **Depth** — `quick` (prototype, one pass, scripted checks) or `full` (a page that
->    will be shown: art direction, UX decisions, media, visual and UX review)?
-> 2. **Output** — React code (default), static HTML, or a Figma frame?
+Record the answers as the first line of `layout-plan.md` (`mode: … · output: …`).
 
-Offer a recommendation based on the wording (a deliverable, a customer or a launch
-suggests `full`). Wait for the answer; do not start planning first. Continuing work on an
-existing `ads-work/<page>/` keeps its earlier answers. Record them as the first line of
-`layout-plan.md` (`mode: … · output: …`).
+## Existing page: route by the kind of request
+
+Updates to a page that already has `ads-work/<page>/` do not rerun everything. Classify
+the request:
+
+| Request | Route |
+|---|---|
+| **Design**: layout, hierarchy, which component or pattern, cards, density, spacing or surface, imagery, a new section, "make it look/feel…" | `full` on the affected sections: planner with UX decisions (skip the art director unless the intent changed), build, reviewer and UX reviewer, one round. No approval gate unless the structure changes a lot. |
+| **Content or behaviour**: copy, data values, a label, a prop value, a bug, wiring, an accessibility name | `quick`: edit `page.json` (or code), rebuild, `ads-ai validate`/`check`. No reviewers. |
+| **Unclear** | Treat as design. |
+
+The design agents live in `full`, so anything that changes how the page looks or is
+organised goes through them. When a quick edit makes the page fail validation with
+UX warnings, mention them to the user.
 
 ## Modes
 
 | Mode | When | Roles | Review |
 |---|---|---|---|
-| `quick` (default) | prototypes, tests, a single screen | planner and builder in one pass | `ads-ai check` only |
-| `full` | a real page or flow that will be shown | art director → planner (with UX decisions) → media → builder → reviewer → UX reviewer | one visual review and one UX review, at most 2 fix rounds |
+| `full` | every new page and every design change | art director → planner (with UX decisions) → media → builder → reviewer → UX reviewer | one visual review and one UX review, at most 2 fix rounds |
+| `quick` | content/behaviour edits to an existing page; prototypes when the user asks | planner and builder in one pass | `ads-ai check` only |
 
-`full` costs noticeably more (extra roles and two reviews); recommend it only for a
-real deliverable, and `quick` otherwise.
+`full` costs more (extra roles and two reviews) but is bounded: at most 2 fix rounds.
 
 ## Output modes
 
