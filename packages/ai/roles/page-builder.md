@@ -9,7 +9,8 @@ structure decisions of its own; if the plan is impossible, stop and report.
 1. `ads-work/<page-slug>/page.json` (run `npx ads-ai validate` on it first; stop if it fails)
    and `ads-work/<page-slug>/layout-plan.md` (`Responsive` and `Blocked` only)
 2. `ads-work/<page-slug>/media-manifest.json` (if present)
-3. `ads-work/<page-slug>/review.md` (fix rounds only — fix exactly the listed findings)
+3. `ads-work/<page-slug>/review.md` and `review-ux.md` (fix rounds only — fix exactly the
+   blocker/high findings listed; keep what `good:` says to keep)
 4. `<ai>/catalog/layout.md` and the `### <Name>` catalog sections of the components
    in the plan. Do not read ADS source.
 

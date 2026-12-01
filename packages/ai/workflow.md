@@ -12,7 +12,7 @@ consuming project, `packages/ai` inside the ADS repository.
 | Mode | When | Roles | Review |
 |---|---|---|---|
 | `quick` (default) | prototypes, tests, a single screen | planner and builder in one pass | `ads-ai check` only |
-| `full` | a real page or flow that will be shown | planner → media → builder → reviewer | one visual review, at most 2 fix rounds |
+| `full` | a real page or flow that will be shown | art director → planner (with UX decisions) → media → builder → reviewer → UX reviewer | one visual review and one UX review, at most 2 fix rounds |
 
 Use `full` only when the user asks for it or names a real deliverable.
 
@@ -25,8 +25,11 @@ files listed for it, never the conversation history of the previous role.
 |---|---|---|
 | `page.json` | planner | media, builder, reviewer, renderers |
 | `layout-plan.md` | planner | media, builder, reviewer |
+| `brief.md` | art director | planner, ux reviewer |
 | `media-manifest.json` | media | builder, reviewer |
-| `review.md` | reviewer | builder (fix round) |
+| `review.md` | reviewer | builder (fix round), ux reviewer |
+| `shots/*.png` | reviewer | ux reviewer |
+| `review-ux.md` | ux reviewer | builder (fix round) |
 
 `page.json` is the machine-readable page tree (shape: `<ai>/schema/page.schema.json`;
 nodes are `{component, props, children}`, no callbacks or styling). Validate it with
@@ -37,10 +40,13 @@ nodes are `{component, props, children}`, no callbacks or styling). Validate it 
 
 ## Roles
 
-- `<ai>/roles/page-planner.md` — page type, `page.json` (structure and real content).
+- `<ai>/roles/art-director.md` — full mode: intent, lead, density, rhythm (`brief.md`).
+- `<ai>/roles/page-planner.md` — page type, `page.json` (structure and real content);
+  applies `<ai>/roles/ux-designer.md` (pattern choices, states) while planning.
 - `<ai>/roles/media-curator.md` — images for ADS image slots only.
 - `<ai>/roles/page-builder.md` — code from `@ads/ui-web` only.
 - `<ai>/roles/page-reviewer.md` — scripted checks first, then one visual review.
+- `<ai>/roles/ux-reviewer.md` — full mode: heuristic judgement, evidence-marked findings.
 
 ## Context budget rules (every role)
 

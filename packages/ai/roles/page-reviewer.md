@@ -22,7 +22,8 @@ vague link text, long headings/labels) are for you to weigh.
 1. `npx ads-ai check <changed-dir>` must pass; if not, return its output as the
    only finding.
 2. Open the page in a browser and take one screenshot at each width:
-   375, 900 and 1440 px. No more screenshots unless a finding needs a close-up.
+   375, 900 and 1440 px and save them as `ads-work/<page-slug>/shots/375.png`, `900.png`,
+   `1440.png` (the UX reviewer reuses them). No more screenshots unless a finding needs a close-up.
 3. Score the rubric. Report only findings that change what the builder must do,
    each tied to a plan section and an ADS-only fix (prop, primitive, order).
 4. Stop after the second fix round even if minor findings remain; list them as

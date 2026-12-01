@@ -166,7 +166,9 @@ const adapterTargets = {
     ["adapters/claude/ads-page-planner.md", ".claude/agents/ads-page-planner.md"],
     ["adapters/claude/ads-media-curator.md", ".claude/agents/ads-media-curator.md"],
     ["adapters/claude/ads-page-builder.md", ".claude/agents/ads-page-builder.md"],
-    ["adapters/claude/ads-page-reviewer.md", ".claude/agents/ads-page-reviewer.md"]
+    ["adapters/claude/ads-page-reviewer.md", ".claude/agents/ads-page-reviewer.md"],
+    ["adapters/claude/ads-page-art-director.md", ".claude/agents/ads-page-art-director.md"],
+    ["adapters/claude/ads-page-ux-reviewer.md", ".claude/agents/ads-page-ux-reviewer.md"]
   ],
   gemini: [["adapters/gemini/ads-page.toml", ".gemini/commands/ads/page.toml"]],
   codex: []
@@ -412,14 +414,14 @@ export const Bad = () => (
     await init([project], { quiet: true });
     const agents = await readFile(join(project, "AGENTS.md"), "utf8");
     if (agents.split(blockStart).length !== 2) failures.push("init: AGENTS.md block must be written exactly once");
-    for (const path of [".claude/agents/ads-page-builder.md", ".gemini/commands/ads/page.toml", "CLAUDE.md", "GEMINI.md"]) {
+    for (const path of [".claude/agents/ads-page-builder.md", ".claude/agents/ads-page-ux-reviewer.md", ".gemini/commands/ads/page.toml", "CLAUDE.md", "GEMINI.md"]) {
       if (!existsSync(join(project, path))) failures.push(`init: missing ${path}`);
     }
   } finally {
     await rm(project, { recursive: true, force: true });
   }
 
-  for (const file of ["workflow.md", "roles/page-planner.md", "roles/media-curator.md", "roles/page-builder.md", "roles/page-reviewer.md", "references/composition.md", "references/imagery.md", "references/recipes/index.md"]) {
+  for (const file of ["workflow.md", "roles/page-planner.md", "roles/media-curator.md", "roles/page-builder.md", "roles/page-reviewer.md", "roles/art-director.md", "roles/ux-designer.md", "roles/ux-reviewer.md", "references/ux-patterns.md", "references/composition.md", "references/imagery.md", "references/recipes/index.md"]) {
     if (!existsSync(join(packageRoot, file))) failures.push(`missing ${file}`);
   }
   const index = await readFile(join(packageRoot, "references/recipes/index.md"), "utf8");

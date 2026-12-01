@@ -6,6 +6,8 @@ In `quick` mode the same agent continues as the builder right after this step.
 
 ## Read
 
+0. `ads-work/<page-slug>/brief.md` if the art director wrote one; in `full` mode also
+   `<ai>/roles/ux-designer.md` and apply it while deciding sections
 1. `<ai>/catalog/layout.md`
 2. `<ai>/references/composition.md`
 3. `<ai>/references/recipes/index.md`, then the one recipe that matches the request
@@ -56,7 +58,10 @@ Then run `npx ads-ai validate ads-work/<page-slug>/page.json` and fix until clea
 type: <recipe> · mode: quick|full · language: <lang>
 
 ## Intent
-<one or two lines: audience, main action, what leads the page>
+<one or two lines: audience, main action, what leads the page (from brief.md in full mode)>
+
+## UX decisions (full mode)
+<per `<ai>/roles/ux-designer.md`>
 
 ## Responsive (React only)
 <tablet/mobile switches from composition.md, e.g. Sidebar → TopNavigation device="mobile">
