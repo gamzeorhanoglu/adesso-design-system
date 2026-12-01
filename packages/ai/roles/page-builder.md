@@ -26,6 +26,8 @@ design decisions the plan did not make; if the plan is impossible, stop and repo
   says `null`.
 - Data from the plan goes into typed constants in the same file or a sibling
   `*.data.ts`, not into JSX literals repeated per row.
+- Viewport-dependent structure uses `useBreakpoint()` from `@ads/ui-web`
+  (see composition.md); never media queries or window listeners in the page.
 - State and behaviour come from ADS components' controlled props; custom
   behaviour goes into a focused hook, never into presentation.
 

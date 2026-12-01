@@ -1,17 +1,19 @@
 # Recipe: dashboard
 
-App shell, container `wide`, compact density.
+App shell, container `wide`, compact density. `const { device, isMobile, isDesktop } = useBreakpoint();`
 
 ```
-Stack direction=horizontal gap=xs align=stretch
-├─ Sidebar items=[…] profile={…}
+desktop/tablet: Stack direction=horizontal gap=xs align=stretch
+├─ Sidebar items=[…] profile={…} errorItemLabel="…" defaultOpen={isDesktop}
+mobile: TopNavigation device="mobile" above the main Section (no Sidebar)
 └─ Section as=main surface=base spacing=md aria-label="<page>"
-   Container size=wide
+   Container size=wide device={device}
    Stack gap=lg
    ├─ Header row: Stack direction=horizontal justify=between align=end wrap
    │  ├─ Stack gap=xs: Breadcrumb · Text heading-xl as=h1 · Text body-md-regular (date range / scope)
    │  └─ ButtonGroup: Button outline "Export" · Button primary "<main action>"
-   ├─ KPI row: Grid columns=4 gap=md → 4 × CardKpi (or CardStats for single numbers)
+   ├─ KPI row: desktop → Grid columns=2 gap=md → CardKpi × 4
+   │           tablet/mobile → Grid columns=4 gap=md → CardStats × 4 (collapses itself)
    ├─ Main: Grid ratio=8-4 gap=md
    │  ├─ Stack gap=sm: Text heading-sm as=h2 · TabGroup variant=secondary · Table (TableHeader, 5–8 TableRow, TableFooter)
    │  └─ Stack gap=md: Text heading-sm as=h2 "Notifications" · NotificationList / NotificationMessage × 3
@@ -22,5 +24,4 @@ Set `Sidebar errorItemLabel` (it renders a sign-out style item, e.g. "Sign out")
 Content: domain metrics with units and trends (`increase`/`decrease`), table
 cells mixing `person`, `status`, `tag`, `value` and `actions` types, dates relative
 to today. `CardKpi`: `showIncrease`/`showDecrease` only when the metric has that
-trend. Desktop-first: below 768 px the shell overflows (see composition.md, Known
-ADS limits); list a mobile layout under `Blocked` if the request needs one.
+trend. Mobile: `heading-lg` h1, table reduced to 2–3 columns.

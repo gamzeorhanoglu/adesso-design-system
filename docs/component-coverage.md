@@ -109,7 +109,8 @@ documentation-only placeholder and has no code component. Surfaces map to
 Grids are responsive through `layout/breakpoint/tablet` (768) and
 `layout/breakpoint/desktop` (1200): below tablet every grid is one column and every
 `GridItem` spans the full row; below desktop 3, 4 and 6 columns and ratios become two
-columns, while 12-column grids keep their spans. The Stack set shows each
+columns, while 12-column grids keep their spans. `useBreakpoint()` exposes the same breakpoints to pages for
+structural switches (e.g. Sidebar ↔ mobile TopNavigation) without CSS. The Stack set shows each
 Align/Justify/Wrap value once on the horizontal md stack instead of the full matrix.
 
 The Table page is implemented as a composition family: `Table` (container),

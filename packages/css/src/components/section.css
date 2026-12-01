@@ -1,6 +1,8 @@
 .ads-section {
   box-sizing: border-box;
   width: 100%;
+  /* Lets a Section shrink beside a Sidebar in a horizontal Stack instead of overflowing. */
+  min-width: 0;
   padding-block: var(--ads-layout-layout-scale-md);
   background: var(--ads-color-background-page);
 }

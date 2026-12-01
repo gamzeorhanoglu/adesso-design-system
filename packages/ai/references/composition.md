@@ -7,16 +7,22 @@ components. Values refer to props in `<ai>/catalog/layout.md`.
 
 - Marketing/content pages: `TopNavigation` → `Section`s → `Footer`.
 - Application pages: `Sidebar` beside `Section as="main"` (in `Stack direction="horizontal" gap="xs" align="stretch"`); the main area stacks its own `Section`s.
+- Responsive switches use `useBreakpoint()` (catalog → Hooks), never CSS:
+  - `mobile` (< 768): render `TopNavigation device="mobile"` above the main
+    `Section` instead of the `Sidebar`; pass `device` to every component and
+    `Container` that has a `device` prop.
+  - `tablet` (768–1199): keep the `Sidebar` with `defaultOpen={isDesktop}` so it
+    starts collapsed.
+  - `desktop` (≥ 1200): full layout.
 - Every `Section` holds one `Container`; pick `size` by page type:
   `narrow` forms, settings and reading · `default` marketing and detail pages ·
   `wide` dashboards and tables · `full` only for edge-to-edge media (`Carousel`).
 - Known ADS limits (record under `Blocked` when a request depends on them):
   - `Carousel` has fixed frames (desktop 1440×720, mobile 393×720).
-  - `CardKpi` is 361 px wide and `Table` does not reflow; neither fits a 375 px
-    viewport beside a `Sidebar`.
-  - ADS has no viewport hook, so a page cannot switch `Sidebar` ↔
-    `TopNavigation device="mobile"` by itself; application shells are desktop-first
-    until such a hook is approved.
+  - `CardKpi` is a fixed 361 px card: beside an open `Sidebar` use at most
+    `Grid columns={2}` on desktop; on tablet and mobile use the fluid `CardStats`.
+  - `Table` does not reflow; on mobile show at most 2–3 columns (drop secondary
+    columns with `isMobile`).
   - No hero, image or empty-state primitive beyond `TableEmpty`.
 
 ## Rhythm
