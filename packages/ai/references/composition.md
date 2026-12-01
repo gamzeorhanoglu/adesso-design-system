@@ -35,6 +35,23 @@ components. Values refer to props in `<ai>/catalog/layout.md`.
 - Inside a section: `Stack gap="lg"` between header block and content,
   `gap="md"` between groups, `gap="sm"` inside a group, `gap="xs"` label/value pairs.
 
+## Toolbars and filter rows
+
+Controls in one row must look like one family:
+
+- Same row = same height and one centre line: `Stack direction="horizontal" align="center"`.
+  Fields (`SearchInput`, `Dropdown`, `Input`) are 48 px; do not mix them with `Chip size="large"`
+  (48 px, large type) unless the chips are the primary control. Quick filters use
+  `Chip size="medium"`.
+- Hide field labels in a toolbar (`Dropdown showLabel={false}` keeps its accessible name
+  `"<label>: <value>"`); a label above one field breaks the row's centre line.
+- `SearchInput` needs a `placeholder` (it has none by default and shows only an icon).
+- Wrap a `ChipGroup` in its own `Stack direction="horizontal" align="center"`: ADS sets
+  `align-self: flex-start` on it, so the parent cannot centre it.
+- Primary controls first (search), then narrowing controls (dropdowns), quick filters last
+  and visually lightest.
+- Verify with the layout audit; do not trust the code.
+
 ## Section header block
 
 `Stack gap="sm"`: optional eyebrow `Text variant="label-md-standard"`, title

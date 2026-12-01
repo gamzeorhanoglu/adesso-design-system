@@ -455,6 +455,12 @@ export const Bad = () => (
   if (!/Sidebar/.test(outlineText) || !/TableRow ×6/.test(outlineText) || outlineText.length > 2500) {
     failures.push(`outline: example outline looks wrong (${outlineText.length} chars)`);
   }
+  const hiddenLabel = validatePage(
+    { page: "x", type: "other", tree: [{ component: "Section", props: { as: "main", "aria-label": "A" }, children: [{ component: "Text", props: { as: "h1" }, children: "T" }, { component: "Dropdown", props: { label: "Departman", showLabel: false, options: [], placeholder: "Hepsi" } }, { component: "Input", props: { showLabel: false } }] }] },
+    catalog,
+    placeholders
+  ).filter((finding) => /needs a visible `label`/.test(finding.message));
+  if (hiddenLabel.length !== 1 || !hiddenLabel[0].path.includes("Input")) failures.push(`validate: hidden Dropdown label must pass, unlabeled Input must fail; got ${JSON.stringify(hiddenLabel)}`);
   if (!existsSync(join(packageRoot, "schema/page.schema.json"))) failures.push("missing schema/page.schema.json");
 
   const project = await mkdtemp(join(tmpdir(), "ads-ai-"));
@@ -471,7 +477,7 @@ export const Bad = () => (
     await rm(project, { recursive: true, force: true });
   }
 
-  for (const file of ["workflow.md", "roles/page-planner.md", "roles/media-curator.md", "roles/page-builder.md", "roles/page-reviewer.md", "roles/art-director.md", "roles/ux-designer.md", "roles/ux-reviewer.md", "roles/figma-builder.md", "references/ux-patterns.md", "references/composition.md", "references/imagery.md", "references/recipes/index.md"]) {
+  for (const file of ["workflow.md", "roles/page-planner.md", "roles/media-curator.md", "roles/page-builder.md", "roles/page-reviewer.md", "roles/art-director.md", "roles/ux-designer.md", "roles/ux-reviewer.md", "roles/figma-builder.md", "references/ux-patterns.md", "references/layout-audit.js", "references/composition.md", "references/imagery.md", "references/recipes/index.md"]) {
     if (!existsSync(join(packageRoot, file))) failures.push(`missing ${file}`);
   }
   const index = await readFile(join(packageRoot, "references/recipes/index.md"), "utf8");

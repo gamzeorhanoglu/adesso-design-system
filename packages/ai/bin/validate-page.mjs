@@ -40,7 +40,7 @@ export function isInactiveProp(component, prop, valueOf) {
   return !values.some((allowed) => (allowed.startsWith("!") ? current !== allowed.slice(1) : current === allowed));
 }
 
-const passthroughProps = new Set(["id", "role", "title", "lang", "href", "target", "rel", "name", "value", "type"]);
+const passthroughProps = new Set(["id", "role", "title", "lang", "href", "target", "rel", "name", "value", "type", "placeholder", "autoComplete", "maxLength", "minLength", "required", "readOnly", "disabled", "pattern", "inputMode", "rows", "cols"]);
 const forbiddenProps = new Set(["className", "style", "dangerouslySetInnerHTML", "ref", "key"]);
 const nodeKeys = new Set(["component", "props", "children"]);
 
@@ -126,11 +126,17 @@ export function validatePage(page, catalog, placeholderDefaults = {}) {
 
   // Accessibility and UX rules a script can decide. Judgement stays with the UX reviewer role.
   function mechanicalRules(name, props, node, here, ancestors) {
+    // SearchInput shows only an icon until it has a value: without a placeholder it gives no hint.
+    if (name === "SearchInput" && !(typeof props.placeholder === "string" && props.placeholder.trim())) {
+      warn(here, "SearchInput has no `placeholder`; an empty search box shows only an icon. Say what can be searched.");
+    }
     if (needsName.has(name) && !labelOf(props)) add(here, `${name} needs \`aria-label\`.`);
     if (needsGroupName.has(name) && !labelOf(props) && !ancestors.some((ancestor) => inGroup.has(ancestor))) {
       add(here, `${name} outside a selection group needs \`aria-label\`.`);
     }
-    if (needsField.has(name) && !labelOf(props) && !(typeof props.label === "string" && props.label.trim() && props.showLabel !== false)) {
+    // Dropdown names its trigger "<label>: <value>" even with showLabel={false} (checked in source).
+    const labelSurvivesHiding = name === "Dropdown";
+    if (needsField.has(name) && !labelOf(props) && !(typeof props.label === "string" && props.label.trim() && (props.showLabel !== false || labelSurvivesHiding))) {
       add(here, `${name} needs a visible \`label\` (or \`aria-label\` when \`showLabel\` is false).`);
     }
     if (name === "Text") {

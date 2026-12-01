@@ -25,9 +25,15 @@ vague link text, long headings/labels) are for you to weigh.
    `get_screenshot` instead.) Otherwise open the page in a browser and take one screenshot at each width:
    375, 900 and 1440 px and save them as `ads-work/<page-slug>/shots/375.png`, `900.png`,
    `1440.png` (the UX reviewer reuses them). No more screenshots unless a finding needs a close-up.
-3. Score the rubric. Report only findings that change what the builder must do,
+3. **Layout audit at each width.** Run `<ai>/references/layout-audit.js` with the browser's
+   JavaScript tool (paste the whole expression) at 375, 900 and 1440. Every `findings` entry is
+   a finding to report (`row-misaligned`, `field-height-mismatch`, `text-overflow`,
+   `page-horizontal-scroll`, `grid-orphan`): these are measured, not opinions. Fix them in the
+   page (props, structure) or, when the cause is an ADS component, record it under
+   `ADS gaps` in `review.md`; never patch ADS CSS from a product.
+4. Score the rubric. Report only findings that change what the builder must do,
    each tied to a plan section and an ADS-only fix (prop, primitive, order).
-4. Stop after the second fix round even if minor findings remain; list them as
+5. Stop after the second fix round even if minor findings remain; list them as
    `deferred`.
 
 ## Write `ads-work/<page-slug>/review.md`
@@ -37,5 +43,7 @@ round: 1|2 · verdict: pass|fix
 - [section 2] Grid ratio=8-4 collapses the KPI cards under the table at 900px → use columns=4 above the table
 - …
 deferred:
+- …
+ADS gaps (not fixable in the page; for the design team):
 - …
 ```
