@@ -1,0 +1,9 @@
+.ads-container {
+  box-sizing: border-box;
+  width: 100%;
+  padding-inline: var(--ads-layout-layout-scale-xl);
+}
+
+.ads-container.device-mobile {
+  padding-inline: var(--ads-layout-layout-scale-xs);
+}

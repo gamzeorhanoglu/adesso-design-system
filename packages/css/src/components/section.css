@@ -1,0 +1,38 @@
+.ads-section {
+  box-sizing: border-box;
+  width: 100%;
+  padding-block: var(--ads-layout-layout-scale-md);
+  background: var(--ads-color-background-page);
+}
+
+.ads-section.surface-base {
+  background: var(--ads-color-background-page);
+}
+
+.ads-section.surface-surface {
+  background: var(--ads-color-background-surface);
+}
+
+.ads-section.surface-raised {
+  background: var(--ads-color-background-raised);
+}
+
+.ads-section.surface-inset {
+  background: var(--ads-color-background-inset);
+}
+
+.ads-section.spacing-sm {
+  padding-block: var(--ads-layout-layout-scale-sm);
+}
+
+.ads-section.spacing-md {
+  padding-block: var(--ads-layout-layout-scale-md);
+}
+
+.ads-section.spacing-lg {
+  padding-block: var(--ads-layout-layout-scale-lg);
+}
+
+.ads-section.spacing-xl {
+  padding-block: var(--ads-layout-layout-scale-xl);
+}

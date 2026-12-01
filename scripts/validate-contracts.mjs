@@ -71,6 +71,10 @@ const requiredSelectors = [
   ".ads-table-cell",
   ".ads-table-footer",
   ".ads-table-empty",
+  ".ads-section",
+  ".ads-container",
+  ".ads-stack",
+  ".ads-grid",
   ".ads-chip",
   ".ads-chip-group",
   ".ads-breadcrumb",
@@ -192,7 +196,11 @@ const paginationStyles = await readFile(new URL("../packages/css/src/components/
 const sidebarStyles = await readFile(new URL("../packages/css/src/components/sidebar.css", import.meta.url), "utf8");
 const stepperStyles = await readFile(new URL("../packages/css/src/components/stepper.css", import.meta.url), "utf8");
 const tabStyles = await readFile(new URL("../packages/css/src/components/tab.css", import.meta.url), "utf8");
-const styles = `${icon}\n${button}\n${buttonGroupStyles}\n${flagStyles}\n${listItemStyles}\n${input}\n${searchInputStyles}\n${textAreaStyles}\n${dropdownListStyles}\n${dropdownStyles}\n${languageStyles}\n${calendarItemStyles}\n${calendarStyles}\n${datePickerStyles}\n${dialogStyles}\n${cardStyles}\n${externalLinkStyles}\n${kpiStyles}\n${newsBlogStyles}\n${statsStyles}\n${notificationListStyles}\n${notificationMessageStyles}\n${notificationGroupStyles}\n${toastMessageStyles}\n${carouselStyles}\n${logoAssetStyles}\n${logoTileStyles}\n${partnerLogoGridStyles}\n${tableStyles}\n${chipStyles}\n${breadcrumbStyles}\n${carouselControlStyles}\n${navigationItemStyles}\n${logoStyles}\n${footerStyles}\n${accordionStyles}\n${navigationGroupStyles}\n${topNavigationStyles}\n${paginationStyles}\n${sidebarStyles}\n${stepperStyles}\n${tabStyles}\n${selection}\n${switchStyles}\n${groupStyles}\n${avatarStyles}\n${tagStyles}\n${tooltipStyles}\n${progressBarStyles}`;
+const sectionStyles = await readFile(new URL("../packages/css/src/components/section.css", import.meta.url), "utf8");
+const containerStyles = await readFile(new URL("../packages/css/src/components/container.css", import.meta.url), "utf8");
+const stackStyles = await readFile(new URL("../packages/css/src/components/stack.css", import.meta.url), "utf8");
+const gridStyles = await readFile(new URL("../packages/css/src/components/grid.css", import.meta.url), "utf8");
+const styles = `${icon}\n${button}\n${buttonGroupStyles}\n${flagStyles}\n${listItemStyles}\n${input}\n${searchInputStyles}\n${textAreaStyles}\n${dropdownListStyles}\n${dropdownStyles}\n${languageStyles}\n${calendarItemStyles}\n${calendarStyles}\n${datePickerStyles}\n${dialogStyles}\n${cardStyles}\n${externalLinkStyles}\n${kpiStyles}\n${newsBlogStyles}\n${statsStyles}\n${notificationListStyles}\n${notificationMessageStyles}\n${notificationGroupStyles}\n${toastMessageStyles}\n${carouselStyles}\n${logoAssetStyles}\n${logoTileStyles}\n${partnerLogoGridStyles}\n${tableStyles}\n${chipStyles}\n${breadcrumbStyles}\n${carouselControlStyles}\n${navigationItemStyles}\n${logoStyles}\n${footerStyles}\n${accordionStyles}\n${navigationGroupStyles}\n${topNavigationStyles}\n${paginationStyles}\n${sidebarStyles}\n${stepperStyles}\n${tabStyles}\n${selection}\n${switchStyles}\n${groupStyles}\n${avatarStyles}\n${tagStyles}\n${tooltipStyles}\n${progressBarStyles}\n${sectionStyles}\n${containerStyles}\n${stackStyles}\n${gridStyles}`;
 const errors = [];
 
 for (const token of requiredTokens) {
@@ -259,26 +267,26 @@ if (
 ) {
   errors.push("figma.config.json must target the parserless ADS React templates.");
 }
-if (parsedConfig.figma.codeConnect?.parserlessTemplateCount !== 368) {
-  errors.push("ads.config.json must record 368 parserless Code Connect templates.");
+if (parsedConfig.figma.codeConnect?.parserlessTemplateCount !== 372) {
+  errors.push("ads.config.json must record 372 parserless Code Connect templates.");
 }
 if (!buttonTemplate.includes("figma.code") || buttonTemplate.includes("figma.connect(")) {
   errors.push("Button Code Connect must use a parserless figma.code template.");
 }
 if (
-  parsedComponentInventory.summary?.componentSetCount !== 337 ||
-  parsedComponentInventory.summary?.standaloneComponentCount !== 37 ||
+  parsedComponentInventory.summary?.componentSetCount !== 341 ||
+  parsedComponentInventory.summary?.standaloneComponentCount !== 38 ||
   parsedComponentInventory.summary?.implementedIconSetCount !== 281 ||
   parsedComponentInventory.summary?.implementedStandaloneComponentCount !== 31 ||
-  parsedComponentInventory.summary?.implementedNonIconSetCount !== 57 ||
+  parsedComponentInventory.summary?.implementedNonIconSetCount !== 61 ||
   parsedComponentInventory.summary?.missingNonIconSetCount !== 0
 ) {
   errors.push("Figma component inventory counts are incomplete or stale.");
 }
 if (
-  parsedConfig.figma.inventory?.componentSetCount !== 337 ||
+  parsedConfig.figma.inventory?.componentSetCount !== 341 ||
   parsedConfig.figma.inventory?.implementedIconSetCount !== 281 ||
-  parsedConfig.figma.inventory?.implementedNonIconSetCount !== 57 ||
+  parsedConfig.figma.inventory?.implementedNonIconSetCount !== 61 ||
   parsedConfig.figma.inventory?.missingNonIconSetCount !== 0
 ) {
   errors.push("ads.config.json must record the ADS component coverage counts.");
@@ -344,6 +352,10 @@ const additionalButtonTemplateContracts = [
   ["LogoTile", "LogoTile.figma.ts", "ads-logo-tile"],
   ["PartnerLogoGrid", "PartnerLogoGrid.figma.ts", "ads-partner-logo-grid"],
   ["Table", "Table.figma.ts", "ads-table"],
+  ["Section", "Section.figma.ts", "ads-section"],
+  ["Container", "Container.figma.ts", "ads-container"],
+  ["Stack", "Stack.figma.ts", "ads-stack"],
+  ["Grid", "Grid.figma.ts", "ads-grid"],
   ["TableHeader", "TableHeader.figma.ts", "ads-table-header"],
   ["TableHeaderCell", "TableHeaderCell.figma.ts", "ads-table-header-cell"],
   ["TableCell", "TableCell.figma.ts", "ads-table-cell"],
