@@ -4,8 +4,8 @@
     "type": "figma",
     "fileKey": "amS8gweXJwZXhCNWE8tB1o",
     "fileName": "ADS",
-    "exportedAt": "2026-11-20",
-    "variableCount": 891
+    "exportedAt": "2026-12-01",
+    "variableCount": 900
   },
   "collections": [
     {
@@ -15352,6 +15352,115 @@
           "b": 0.8156862854957581,
           "a": 1
         }
+      }
+    },
+    {
+      "id": "VariableID:5687:282",
+      "name": "size/720",
+      "collection": "Primitives",
+      "type": "FLOAT",
+      "scopes": [],
+      "cssName": "--ads-primitives-size-720",
+      "values": {
+        "Tokens": 720
+      }
+    },
+    {
+      "id": "VariableID:5687:283",
+      "name": "size/768",
+      "collection": "Primitives",
+      "type": "FLOAT",
+      "scopes": [],
+      "cssName": "--ads-primitives-size-768",
+      "values": {
+        "Tokens": 768
+      }
+    },
+    {
+      "id": "VariableID:5687:284",
+      "name": "size/1200",
+      "collection": "Primitives",
+      "type": "FLOAT",
+      "scopes": [],
+      "cssName": "--ads-primitives-size-1200",
+      "values": {
+        "Tokens": 1200
+      }
+    },
+    {
+      "id": "VariableID:5687:285",
+      "name": "size/1440",
+      "collection": "Primitives",
+      "type": "FLOAT",
+      "scopes": [],
+      "cssName": "--ads-primitives-size-1440",
+      "values": {
+        "Tokens": 1440
+      }
+    },
+    {
+      "id": "VariableID:5687:286",
+      "name": "layout/breakpoint/tablet",
+      "collection": "Layout",
+      "type": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "cssName": "--ads-layout-layout-breakpoint-tablet",
+      "values": {
+        "Tokens": 768
+      }
+    },
+    {
+      "id": "VariableID:5687:287",
+      "name": "layout/breakpoint/desktop",
+      "collection": "Layout",
+      "type": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "cssName": "--ads-layout-layout-breakpoint-desktop",
+      "values": {
+        "Tokens": 1200
+      }
+    },
+    {
+      "id": "VariableID:5687:288",
+      "name": "layout/container/narrow",
+      "collection": "Layout",
+      "type": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "cssName": "--ads-layout-layout-container-narrow",
+      "values": {
+        "Tokens": 720
+      }
+    },
+    {
+      "id": "VariableID:5687:289",
+      "name": "layout/container/default",
+      "collection": "Layout",
+      "type": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "cssName": "--ads-layout-layout-container-default",
+      "values": {
+        "Tokens": 1200
+      }
+    },
+    {
+      "id": "VariableID:5687:290",
+      "name": "layout/container/wide",
+      "collection": "Layout",
+      "type": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "cssName": "--ads-layout-layout-container-wide",
+      "values": {
+        "Tokens": 1440
       }
     },
     {

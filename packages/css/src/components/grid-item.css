@@ -1,0 +1,56 @@
+.ads-grid-item {
+  box-sizing: border-box;
+  min-width: 0;
+  grid-column: span 1;
+}
+
+.ads-grid-item.span-2 {
+  grid-column: span 2;
+}
+
+.ads-grid-item.span-3 {
+  grid-column: span 3;
+}
+
+.ads-grid-item.span-4 {
+  grid-column: span 4;
+}
+
+.ads-grid-item.span-5 {
+  grid-column: span 5;
+}
+
+.ads-grid-item.span-6 {
+  grid-column: span 6;
+}
+
+.ads-grid-item.span-7 {
+  grid-column: span 7;
+}
+
+.ads-grid-item.span-8 {
+  grid-column: span 8;
+}
+
+.ads-grid-item.span-9 {
+  grid-column: span 9;
+}
+
+.ads-grid-item.span-10 {
+  grid-column: span 10;
+}
+
+.ads-grid-item.span-11 {
+  grid-column: span 11;
+}
+
+.ads-grid-item.span-12 {
+  grid-column: span 12;
+}
+
+/* Mirrors layout/breakpoint/tablet (768px): below it every item takes the full row. */
+@media (max-width: 767.98px) {
+  .ads-grid-item.ads-grid-item {
+    grid-column: 1 / -1;
+  }
+}

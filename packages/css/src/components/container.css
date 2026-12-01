@@ -7,3 +7,21 @@
 .ads-container.device-mobile {
   padding-inline: var(--ads-layout-layout-scale-xs);
 }
+
+.ads-container.size-narrow,
+.ads-container.size-default,
+.ads-container.size-wide {
+  margin-inline: auto;
+}
+
+.ads-container.size-narrow {
+  max-width: var(--ads-layout-layout-container-narrow);
+}
+
+.ads-container.size-default {
+  max-width: var(--ads-layout-layout-container-default);
+}
+
+.ads-container.size-wide {
+  max-width: var(--ads-layout-layout-container-wide);
+}

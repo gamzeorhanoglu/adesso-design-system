@@ -8,9 +8,15 @@ const device = instance.getEnum("Device", {
   desktop: "desktop",
   mobile: "mobile"
 }) ?? "desktop";
+const size = instance.getEnum("Size", {
+  full: "",
+  narrow: ' size="narrow"',
+  default: ' size="default"',
+  wide: ' size="wide"'
+}) ?? "";
 
 export default {
-  example: figma.code`<Container device="${device}">
+  example: figma.code`<Container device="${device}"${size}>
   {/* content */}
 </Container>`,
   imports: ['import { Container } from "@ads/ui-web"'],

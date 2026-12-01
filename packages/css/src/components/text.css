@@ -1,0 +1,237 @@
+/* Text roles map 1:1 to the ADS Figma typography variables (text/<role>/*). */
+
+.ads-text {
+  box-sizing: border-box;
+  margin: 0;
+  color: inherit;
+}
+
+.ads-text.variant-heading-3xl {
+  font-family: var(--ads-typography-text-heading-3xl-font);
+  font-size: var(--ads-typography-text-heading-3xl-size);
+  font-weight: var(--ads-typography-text-heading-3xl-weight);
+  line-height: var(--ads-typography-text-heading-3xl-line-height);
+  letter-spacing: var(--ads-typography-text-heading-3xl-letter-spacing);
+}
+
+.ads-text.variant-heading-2xl {
+  font-family: var(--ads-typography-text-heading-2xl-font);
+  font-size: var(--ads-typography-text-heading-2xl-size);
+  font-weight: var(--ads-typography-text-heading-2xl-weight);
+  line-height: var(--ads-typography-text-heading-2xl-line-height);
+  letter-spacing: var(--ads-typography-text-heading-2xl-letter-spacing);
+}
+
+.ads-text.variant-heading-xl {
+  font-family: var(--ads-typography-text-heading-xl-font);
+  font-size: var(--ads-typography-text-heading-xl-size);
+  font-weight: var(--ads-typography-text-heading-xl-weight);
+  line-height: var(--ads-typography-text-heading-xl-line-height);
+  letter-spacing: var(--ads-typography-text-heading-xl-letter-spacing);
+}
+
+.ads-text.variant-heading-lg {
+  font-family: var(--ads-typography-text-heading-lg-font);
+  font-size: var(--ads-typography-text-heading-lg-size);
+  font-weight: var(--ads-typography-text-heading-lg-weight);
+  line-height: var(--ads-typography-text-heading-lg-line-height);
+  letter-spacing: var(--ads-typography-text-heading-lg-letter-spacing);
+}
+
+.ads-text.variant-heading-md {
+  font-family: var(--ads-typography-text-heading-md-font);
+  font-size: var(--ads-typography-text-heading-md-size);
+  font-weight: var(--ads-typography-text-heading-md-weight);
+  line-height: var(--ads-typography-text-heading-md-line-height);
+  letter-spacing: var(--ads-typography-text-heading-md-letter-spacing);
+}
+
+.ads-text.variant-heading-sm {
+  font-family: var(--ads-typography-text-heading-sm-font);
+  font-size: var(--ads-typography-text-heading-sm-size);
+  font-weight: var(--ads-typography-text-heading-sm-weight);
+  line-height: var(--ads-typography-text-heading-sm-line-height);
+  letter-spacing: var(--ads-typography-text-heading-sm-letter-spacing);
+}
+
+.ads-text.variant-heading-xs {
+  font-family: var(--ads-typography-text-heading-xs-font);
+  font-size: var(--ads-typography-text-heading-xs-size);
+  font-weight: var(--ads-typography-text-heading-xs-weight);
+  line-height: var(--ads-typography-text-heading-xs-line-height);
+  letter-spacing: var(--ads-typography-text-heading-xs-letter-spacing);
+}
+
+.ads-text.variant-body-lg-regular {
+  font-family: var(--ads-typography-text-body-lg-regular-font);
+  font-size: var(--ads-typography-text-body-lg-regular-size);
+  font-weight: var(--ads-typography-text-body-lg-regular-weight);
+  line-height: var(--ads-typography-text-body-lg-regular-line-height);
+  letter-spacing: var(--ads-typography-text-body-lg-regular-letter-spacing);
+}
+
+.ads-text.variant-body-lg-medium {
+  font-family: var(--ads-typography-text-body-lg-medium-font);
+  font-size: var(--ads-typography-text-body-lg-medium-size);
+  font-weight: var(--ads-typography-text-body-lg-medium-weight);
+  line-height: var(--ads-typography-text-body-lg-medium-line-height);
+  letter-spacing: var(--ads-typography-text-body-lg-medium-letter-spacing);
+}
+
+.ads-text.variant-body-lg-bold {
+  font-family: var(--ads-typography-text-body-lg-bold-font);
+  font-size: var(--ads-typography-text-body-lg-bold-size);
+  font-weight: var(--ads-typography-text-body-lg-bold-weight);
+  line-height: var(--ads-typography-text-body-lg-bold-line-height);
+  letter-spacing: var(--ads-typography-text-body-lg-bold-letter-spacing);
+}
+
+.ads-text.variant-body-md-regular {
+  font-family: var(--ads-typography-text-body-md-regular-font);
+  font-size: var(--ads-typography-text-body-md-regular-size);
+  font-weight: var(--ads-typography-text-body-md-regular-weight);
+  line-height: var(--ads-typography-text-body-md-regular-line-height);
+  letter-spacing: var(--ads-typography-text-body-md-regular-letter-spacing);
+}
+
+.ads-text.variant-body-md-medium {
+  font-family: var(--ads-typography-text-body-md-medium-font);
+  font-size: var(--ads-typography-text-body-md-medium-size);
+  font-weight: var(--ads-typography-text-body-md-medium-weight);
+  line-height: var(--ads-typography-text-body-md-medium-line-height);
+  letter-spacing: var(--ads-typography-text-body-md-medium-letter-spacing);
+}
+
+.ads-text.variant-body-md-bold {
+  font-family: var(--ads-typography-text-body-md-bold-font);
+  font-size: var(--ads-typography-text-body-md-bold-size);
+  font-weight: var(--ads-typography-text-body-md-bold-weight);
+  line-height: var(--ads-typography-text-body-md-bold-line-height);
+  letter-spacing: var(--ads-typography-text-body-md-bold-letter-spacing);
+}
+
+.ads-text.variant-body-sm-regular {
+  font-family: var(--ads-typography-text-body-sm-regular-font);
+  font-size: var(--ads-typography-text-body-sm-regular-size);
+  font-weight: var(--ads-typography-text-body-sm-regular-weight);
+  line-height: var(--ads-typography-text-body-sm-regular-line-height);
+  letter-spacing: var(--ads-typography-text-body-sm-regular-letter-spacing);
+}
+
+.ads-text.variant-body-sm-medium {
+  font-family: var(--ads-typography-text-body-sm-medium-font);
+  font-size: var(--ads-typography-text-body-sm-medium-size);
+  font-weight: var(--ads-typography-text-body-sm-medium-weight);
+  line-height: var(--ads-typography-text-body-sm-medium-line-height);
+  letter-spacing: var(--ads-typography-text-body-sm-medium-letter-spacing);
+}
+
+.ads-text.variant-body-sm-bold {
+  font-family: var(--ads-typography-text-body-sm-bold-font);
+  font-size: var(--ads-typography-text-body-sm-bold-size);
+  font-weight: var(--ads-typography-text-body-sm-bold-weight);
+  line-height: var(--ads-typography-text-body-sm-bold-line-height);
+  letter-spacing: var(--ads-typography-text-body-sm-bold-letter-spacing);
+}
+
+.ads-text.variant-body-xs-regular {
+  font-family: var(--ads-typography-text-body-xs-regular-font);
+  font-size: var(--ads-typography-text-body-xs-regular-size);
+  font-weight: var(--ads-typography-text-body-xs-regular-weight);
+  line-height: var(--ads-typography-text-body-xs-regular-line-height);
+  letter-spacing: var(--ads-typography-text-body-xs-regular-letter-spacing);
+}
+
+.ads-text.variant-body-xs-medium {
+  font-family: var(--ads-typography-text-body-xs-medium-font);
+  font-size: var(--ads-typography-text-body-xs-medium-size);
+  font-weight: var(--ads-typography-text-body-xs-medium-weight);
+  line-height: var(--ads-typography-text-body-xs-medium-line-height);
+  letter-spacing: var(--ads-typography-text-body-xs-medium-letter-spacing);
+}
+
+.ads-text.variant-body-xs-bold {
+  font-family: var(--ads-typography-text-body-xs-bold-font);
+  font-size: var(--ads-typography-text-body-xs-bold-size);
+  font-weight: var(--ads-typography-text-body-xs-bold-weight);
+  line-height: var(--ads-typography-text-body-xs-bold-line-height);
+  letter-spacing: var(--ads-typography-text-body-xs-bold-letter-spacing);
+}
+
+.ads-text.variant-label-lg-standard {
+  font-family: var(--ads-typography-text-label-lg-standard-font);
+  font-size: var(--ads-typography-text-label-lg-standard-size);
+  font-weight: var(--ads-typography-text-label-lg-standard-weight);
+  line-height: var(--ads-typography-text-label-lg-standard-line-height);
+  letter-spacing: var(--ads-typography-text-label-lg-standard-letter-spacing);
+}
+
+.ads-text.variant-label-lg-loose {
+  font-family: var(--ads-typography-text-label-lg-loose-font);
+  font-size: var(--ads-typography-text-label-lg-loose-size);
+  font-weight: var(--ads-typography-text-label-lg-loose-weight);
+  line-height: var(--ads-typography-text-label-lg-loose-line-height);
+  letter-spacing: var(--ads-typography-text-label-lg-loose-letter-spacing);
+}
+
+.ads-text.variant-label-md-standard {
+  font-family: var(--ads-typography-text-label-md-standard-font);
+  font-size: var(--ads-typography-text-label-md-standard-size);
+  font-weight: var(--ads-typography-text-label-md-standard-weight);
+  line-height: var(--ads-typography-text-label-md-standard-line-height);
+  letter-spacing: var(--ads-typography-text-label-md-standard-letter-spacing);
+}
+
+.ads-text.variant-label-md-loose {
+  font-family: var(--ads-typography-text-label-md-loose-font);
+  font-size: var(--ads-typography-text-label-md-loose-size);
+  font-weight: var(--ads-typography-text-label-md-loose-weight);
+  line-height: var(--ads-typography-text-label-md-loose-line-height);
+  letter-spacing: var(--ads-typography-text-label-md-loose-letter-spacing);
+}
+
+.ads-text.variant-label-sm-standard {
+  font-family: var(--ads-typography-text-label-sm-standard-font);
+  font-size: var(--ads-typography-text-label-sm-standard-size);
+  font-weight: var(--ads-typography-text-label-sm-standard-weight);
+  line-height: var(--ads-typography-text-label-sm-standard-line-height);
+  letter-spacing: var(--ads-typography-text-label-sm-standard-letter-spacing);
+}
+
+.ads-text.variant-label-sm-loose {
+  font-family: var(--ads-typography-text-label-sm-loose-font);
+  font-size: var(--ads-typography-text-label-sm-loose-size);
+  font-weight: var(--ads-typography-text-label-sm-loose-weight);
+  line-height: var(--ads-typography-text-label-sm-loose-line-height);
+  letter-spacing: var(--ads-typography-text-label-sm-loose-letter-spacing);
+}
+
+.ads-text.variant-caption-regular {
+  font-family: var(--ads-typography-text-caption-regular-font);
+  font-size: var(--ads-typography-text-caption-regular-size);
+  font-weight: var(--ads-typography-text-caption-regular-weight);
+  line-height: var(--ads-typography-text-caption-regular-line-height);
+  letter-spacing: var(--ads-typography-text-caption-regular-letter-spacing);
+}
+
+.ads-text.variant-caption-medium {
+  font-family: var(--ads-typography-text-caption-medium-font);
+  font-size: var(--ads-typography-text-caption-medium-size);
+  font-weight: var(--ads-typography-text-caption-medium-weight);
+  line-height: var(--ads-typography-text-caption-medium-line-height);
+  letter-spacing: var(--ads-typography-text-caption-medium-letter-spacing);
+}
+
+.ads-text.variant-caption-bold {
+  font-family: var(--ads-typography-text-caption-bold-font);
+  font-size: var(--ads-typography-text-caption-bold-size);
+  font-weight: var(--ads-typography-text-caption-bold-weight);
+  line-height: var(--ads-typography-text-caption-bold-line-height);
+  letter-spacing: var(--ads-typography-text-caption-bold-letter-spacing);
+}
+
+.ads-text.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

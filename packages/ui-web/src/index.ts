@@ -214,7 +214,7 @@ export type {
   SectionSurface
 } from "./components/Section/Section";
 export { Container } from "./components/Container/Container";
-export type { ContainerDevice, ContainerProps } from "./components/Container/Container";
+export type { ContainerDevice, ContainerProps, ContainerSize } from "./components/Container/Container";
 export { Stack } from "./components/Stack/Stack";
 export type {
   StackAlign,
@@ -225,3 +225,7 @@ export type {
 } from "./components/Stack/Stack";
 export { Grid } from "./components/Grid/Grid";
 export type { GridColumns, GridGap, GridProps, GridRatio } from "./components/Grid/Grid";
+export { GridItem } from "./components/GridItem/GridItem";
+export type { GridItemProps, GridItemSpan } from "./components/GridItem/GridItem";
+export { Text } from "./components/Text/Text";
+export type { TextElement, TextProps, TextVariant } from "./components/Text/Text";

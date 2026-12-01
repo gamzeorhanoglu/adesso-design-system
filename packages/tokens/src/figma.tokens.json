@@ -4,8 +4,8 @@
     "type": "figma",
     "fileKey": "amS8gweXJwZXhCNWE8tB1o",
     "fileName": "ADS",
-    "exportedAt": "2026-11-20",
-    "variableCount": 891
+    "exportedAt": "2026-12-01",
+    "variableCount": 900
   },
   "collections": [
     {
@@ -17536,6 +17536,157 @@
         "2021:3": {
           "type": "VARIABLE_ALIAS",
           "id": "VariableID:4:61"
+        }
+      }
+    },
+    {
+      "id": "VariableID:5687:282",
+      "key": "1595e5dd42546d104792dd0183adaaa5fac587e2",
+      "name": "size/720",
+      "description": "720px size primitive.",
+      "resolvedType": "FLOAT",
+      "variableCollectionId": "VariableCollectionId:4:2",
+      "scopes": [],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {},
+      "valuesByMode": {
+        "4:0": 720
+      }
+    },
+    {
+      "id": "VariableID:5687:283",
+      "key": "c6505ed5373f57c9fbbb798cc56f729b33a53fbd",
+      "name": "size/768",
+      "description": "768px size primitive.",
+      "resolvedType": "FLOAT",
+      "variableCollectionId": "VariableCollectionId:4:2",
+      "scopes": [],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {},
+      "valuesByMode": {
+        "4:0": 768
+      }
+    },
+    {
+      "id": "VariableID:5687:284",
+      "key": "db3af802f0306007cb1d4074c2fe21c77e6bd6f0",
+      "name": "size/1200",
+      "description": "1200px size primitive.",
+      "resolvedType": "FLOAT",
+      "variableCollectionId": "VariableCollectionId:4:2",
+      "scopes": [],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {},
+      "valuesByMode": {
+        "4:0": 1200
+      }
+    },
+    {
+      "id": "VariableID:5687:285",
+      "key": "13cc4b83bc184bb87c9e52480ea06e1c541f0832",
+      "name": "size/1440",
+      "description": "1440px size primitive.",
+      "resolvedType": "FLOAT",
+      "variableCollectionId": "VariableCollectionId:4:2",
+      "scopes": [],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {},
+      "valuesByMode": {
+        "4:0": 1440
+      }
+    },
+    {
+      "id": "VariableID:5687:286",
+      "key": "80020320a38dcfe0ad9d7f65be2ffcb2f05384f9",
+      "name": "layout/breakpoint/tablet",
+      "description": "Minimum viewport width for the tablet layout. Below it the mobile layout applies; grids collapse to fewer columns.",
+      "resolvedType": "FLOAT",
+      "variableCollectionId": "VariableCollectionId:19:4",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {},
+      "valuesByMode": {
+        "19:0": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:5687:283"
+        }
+      }
+    },
+    {
+      "id": "VariableID:5687:287",
+      "key": "d00f99cc3521fa7b8def2e0d6027cc287d046e65",
+      "name": "layout/breakpoint/desktop",
+      "description": "Minimum viewport width for the desktop layout.",
+      "resolvedType": "FLOAT",
+      "variableCollectionId": "VariableCollectionId:19:4",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {},
+      "valuesByMode": {
+        "19:0": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:5687:284"
+        }
+      }
+    },
+    {
+      "id": "VariableID:5687:288",
+      "key": "5caa2f925152ee6d0b66d7a6675bc219dce2071f",
+      "name": "layout/container/narrow",
+      "description": "Maximum content width for focused reading and form pages.",
+      "resolvedType": "FLOAT",
+      "variableCollectionId": "VariableCollectionId:19:4",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {},
+      "valuesByMode": {
+        "19:0": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:5687:282"
+        }
+      }
+    },
+    {
+      "id": "VariableID:5687:289",
+      "key": "a9adc06a8d7fcf9da85cae0ca92c5fae9d339541",
+      "name": "layout/container/default",
+      "description": "Maximum content width for standard pages.",
+      "resolvedType": "FLOAT",
+      "variableCollectionId": "VariableCollectionId:19:4",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {},
+      "valuesByMode": {
+        "19:0": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:5687:284"
+        }
+      }
+    },
+    {
+      "id": "VariableID:5687:290",
+      "key": "e8b908925a5b38ec09871805b226938f32bd901c",
+      "name": "layout/container/wide",
+      "description": "Maximum content width for dashboards and data-dense pages.",
+      "resolvedType": "FLOAT",
+      "variableCollectionId": "VariableCollectionId:19:4",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {},
+      "valuesByMode": {
+        "19:0": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:5687:285"
         }
       }
     }

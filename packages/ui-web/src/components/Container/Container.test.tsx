@@ -21,4 +21,16 @@ describe("Container", () => {
     expect(container).toHaveClass("device-mobile", "custom");
     expect(container).toHaveAttribute("id", "page");
   });
+
+  it("defaults to the full size without a maximum width", () => {
+    render(<Container>Content</Container>);
+    expect(screen.getByText("Content")).toHaveClass("size-full");
+  });
+
+  it.each(["narrow", "default", "wide"] as const)("supports the %s size", (size) => {
+    render(<Container size={size}>Content</Container>);
+    const container = screen.getByText("Content");
+    expect(container).toHaveClass(`size-${size}`);
+    expect(container).toHaveAttribute("data-size", size);
+  });
 });

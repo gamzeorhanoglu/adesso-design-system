@@ -18,15 +18,15 @@
     ]
   },
   "summary": {
-    "componentSetCount": 341,
+    "componentSetCount": 343,
     "standaloneComponentCount": 38,
-    "variantOrComponentCount": 2263,
+    "variantOrComponentCount": 2324,
     "iconComponentSetCount": 281,
     "implementedIconSetCount": 281,
     "implementedStandaloneComponentCount": 31,
-    "nonIconInventoryItemCount": 101,
-    "nonIconComponentSetCount": 61,
-    "implementedNonIconSetCount": 61,
+    "nonIconInventoryItemCount": 103,
+    "nonIconComponentSetCount": 63,
+    "implementedNonIconSetCount": 63,
     "missingNonIconSetCount": 0
   },
   "iconFamily": {
@@ -1081,7 +1081,7 @@
       "nodeId": "5683:137",
       "name": "Container",
       "nodeType": "COMPONENT_SET",
-      "variantCount": 2,
+      "variantCount": 5,
       "status": "implemented-connected",
       "phase": 7,
       "target": "packages/ui-web/src/components/Container/Container.tsx"
@@ -1103,7 +1103,7 @@
       "nodeId": "5683:273",
       "name": "Stack",
       "nodeType": "COMPONENT_SET",
-      "variantCount": 10,
+      "variantCount": 18,
       "status": "implemented-connected",
       "phase": 7,
       "target": "packages/ui-web/src/components/Stack/Stack.tsx"
@@ -1114,10 +1114,32 @@
       "nodeId": "5683:430",
       "name": "Grid",
       "nodeType": "COMPONENT_SET",
-      "variantCount": 12,
+      "variantCount": 22,
       "status": "implemented-connected",
       "phase": 7,
       "target": "packages/ui-web/src/components/Grid/Grid.tsx"
+    },
+    {
+      "page": "Layout",
+      "pageId": "5683:112",
+      "nodeId": "5687:661",
+      "name": "GridItem",
+      "nodeType": "COMPONENT_SET",
+      "variantCount": 12,
+      "status": "implemented-connected",
+      "phase": 7,
+      "target": "packages/ui-web/src/components/GridItem/GridItem.tsx"
+    },
+    {
+      "page": "Layout",
+      "pageId": "5683:112",
+      "nodeId": "5687:718",
+      "name": "Text",
+      "nodeType": "COMPONENT_SET",
+      "variantCount": 28,
+      "status": "implemented-connected",
+      "phase": 7,
+      "target": "packages/ui-web/src/components/Text/Text.tsx"
     },
     {
       "page": "Layout",

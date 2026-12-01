@@ -56,3 +56,23 @@
 .ads-grid.gap-lg {
   gap: var(--ads-layout-layout-scale-lg);
 }
+
+/*
+ * Responsive collapse. Media queries cannot read CSS variables, so the widths mirror
+ * layout/breakpoint/desktop (1200px) and layout/breakpoint/tablet (768px);
+ * scripts/validate-contracts.mjs keeps them in sync with the tokens.
+ */
+@media (max-width: 1199.98px) {
+  .ads-grid.columns-3,
+  .ads-grid.columns-4,
+  .ads-grid.columns-6,
+  .ads-grid[class*="ratio-"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ads-grid.ads-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

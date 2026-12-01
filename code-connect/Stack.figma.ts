@@ -15,9 +15,26 @@ const gap = instance.getEnum("Gap", {
   lg: "lg",
   xl: "xl"
 }) ?? "md";
+const align = instance.getEnum("Align", {
+  stretch: "",
+  start: ' align="start"',
+  center: ' align="center"',
+  end: ' align="end"',
+  baseline: ' align="baseline"'
+}) ?? "";
+const justify = instance.getEnum("Justify", {
+  start: "",
+  center: ' justify="center"',
+  end: ' justify="end"',
+  between: ' justify="between"'
+}) ?? "";
+const wrap = instance.getEnum("Wrap", {
+  false: "",
+  true: " wrap"
+}) ?? "";
 
 export default {
-  example: figma.code`<Stack direction="${direction}" gap="${gap}">
+  example: figma.code`<Stack direction="${direction}" gap="${gap}"${align}${justify}${wrap}>
   {/* content */}
 </Stack>`,
   imports: ['import { Stack } from "@ads/ui-web"'],

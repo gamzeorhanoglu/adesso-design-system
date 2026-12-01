@@ -6,17 +6,17 @@
     "inventory": {
       "manifest": "docs/figma-component-inventory.json",
       "coverage": "docs/component-coverage.md",
-      "componentSetCount": 341,
+      "componentSetCount": 343,
       "standaloneComponentCount": 37,
       "implementedIconSetCount": 281,
-      "implementedNonIconSetCount": 61,
+      "implementedNonIconSetCount": 63,
       "missingNonIconSetCount": 0,
       "implementedStandaloneComponentCount": 31
     },
     "codeConnect": {
       "config": "figma.config.json",
       "label": "React",
-      "parserlessTemplateCount": 372,
+      "parserlessTemplateCount": 374,
       "iconMappingCount": 280,
       "buttonTemplate": "code-connect/Button.figma.ts",
       "inputTemplate": "code-connect/Input.figma.ts",
@@ -462,7 +462,8 @@
         "codeConnect": "code-connect/Container.figma.ts",
         "devices": ["desktop", "mobile"],
         "properties": {
-          "Device": ["desktop", "mobile"]
+          "Device": ["desktop", "mobile"],
+          "Size": ["full", "narrow", "default", "wide"]
         },
         "primitives": []
       },
@@ -472,7 +473,10 @@
         "codeConnect": "code-connect/Stack.figma.ts",
         "properties": {
           "Direction": ["vertical", "horizontal"],
-          "Gap": ["xs", "sm", "md", "lg", "xl"]
+          "Gap": ["xs", "sm", "md", "lg", "xl"],
+          "Align": ["stretch", "start", "center", "end", "baseline"],
+          "Justify": ["start", "center", "end", "between"],
+          "Wrap": "boolean"
         },
         "primitives": []
       },
@@ -481,8 +485,29 @@
         "code": "packages/ui-web/src/components/Grid/Grid.tsx",
         "codeConnect": "code-connect/Grid.figma.ts",
         "properties": {
-          "Columns": ["1", "2", "3", "4"],
-          "Gap": ["sm", "md", "lg"]
+          "Columns": ["1", "2", "3", "4", "6", "12"],
+          "Gap": ["sm", "md", "lg"],
+          "Ratio": ["none", "8-4", "4-8", "9-3", "3-9"]
+        },
+        "responsive": "Below layout/breakpoint/tablet one column; below layout/breakpoint/desktop 3, 4 and 6 columns and ratios become two columns; 12 columns keep GridItem spans.",
+        "primitives": ["GridItem"]
+      },
+      "gridItem": {
+        "componentSetNodeId": "5687:661",
+        "code": "packages/ui-web/src/components/GridItem/GridItem.tsx",
+        "codeConnect": "code-connect/GridItem.figma.ts",
+        "properties": {
+          "Span": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+        },
+        "primitives": []
+      },
+      "text": {
+        "componentSetNodeId": "5687:718",
+        "code": "packages/ui-web/src/components/Text/Text.tsx",
+        "codeConnect": "code-connect/Text.figma.ts",
+        "properties": {
+          "Variant": "typography role (text/<role>): heading-3xl..xs, body-lg..xs-regular|medium|bold, label-lg..sm-standard|loose, caption-regular|medium|bold",
+          "Content": "string"
         },
         "primitives": []
       },

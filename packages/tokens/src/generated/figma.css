@@ -510,6 +510,11 @@
   --ads-layout-layout-blur-default: var(--ads-primitives-size-4);
   --ads-layout-layout-blur-focus: var(--ads-primitives-size-8);
   --ads-layout-layout-blur-full: var(--ads-primitives-size-120);
+  --ads-layout-layout-breakpoint-desktop: var(--ads-primitives-size-1200);
+  --ads-layout-layout-breakpoint-tablet: var(--ads-primitives-size-768);
+  --ads-layout-layout-container-default: var(--ads-primitives-size-1200);
+  --ads-layout-layout-container-narrow: var(--ads-primitives-size-720);
+  --ads-layout-layout-container-wide: var(--ads-primitives-size-1440);
   --ads-layout-layout-opacity-lg: var(--ads-primitives-opacity-40);
   --ads-layout-layout-opacity-md: var(--ads-primitives-opacity-24);
   --ads-layout-layout-opacity-sm: var(--ads-primitives-opacity-16);
@@ -715,8 +720,10 @@
   --ads-primitives-size-0: 0;
   --ads-primitives-size-1-5: 1.5px;
   --ads-primitives-size-10: 10px;
+  --ads-primitives-size-1200: 1200px;
   --ads-primitives-size-120: 120px;
   --ads-primitives-size-12: 12px;
+  --ads-primitives-size-1440: 1440px;
   --ads-primitives-size-14: 14px;
   --ads-primitives-size-16: 16px;
   --ads-primitives-size-1: 1px;
@@ -732,6 +739,8 @@
   --ads-primitives-size-4: 4px;
   --ads-primitives-size-56: 56px;
   --ads-primitives-size-64: 64px;
+  --ads-primitives-size-720: 720px;
+  --ads-primitives-size-768: 768px;
   --ads-primitives-size-80: 80px;
   --ads-primitives-size-8: 8px;
   --ads-primitives-size-96: 96px;

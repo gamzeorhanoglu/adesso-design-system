@@ -75,6 +75,8 @@ const requiredSelectors = [
   ".ads-container",
   ".ads-stack",
   ".ads-grid",
+  ".ads-grid-item",
+  ".ads-text",
   ".ads-chip",
   ".ads-chip-group",
   ".ads-breadcrumb",
@@ -200,7 +202,9 @@ const sectionStyles = await readFile(new URL("../packages/css/src/components/sec
 const containerStyles = await readFile(new URL("../packages/css/src/components/container.css", import.meta.url), "utf8");
 const stackStyles = await readFile(new URL("../packages/css/src/components/stack.css", import.meta.url), "utf8");
 const gridStyles = await readFile(new URL("../packages/css/src/components/grid.css", import.meta.url), "utf8");
-const styles = `${icon}\n${button}\n${buttonGroupStyles}\n${flagStyles}\n${listItemStyles}\n${input}\n${searchInputStyles}\n${textAreaStyles}\n${dropdownListStyles}\n${dropdownStyles}\n${languageStyles}\n${calendarItemStyles}\n${calendarStyles}\n${datePickerStyles}\n${dialogStyles}\n${cardStyles}\n${externalLinkStyles}\n${kpiStyles}\n${newsBlogStyles}\n${statsStyles}\n${notificationListStyles}\n${notificationMessageStyles}\n${notificationGroupStyles}\n${toastMessageStyles}\n${carouselStyles}\n${logoAssetStyles}\n${logoTileStyles}\n${partnerLogoGridStyles}\n${tableStyles}\n${chipStyles}\n${breadcrumbStyles}\n${carouselControlStyles}\n${navigationItemStyles}\n${logoStyles}\n${footerStyles}\n${accordionStyles}\n${navigationGroupStyles}\n${topNavigationStyles}\n${paginationStyles}\n${sidebarStyles}\n${stepperStyles}\n${tabStyles}\n${selection}\n${switchStyles}\n${groupStyles}\n${avatarStyles}\n${tagStyles}\n${tooltipStyles}\n${progressBarStyles}\n${sectionStyles}\n${containerStyles}\n${stackStyles}\n${gridStyles}`;
+const gridItemStyles = await readFile(new URL("../packages/css/src/components/grid-item.css", import.meta.url), "utf8");
+const textStyles = await readFile(new URL("../packages/css/src/components/text.css", import.meta.url), "utf8");
+const styles = `${icon}\n${button}\n${buttonGroupStyles}\n${flagStyles}\n${listItemStyles}\n${input}\n${searchInputStyles}\n${textAreaStyles}\n${dropdownListStyles}\n${dropdownStyles}\n${languageStyles}\n${calendarItemStyles}\n${calendarStyles}\n${datePickerStyles}\n${dialogStyles}\n${cardStyles}\n${externalLinkStyles}\n${kpiStyles}\n${newsBlogStyles}\n${statsStyles}\n${notificationListStyles}\n${notificationMessageStyles}\n${notificationGroupStyles}\n${toastMessageStyles}\n${carouselStyles}\n${logoAssetStyles}\n${logoTileStyles}\n${partnerLogoGridStyles}\n${tableStyles}\n${chipStyles}\n${breadcrumbStyles}\n${carouselControlStyles}\n${navigationItemStyles}\n${logoStyles}\n${footerStyles}\n${accordionStyles}\n${navigationGroupStyles}\n${topNavigationStyles}\n${paginationStyles}\n${sidebarStyles}\n${stepperStyles}\n${tabStyles}\n${selection}\n${switchStyles}\n${groupStyles}\n${avatarStyles}\n${tagStyles}\n${tooltipStyles}\n${progressBarStyles}\n${sectionStyles}\n${containerStyles}\n${stackStyles}\n${gridStyles}\n${gridItemStyles}\n${textStyles}`;
 const errors = [];
 
 for (const token of requiredTokens) {
@@ -229,12 +233,39 @@ if (/\.ads-field\[data-state="(?:focus|disabled)"\][^{]*\{[^}]*\bgap\s*:/s.test(
 const parsedConfig = JSON.parse(config);
 const parsedManifest = JSON.parse(figmaManifest);
 const parsedComponentInventory = JSON.parse(componentInventory);
-if (parsedManifest.source?.variableCount !== 891 || parsedManifest.variables?.length !== 891) {
-  errors.push("Figma token manifest must contain all 891 ADS variables.");
+if (parsedManifest.source?.variableCount !== 900 || parsedManifest.variables?.length !== 900) {
+  errors.push("Figma token manifest must contain all 900 ADS variables.");
 }
 if (parsedManifest.dependencies?.length !== 7) {
   errors.push("Figma token manifest must contain all 7 referenced variable dependencies.");
 }
+// Media queries cannot read CSS variables, so layout CSS mirrors the breakpoint tokens literally.
+const breakpointTokens = {
+  tablet: parsedManifest.variables.find((v) => v.name === "layout/breakpoint/tablet"),
+  desktop: parsedManifest.variables.find((v) => v.name === "layout/breakpoint/desktop")
+};
+const resolveManifestFloat = (variable) => {
+  let current = variable;
+  while (current) {
+    const raw = Object.values(current.valuesByMode)[0];
+    if (raw?.type !== "VARIABLE_ALIAS") return raw;
+    current = [...parsedManifest.variables, ...(parsedManifest.dependencies ?? [])].find((v) => v.id === raw.id);
+  }
+  return undefined;
+};
+const tabletWidth = resolveManifestFloat(breakpointTokens.tablet);
+const desktopWidth = resolveManifestFloat(breakpointTokens.desktop);
+if (tabletWidth !== 768 || desktopWidth !== 1200) {
+  errors.push("Layout breakpoint tokens changed; update the literal media queries in grid.css and grid-item.css.");
+}
+const breakpointQueries = `${gridStyles}\n${gridItemStyles}`.match(/@media \(max-width: [0-9.]+px\)/g) ?? [];
+for (const query of breakpointQueries) {
+  const width = Number(query.match(/([0-9.]+)px/)[1]);
+  if (![tabletWidth, desktopWidth].some((breakpoint) => Math.abs(breakpoint - 0.02 - width) < 0.001)) {
+    errors.push(`Layout media query ${query} does not match layout/breakpoint tokens.`);
+  }
+}
+
 if (!generatedCss.includes('[data-ads-theme="dark"]')) {
   errors.push("Generated Figma CSS is missing the ADS dark-mode selector.");
 }
@@ -267,26 +298,26 @@ if (
 ) {
   errors.push("figma.config.json must target the parserless ADS React templates.");
 }
-if (parsedConfig.figma.codeConnect?.parserlessTemplateCount !== 372) {
-  errors.push("ads.config.json must record 372 parserless Code Connect templates.");
+if (parsedConfig.figma.codeConnect?.parserlessTemplateCount !== 374) {
+  errors.push("ads.config.json must record 374 parserless Code Connect templates.");
 }
 if (!buttonTemplate.includes("figma.code") || buttonTemplate.includes("figma.connect(")) {
   errors.push("Button Code Connect must use a parserless figma.code template.");
 }
 if (
-  parsedComponentInventory.summary?.componentSetCount !== 341 ||
+  parsedComponentInventory.summary?.componentSetCount !== 343 ||
   parsedComponentInventory.summary?.standaloneComponentCount !== 38 ||
   parsedComponentInventory.summary?.implementedIconSetCount !== 281 ||
   parsedComponentInventory.summary?.implementedStandaloneComponentCount !== 31 ||
-  parsedComponentInventory.summary?.implementedNonIconSetCount !== 61 ||
+  parsedComponentInventory.summary?.implementedNonIconSetCount !== 63 ||
   parsedComponentInventory.summary?.missingNonIconSetCount !== 0
 ) {
   errors.push("Figma component inventory counts are incomplete or stale.");
 }
 if (
-  parsedConfig.figma.inventory?.componentSetCount !== 341 ||
+  parsedConfig.figma.inventory?.componentSetCount !== 343 ||
   parsedConfig.figma.inventory?.implementedIconSetCount !== 281 ||
-  parsedConfig.figma.inventory?.implementedNonIconSetCount !== 61 ||
+  parsedConfig.figma.inventory?.implementedNonIconSetCount !== 63 ||
   parsedConfig.figma.inventory?.missingNonIconSetCount !== 0
 ) {
   errors.push("ads.config.json must record the ADS component coverage counts.");
@@ -356,6 +387,8 @@ const additionalButtonTemplateContracts = [
   ["Container", "Container.figma.ts", "ads-container"],
   ["Stack", "Stack.figma.ts", "ads-stack"],
   ["Grid", "Grid.figma.ts", "ads-grid"],
+  ["GridItem", "GridItem.figma.ts", "ads-grid-item"],
+  ["Text", "Text.figma.ts", "ads-text"],
   ["TableHeader", "TableHeader.figma.ts", "ads-table-header"],
   ["TableHeaderCell", "TableHeaderCell.figma.ts", "ads-table-header-cell"],
   ["TableCell", "TableCell.figma.ts", "ads-table-cell"],
