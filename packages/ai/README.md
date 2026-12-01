@@ -36,7 +36,14 @@ files go to `ads-work/<page-slug>/`; commit or ignore them per project.
 ```bash
 npx ads-ai check src/pages/orders     # ADS-only rules + placeholder defaults
 npx ads-ai validate ads-work/orders/page.json   # page tree vs. the generated catalog
+npx ads-ai render ads-work/orders/page.json     # static HTML + CSS in ads-work/orders/html/
 ```
+
+`render` validates first, then server-renders the tree with the real `@ads/ui-web`
+components and bundles the real `@ads/css` (needs `esbuild`, which ships with Vite).
+The result is a static prototype: no scripts, so interactive states (open dropdowns,
+accordions) and `useBreakpoint` switching are not live. It adds only a token-based
+document base (box-sizing, body margin and font). Serve the folder over HTTP to preview it.
 
 ## Token cost
 

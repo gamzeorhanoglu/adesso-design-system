@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validatePage } from "./validate-page.mjs";
+import { renderPage } from "./render-page.mjs";
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const [command, ...args] = process.argv.slice(2);
@@ -243,6 +244,26 @@ async function validate(paths) {
   console.log(`ads-ai validate: ${paths.length} page tree(s) are valid.`);
 }
 
+async function render(rest) {
+  const [path, ...options] = rest;
+  if (!path) {
+    console.error("Usage: ads-ai render <ads-work/page/page.json> [--out=dir]");
+    process.exit(1);
+  }
+  const { catalog, placeholders } = await loadCatalog();
+  const page = JSON.parse(await readFile(path, "utf8"));
+  const findings = validatePage(page, catalog, placeholders);
+  if (findings.length) {
+    for (const finding of findings) console.error(`${path}  ${finding.path}  ${finding.message}`);
+    console.error(`\nads-ai render: fix ${findings.length} validation finding(s) first.`);
+    process.exit(1);
+  }
+  const outArg = options.find((option) => option.startsWith("--out="));
+  const outDir = resolve(outArg ? outArg.split("=")[1] : join(dirname(resolve(path)), "html"));
+  const result = await renderPage({ page, projectRoot: process.cwd(), outDir });
+  console.log(`ads-ai render wrote:\n- ${relative(process.cwd(), result.html)}\n- ${relative(process.cwd(), result.css)}`);
+}
+
 async function selftest() {
   const failures = [];
   const expect = (label, path, source, rules) => {
@@ -376,10 +397,12 @@ const usage = `Usage:
   ads-ai init [projectDir] [--tools=claude,gemini,codex]   install tool adapters + AGENTS.md block
   ads-ai check [paths...]                                   verify page code uses ADS only (default: src)
   ads-ai validate <page.json...>                            verify an ads-work page tree against the catalog
+  ads-ai render <page.json> [--out=dir]                     render a page tree to static HTML + CSS (needs esbuild)
   ads-ai selftest                                           verify this package`;
 
 if (command === "check") await check(args);
 else if (command === "validate") await validate(args);
+else if (command === "render") await render(args);
 else if (command === "init") await init(args);
 else if (command === "selftest") await selftest();
 else {

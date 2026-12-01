@@ -32,6 +32,8 @@ files listed for it, never the conversation history of the previous role.
 nodes are `{component, props, children}`, no callbacks or styling). Validate it with
 `npx ads-ai validate ads-work/<page-slug>/page.json` before building. Do not read
 `<ai>/catalog/components.json`; it exists for the validator, the `.md` catalog is for agents.
+`npx ads-ai render ads-work/<page-slug>/page.json` writes `html/index.html` + `html/ads.css`
+(the HTML mode: static, real ADS components and CSS).
 
 ## Roles
 
