@@ -1,4 +1,4 @@
-# Adesso Design System
+# adesso Design System (ADS)
 
 Production code counterpart of the ADS Figma library.
 
