@@ -216,6 +216,12 @@ export type {
 export { Container } from "./components/Container/Container";
 export type { ContainerDevice, ContainerProps } from "./components/Container/Container";
 export { Stack } from "./components/Stack/Stack";
-export type { StackDirection, StackGap, StackProps } from "./components/Stack/Stack";
+export type {
+  StackAlign,
+  StackDirection,
+  StackGap,
+  StackJustify,
+  StackProps
+} from "./components/Stack/Stack";
 export { Grid } from "./components/Grid/Grid";
-export type { GridColumns, GridGap, GridProps } from "./components/Grid/Grid";
+export type { GridColumns, GridGap, GridProps, GridRatio } from "./components/Grid/Grid";

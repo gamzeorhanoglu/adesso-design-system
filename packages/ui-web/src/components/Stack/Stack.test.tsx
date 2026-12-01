@@ -25,4 +25,28 @@ describe("Stack", () => {
     const stack = screen.getByRole("group", { name: "Actions" });
     expect(stack).toHaveClass("direction-horizontal");
   });
+
+  it("defaults to stretch alignment, start justification and no wrapping", () => {
+    render(<Stack>Content</Stack>);
+    const stack = screen.getByText("Content");
+    expect(stack).toHaveClass("align-stretch", "justify-start");
+    expect(stack).not.toHaveClass("wrap");
+  });
+
+  it.each(["start", "center", "end", "stretch", "baseline"] as const)("supports %s alignment", (align) => {
+    render(<Stack align={align}>Content</Stack>);
+    expect(screen.getByText("Content")).toHaveClass(`align-${align}`);
+  });
+
+  it.each(["start", "center", "end", "between"] as const)("supports %s justification", (justify) => {
+    render(<Stack justify={justify}>Content</Stack>);
+    expect(screen.getByText("Content")).toHaveClass(`justify-${justify}`);
+  });
+
+  it("wraps children when requested", () => {
+    render(<Stack wrap>Content</Stack>);
+    const stack = screen.getByText("Content");
+    expect(stack).toHaveClass("wrap");
+    expect(stack).toHaveAttribute("data-wrap", "true");
+  });
 });

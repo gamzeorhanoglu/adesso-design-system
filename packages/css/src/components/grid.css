@@ -21,6 +21,30 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.ads-grid.columns-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.ads-grid.columns-12 {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.ads-grid.ratio-8-4 {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.ads-grid.ratio-4-8 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.ads-grid.ratio-9-3 {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+}
+
+.ads-grid.ratio-3-9 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+}
+
 .ads-grid.gap-sm {
   gap: var(--ads-layout-layout-scale-sm);
 }

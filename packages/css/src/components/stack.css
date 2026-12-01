@@ -28,3 +28,43 @@
 .ads-stack.gap-xl {
   gap: var(--ads-layout-layout-scale-xl);
 }
+
+.ads-stack.align-start {
+  align-items: flex-start;
+}
+
+.ads-stack.align-center {
+  align-items: center;
+}
+
+.ads-stack.align-end {
+  align-items: flex-end;
+}
+
+.ads-stack.align-stretch {
+  align-items: stretch;
+}
+
+.ads-stack.align-baseline {
+  align-items: baseline;
+}
+
+.ads-stack.justify-start {
+  justify-content: flex-start;
+}
+
+.ads-stack.justify-center {
+  justify-content: center;
+}
+
+.ads-stack.justify-end {
+  justify-content: flex-end;
+}
+
+.ads-stack.justify-between {
+  justify-content: space-between;
+}
+
+.ads-stack.wrap {
+  flex-wrap: wrap;
+}
