@@ -11,9 +11,9 @@ consuming project, `packages/ai` inside the ADS repository.
 
 1. **Ask the output once** (skip if the request states it):
    > What should I produce: **React code** (default), **static HTML**, or a **Figma frame**?
-2. **Plan** in `full` mode: art director, planner with UX decisions (`brief.md`,
+2. **Plan** in `full` mode: art director, planner with UX and layout decisions (`brief.md`,
    `page.json`, `layout-plan.md`). Validate `page.json`.
-3. **Approval gate.** Show the user the intent (from `brief.md`), the UX decisions and
+3. **Approval gate.** Show the user the intent (from `brief.md`), the UX decisions, the layout decisions and
    `npx ads-ai outline ads-work/<page>/page.json`, then **wait for approval or changes**.
    Do not run media or build before approval. Changes go back to the planner.
 4. **Build** the chosen output, then reviewer and UX reviewer, at most 2 fix rounds.
@@ -27,7 +27,7 @@ the request:
 
 | Request | Route |
 |---|---|
-| **Design**: layout, hierarchy, which component or pattern, cards, density, spacing or surface, imagery, a new section, "make it look/feel…" | `full` on the affected sections: planner with UX decisions (skip the art director unless the intent changed), build, reviewer and UX reviewer, one round. No approval gate unless the structure changes a lot. |
+| **Design**: layout, hierarchy, which component or pattern, cards, density, spacing or surface, imagery, a new section, "make it look/feel…" | `full` on the affected sections: planner with UX decisions (skip the art director unless the intent changed), build, reviewer and UX reviewer, one round. No approval gate unless the structure changes a lot. Placement requests ("chips on the left") are design: the visual designer decides and records the rule. |
 | **Content or behaviour**: copy, data values, a label, a prop value, a bug, wiring, an accessibility name | `quick`: edit `page.json` (or code), rebuild, `ads-ai validate`/`check`. No reviewers. |
 | **Unclear** | Treat as design. |
 
@@ -39,7 +39,7 @@ UX warnings, mention them to the user.
 
 | Mode | When | Roles | Review |
 |---|---|---|---|
-| `full` | every new page and every design change | art director → planner (with UX decisions) → media → builder → reviewer → UX reviewer | one visual review and one UX review, at most 2 fix rounds |
+| `full` | every new page and every design change | art director → planner (with UX and layout decisions) → media → builder → reviewer → visual designer + UX reviewer | one scripted/visual review, one visual-design critique and one UX review, at most 2 fix rounds |
 | `quick` | content/behaviour edits to an existing page; prototypes when the user asks | planner and builder in one pass | `ads-ai check` only |
 
 `full` costs more (extra roles and two reviews) but is bounded: at most 2 fix rounds.
@@ -74,6 +74,7 @@ files listed for it, never the conversation history of the previous role.
 | `review.md` | reviewer | builder (fix round), ux reviewer |
 | `shots/*.png` | reviewer | ux reviewer |
 | `review-ux.md` | ux reviewer | builder (fix round) |
+| `review-visual.md` | visual designer | builder (fix round) |
 | `figma-plan.json` | `ads-ai figma-plan` | figma builder |
 | `figma-keys.json`, `figma-cache.json` | figma builder | figma builder (reuse) |
 | `figma-result.json` | figma builder | reviewer |
@@ -89,12 +90,15 @@ nodes are `{component, props, children}`, no callbacks or styling). Validate it 
 
 - `<ai>/roles/art-director.md` — full mode: intent, lead, density, rhythm (`brief.md`).
 - `<ai>/roles/page-planner.md` — page type, `page.json` (structure and real content);
-  applies `<ai>/roles/ux-designer.md` (pattern choices, states) while planning.
+  applies `<ai>/roles/ux-designer.md` (pattern choices, states) and the plan phase of
+  `<ai>/roles/visual-designer.md` (placement, grouping, weight) while planning.
 - `<ai>/roles/media-curator.md` — images for ADS image slots only.
 - `<ai>/roles/page-builder.md` — code from `@ads/ui-web` only.
 - `<ai>/roles/figma-builder.md` — figma mode: page.json → frame of ADS instances.
 - `<ai>/roles/page-reviewer.md` — scripted checks first, then one visual review.
 - `<ai>/roles/ux-reviewer.md` — full mode: heuristic judgement, evidence-marked findings.
+- `<ai>/roles/visual-designer.md` — full mode: composes layout at plan time, critiques the
+  screenshots after the build; rules live in `<ai>/references/house-style.md`.
 
 ## Context budget rules (every role)
 

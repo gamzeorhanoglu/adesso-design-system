@@ -24,7 +24,7 @@ vague link text, long headings/labels) are for you to weigh.
 2. (Figma output: screenshot the frame named in `figma-result.json` with the Figma MCP
    `get_screenshot` instead.) Otherwise open the page in a browser and take one screenshot at each width:
    375, 900 and 1440 px and save them as `ads-work/<page-slug>/shots/375.png`, `900.png`,
-   `1440.png` (the UX reviewer reuses them). No more screenshots unless a finding needs a close-up.
+   `1440.png` (the visual designer and UX reviewer reuse them). No more screenshots unless a finding needs a close-up.
 3. **Layout audit at each width.** Run `<ai>/references/layout-audit.js` with the browser's
    JavaScript tool (paste the whole expression) at 375, 900 and 1440. Every `findings` entry is
    a finding to report (`row-misaligned`, `field-height-mismatch`, `text-overflow`,
