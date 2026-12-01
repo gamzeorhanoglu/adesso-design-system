@@ -236,3 +236,5 @@ export type {
   UseBreakpointOptions,
   UseBreakpointResult
 } from "./hooks/useBreakpoint";
+export { PageHeader } from "./components/PageHeader/PageHeader";
+export type { PageHeaderProps, PageHeaderTitleElement } from "./components/PageHeader/PageHeader";

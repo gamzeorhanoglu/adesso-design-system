@@ -1,0 +1,36 @@
+.ads-page-header {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: var(--layout-space-xs) var(--layout-space-sm);
+  background: var(--ads-color-background-page);
+  border-bottom: var(--ads-layout-layout-stroke-weight-sm) solid var(--color-border-neutral-primary);
+  color: var(--color-text-default-primary);
+}
+
+.ads-page-header-main {
+  display: flex;
+  align-items: center;
+  gap: var(--ads-layout-space-lg);
+  width: 100%;
+}
+
+.ads-page-header-title-block {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--layout-space-2xs);
+  min-width: 0;
+}
+
+.ads-page-header-title {
+  min-width: 0;
+}
+
+.ads-page-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--layout-space-sm);
+}

@@ -1937,6 +1937,28 @@
     }
    }
   },
+  "PageHeader": {
+   "element": null,
+   "props": {
+    "actions": {
+     "optional": true,
+     "type": "ReactNode"
+    },
+    "breadcrumb": {
+     "optional": true,
+     "type": "ReactNode"
+    },
+    "title": {
+     "optional": false,
+     "type": "ReactNode"
+    },
+    "titleAs": {
+     "optional": true,
+     "type": "\"h1\" | \"h2\" | \"h3\"",
+     "default": "\"h1\""
+    }
+   }
+  },
   "Pagination": {
    "element": null,
    "props": {
@@ -2797,7 +2819,7 @@
    "props": {
     "as": {
      "optional": true,
-     "type": "\"small\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"p\" | \"span\" | \"strong\" | \"em\" | \"label\" | \"figcaption\" | \"legend\""
+     "type": "\"small\" | \"h1\" | \"h2\" | \"h3\" | \"div\" | \"h4\" | \"h5\" | \"h6\" | \"p\" | \"span\" | \"strong\" | \"em\" | \"label\" | \"figcaption\" | \"legend\""
     },
     "truncate": {
      "optional": true,

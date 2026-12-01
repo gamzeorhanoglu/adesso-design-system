@@ -393,6 +393,7 @@ const additionalButtonTemplateContracts = [
   ["Grid", "Grid.figma.ts", "ads-grid"],
   ["GridItem", "GridItem.figma.ts", "ads-grid-item"],
   ["Text", "Text.figma.ts", "ads-text"],
+  ["PageHeader", "PageHeader.figma.ts", "ads-page-header"],
   ["TableHeader", "TableHeader.figma.ts", "ads-table-header"],
   ["TableHeaderCell", "TableHeaderCell.figma.ts", "ads-table-header-cell"],
   ["TableCell", "TableCell.figma.ts", "ads-table-cell"],

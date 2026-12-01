@@ -365,6 +365,20 @@
    },
    "unmapped": []
   },
+  "PageHeader": {
+   "nodes": {
+    "componentNodeId": "5701:25"
+   },
+   "propertyMap": {
+    "Title": "title"
+   },
+   "unmapped": [
+    "Show Breadcrumb",
+    "Show Notifications",
+    "Show Settings",
+    "Show Avatar"
+   ]
+  },
   "Pagination": {
    "nodes": {
     "componentNodeId": "2181:10459"

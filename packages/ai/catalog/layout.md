@@ -39,7 +39,7 @@ _native attrs: div_
 
 ### Text
 Renders text in an ADS typography role. Colour is inherited from the surrounding component.
-- `as?`: `"small" | "div" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span" | "strong" | "em" | "label" | "figcaption" | "legend"` — Semantic element. Defaults to `h2` for heading roles, `p` for body roles and `span` otherwise.
+- `as?`: `"small" | "h1" | "h2" | "h3" | "div" | "h4" | "h5" | "h6" | "p" | "span" | "strong" | "em" | "label" | "figcaption" | "legend"` — Semantic element. Defaults to `h2` for heading roles, `p` for body roles and `span` otherwise.
 - `truncate?`: `boolean` = `false` — Clips the text to one line with an ellipsis.
 - `variant?`: `TextVariant` = `"body-md-regular"` — Typography role. Keep visual size independent from the heading level chosen with `as`.
 

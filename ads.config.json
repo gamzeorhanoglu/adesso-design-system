@@ -87,6 +87,7 @@
       , "containerTemplate": "code-connect/Container.figma.ts"
       , "stackTemplate": "code-connect/Stack.figma.ts"
       , "gridTemplate": "code-connect/Grid.figma.ts"
+      , "pageHeaderTemplate": "code-connect/PageHeader.figma.ts"
     },
     "variables": {
       "manifest": "packages/tokens/src/figma.tokens.json",
@@ -466,6 +467,19 @@
           "Size": ["full", "narrow", "default", "wide"]
         },
         "primitives": []
+      },
+      "pageHeader": {
+        "componentNodeId": "5701:25",
+        "code": "packages/ui-web/src/components/PageHeader/PageHeader.tsx",
+        "codeConnect": "code-connect/PageHeader.figma.ts",
+        "properties": {
+          "Title": "string (title)",
+          "Show Breadcrumb": "boolean (breadcrumb slot)",
+          "Show Notifications": "boolean (actions slot)",
+          "Show Settings": "boolean (actions slot)",
+          "Show Avatar": "boolean (actions slot)"
+        },
+        "primitives": ["Text", "Breadcrumb", "Button", "Avatar"]
       },
       "stack": {
         "componentSetNodeId": "5683:273",

@@ -118,8 +118,9 @@
     "Page-Header": {
       "status": "completed",
       "figma": ["5696:2859", "5701:25", "5701:66"],
-      "implementation": [],
-      "remaining": "Figma-only Page Header component and documented example added to the existing Page Header page. Composes ADS Breadcrumb (2332:3164), IconOnly-Button (223:2525), Bell and Settings icons, and Avatar (2759:256); all layout, color, typography and nested component usage were verified, and the final 1440x1094 page screenshot passed visual review. Limitation: ADS Primary-Button does not expose its label as a component property, so the unreliable text action was omitted rather than changing the existing ADS button contract. No code implementation or Code Connect mapping was requested."
+      "implementation": ["packages/ui-web/src/components/PageHeader/PageHeader.tsx", "packages/ui-web/src/components/PageHeader/PageHeader.test.tsx", "packages/css/src/components/page-header.css"],
+      "codeConnect": ["code-connect/PageHeader.figma.ts"],
+      "remaining": "Figma component 5701:25 (Breadcrumb + title left, actions right; 12/16 padding, bottom border, heading-sm title) implemented as PageHeader with title, titleAs, breadcrumb and actions slots composed from ADS Text, Breadcrumb, Button icon-only and Avatar. Verified with npm run ai:build and full npm run check (276 tests). Code Connect template not yet published (npm run code-connect:publish); template property names (Title, Show Breadcrumb/Notifications/Settings/Avatar) follow the Figma design context and should be confirmed on publish."
     },
     "inventoryPending": {
       "status": "completed",
