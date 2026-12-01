@@ -30,13 +30,18 @@ function literalsOf(type) {
 
 export function validatePage(page, catalog, placeholderDefaults = {}) {
   const findings = [];
-  const add = (path, message) => findings.push({ path, message });
+  const add = (path, message, severity = "error") => findings.push({ path, message, severity });
+  const warn = (path, message) => add(path, message, "warn");
+  const headings = [];
+  const landmarks = [];
+  let mains = 0;
+  let primaryButtons = 0;
   const iconNames = new Set(catalog.icons);
   let h1Count = 0;
 
   const isIcon = (name) => iconNames.has(name);
 
-  function checkValue(path, propName, prop, value) {
+  function checkValue(path, propName, prop, value, ancestors) {
     const type = prop.type;
     if (/=>/.test(type)) {
       add(path, `\`${propName}\` is a callback; behaviour is not part of page.json (put it in code).`);
@@ -46,7 +51,7 @@ export function validatePage(page, catalog, placeholderDefaults = {}) {
       const items = Array.isArray(value) ? value : [value];
       items.forEach((item, index) => {
         const itemPath = Array.isArray(value) ? `${path}[${index}]` : path;
-        if (item !== null && typeof item === "object") checkNode(item, itemPath);
+        if (item !== null && typeof item === "object") checkNode(item, itemPath, ancestors);
         else if (typeof item !== "string" && typeof item !== "number") add(itemPath, `\`${propName}\` takes text or a node.`);
       });
       return;
@@ -71,7 +76,54 @@ export function validatePage(page, catalog, placeholderDefaults = {}) {
     }
   }
 
-  function checkNode(node, path) {
+  const fakeCopy = /lorem|ipsum|\bitem \d+\b|\btodo\b|\btbd\b|placeholder text|untitled/i;
+  const genericLabel = /^(click here|here|more|read more|link|learn more)$/i;
+  const needsName = new Set(["SearchInput", "Table", "Avatar", "CarouselControl"]);
+  const inGroup = new Set(["SelectionItem", "SelectionGroup", "SwitchGroup", "ListItem", "TableCell", "Chip", "ChipGroup"]);
+  const needsGroupName = new Set(["Checkbox", "RadioButton", "Switch"]);
+  const needsField = new Set(["Input", "TextArea", "Dropdown", "DatePicker"]);
+  const labelOf = (props) => props["aria-label"] || props["aria-labelledby"];
+  const textOf = (node) =>
+    typeof node.children === "string" ? node.children : Array.isArray(node.children) ? node.children.filter((c) => typeof c === "string").join("") : "";
+
+  function scanText(here, text) {
+    if (fakeCopy.test(text)) add(here, `Placeholder-style copy "${text.slice(0, 40)}"; write real content.`);
+  }
+
+  // Accessibility and UX rules a script can decide. Judgement stays with the UX reviewer role.
+  function mechanicalRules(name, props, node, here, ancestors) {
+    if (needsName.has(name) && !labelOf(props)) add(here, `${name} needs \`aria-label\`.`);
+    if (needsGroupName.has(name) && !labelOf(props) && !ancestors.some((ancestor) => inGroup.has(ancestor))) {
+      add(here, `${name} outside a selection group needs \`aria-label\`.`);
+    }
+    if (needsField.has(name) && !labelOf(props) && !(typeof props.label === "string" && props.label.trim() && props.showLabel !== false)) {
+      add(here, `${name} needs a visible \`label\` (or \`aria-label\` when \`showLabel\` is false).`);
+    }
+    if (name === "Text") {
+      const level = /^h([1-6])$/.exec(props.as ?? "")?.[1] ?? (String(props.variant ?? "").startsWith("heading") && !props.as ? "2" : null);
+      if (level) {
+        headings.push({ level: Number(level), here });
+        const heading = textOf(node);
+        if (heading.length > 90) warn(here, `Heading is ${heading.length} characters; keep headings under 90.`);
+      }
+    }
+    if (name === "Section") {
+      const element = props.as ?? "section";
+      if (element === "main") mains += 1;
+      if (["section", "aside", "header", "footer"].includes(element) && props["aria-label"]) landmarks.push({ element, label: props["aria-label"], here });
+    }
+    if (name === "Button") {
+      const label = textOf(node);
+      if (props.variant === "primary" || props.variant === undefined) primaryButtons += 1;
+      if (genericLabel.test(label.trim())) warn(here, `Button label "${label}" is not descriptive; say what the action does.`);
+      if (label.length > 28) warn(here, `Button label is ${label.length} characters; keep labels under 28.`);
+    }
+    if (["BreadcrumbItem", "NavigationItem"].includes(name) && genericLabel.test(textOf(node).trim())) {
+      warn(here, `Link text "${textOf(node)}" is not descriptive.`);
+    }
+  }
+
+  function checkNode(node, path, ancestors = []) {
     if (node === null || typeof node !== "object" || Array.isArray(node)) {
       add(path, "A node must be an object with a `component`.");
       return;
@@ -120,7 +172,8 @@ export function validatePage(page, catalog, placeholderDefaults = {}) {
         add(here, "Put children in `children`, not `props.children`.");
         continue;
       }
-      checkValue(`${here}.props.${key}`, key, prop, value);
+      checkValue(`${here}.props.${key}`, key, prop, value, [...ancestors, name]);
+      if (typeof value === "string") scanText(here, value);
     }
 
     // children
@@ -131,8 +184,11 @@ export function validatePage(page, catalog, placeholderDefaults = {}) {
       const list = Array.isArray(children) ? children : [children];
       list.forEach((child, index) => {
         const childPath = `${here}.children[${index}]`;
-        if (typeof child === "string") return;
-        checkNode(child, childPath);
+        if (typeof child === "string") {
+          scanText(here, child);
+          return;
+        }
+        checkNode(child, childPath, [...ancestors, name]);
       });
     } else if (component.props.children && !component.props.children.optional) {
       add(here, `${name} requires children.`);
@@ -150,6 +206,8 @@ export function validatePage(page, catalog, placeholderDefaults = {}) {
     for (const key of placeholders) {
       if (!(key in props) && !hidden) add(here, `\`${key}\` shows demo default text; set it (or hide it with a show* prop).`);
     }
+
+    mechanicalRules(name, props, node, here, ancestors);
 
     // page-level a11y rules
     if (name === "Text" && props.as === "h1") h1Count += 1;
@@ -173,6 +231,19 @@ export function validatePage(page, catalog, placeholderDefaults = {}) {
   } else {
     page.tree.forEach((node, index) => checkNode(node, `tree[${index}]`));
     if (h1Count !== 1) add("tree", `A page needs exactly one h1 (\`Text as="h1"\`); found ${h1Count}.`);
+    let previous = 0;
+    for (const heading of headings) {
+      if (heading.level > previous + 1) add(heading.here, `Heading level jumps from h${previous || "none"} to h${heading.level}; do not skip levels.`);
+      previous = heading.level;
+    }
+    if (mains > 1) add("tree", `A page has one main landmark; found ${mains} \`Section as="main"\`.`);
+    const seen = new Map();
+    for (const landmark of landmarks) {
+      const key = `${landmark.element}:${landmark.label}`;
+      if (seen.has(key)) add(landmark.here, `Landmark name "${landmark.label}" is already used by another ${landmark.element}; names must be unique.`);
+      seen.set(key, true);
+    }
+    if (primaryButtons > 1) warn("tree", `${primaryButtons} primary Buttons; use one primary action per view.`);
   }
   if (page.blocked !== undefined && !(Array.isArray(page.blocked) && page.blocked.every((item) => typeof item === "string"))) {
     add("blocked", "`blocked` must be an array of strings.");

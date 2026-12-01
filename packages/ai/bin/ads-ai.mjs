@@ -223,6 +223,7 @@ async function validate(paths) {
   }
   const { catalog, placeholders } = await loadCatalog();
   let total = 0;
+  let warnings = 0;
   for (const path of paths) {
     let page;
     try {
@@ -233,15 +234,17 @@ async function validate(paths) {
       continue;
     }
     for (const finding of validatePage(page, catalog, placeholders)) {
-      console.error(`${path}  ${finding.path}  ${finding.message}`);
-      total += 1;
+      const warning = finding.severity === "warn";
+      console.error(`${path}  ${warning ? "warn  " : ""}${finding.path}  ${finding.message}`);
+      if (!warning) total += 1;
+      else warnings += 1;
     }
   }
   if (total) {
     console.error(`\nads-ai validate: ${total} finding(s).`);
     process.exit(1);
   }
-  console.log(`ads-ai validate: ${paths.length} page tree(s) are valid.`);
+  console.log(`ads-ai validate: ${paths.length} page tree(s) are valid${warnings ? ` (${warnings} warning(s) to review)` : ""}.`);
 }
 
 async function render(rest) {
@@ -252,7 +255,9 @@ async function render(rest) {
   }
   const { catalog, placeholders } = await loadCatalog();
   const page = JSON.parse(await readFile(path, "utf8"));
-  const findings = validatePage(page, catalog, placeholders);
+  const all = validatePage(page, catalog, placeholders);
+  const findings = all.filter((finding) => finding.severity !== "warn");
+  for (const finding of all.filter((item) => item.severity === "warn")) console.error(`${path}  warn  ${finding.path}  ${finding.message}`);
   if (findings.length) {
     for (const finding of findings) console.error(`${path}  ${finding.path}  ${finding.message}`);
     console.error(`\nads-ai render: fix ${findings.length} validation finding(s) first.`);
@@ -368,6 +373,35 @@ export const Bad = () => (
   const resolved = resolveSlots(slotTree, { slots: [{ slot: "a", file: "m/a.jpg", alt: "A" }, { slot: "b", file: null }] }).tree[0].props;
   if (resolved.imageSrc !== "m/a.jpg" || resolved.imageAlt !== "A" || "other" in resolved) {
     failures.push(`validate: slot resolution gave ${JSON.stringify(resolved)}`);
+  }
+  const uxTree = {
+    page: "ux",
+    type: "form",
+    tree: [
+      {
+        component: "Section",
+        props: { as: "main", "aria-label": "Form" },
+        children: [
+          { component: "Text", props: { as: "h1", variant: "heading-xl" }, children: "Profile" },
+          { component: "Text", props: { as: "h3", variant: "heading-md" }, children: "Item 1" },
+          { component: "Input", props: {} },
+          { component: "Checkbox", props: {} },
+          { component: "SearchInput", props: {} },
+          { component: "Button", props: { variant: "primary" }, children: "Click here" },
+          { component: "Button", props: { variant: "primary" }, children: "Save" }
+        ]
+      },
+      { component: "Section", props: { as: "main", "aria-label": "Other" }, children: [{ component: "Text", props: { as: "p" }, children: "x" }] }
+    ]
+  };
+  const uxFindings = validatePage(uxTree, catalog, placeholders);
+  const uxMessages = uxFindings.filter((finding) => finding.severity !== "warn").map((finding) => finding.message).join("\n");
+  const uxWarnings = uxFindings.filter((finding) => finding.severity === "warn").map((finding) => finding.message).join("\n");
+  for (const expected of ["Heading level jumps", "Placeholder-style copy", "needs a visible `label`", "outside a selection group needs", "SearchInput needs `aria-label`", "one main landmark"]) {
+    if (!uxMessages.includes(expected)) failures.push(`validate: ux tree did not report "${expected}"`);
+  }
+  for (const expected of ["primary Buttons", "not descriptive"]) {
+    if (!uxWarnings.includes(expected)) failures.push(`validate: ux tree did not warn "${expected}"`);
   }
   if (!existsSync(join(packageRoot, "schema/page.schema.json"))) failures.push("missing schema/page.schema.json");
 

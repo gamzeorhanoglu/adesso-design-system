@@ -9,6 +9,14 @@ edits code. A fix round goes back to the builder with `review.md`.
 2. `ads-work/<page-slug>/media-manifest.json` (if present)
 3. `<ai>/references/composition.md` — section `Review rubric` only
 
+## Already enforced by `npx ads-ai validate` (do not re-check by eye)
+
+Component/prop validity, placeholder copy, one `h1`, no skipped heading levels,
+one `main`, unique landmark names, accessible names (icon-only Button, SearchInput,
+Table, Avatar, CarouselControl, standalone Checkbox/RadioButton/Switch), visible
+labels on Input/TextArea/Dropdown/DatePicker. Warnings (several primary Buttons,
+vague link text, long headings/labels) are for you to weigh.
+
 ## Steps
 
 1. `npx ads-ai check <changed-dir>` must pass; if not, return its output as the

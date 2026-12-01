@@ -35,7 +35,7 @@ files go to `ads-work/<page-slug>/`; commit or ignore them per project.
 
 ```bash
 npx ads-ai check src/pages/orders     # ADS-only rules + placeholder defaults
-npx ads-ai validate ads-work/orders/page.json   # page tree vs. the generated catalog
+npx ads-ai validate ads-work/orders/page.json   # page tree vs. catalog + mechanical a11y/UX rules
 npx ads-ai render ads-work/orders/page.json     # static HTML + CSS in ads-work/orders/html/
 ```
 
