@@ -115,6 +115,12 @@
       "codeConnect": ["code-connect/Section.figma.ts", "code-connect/Container.figma.ts", "code-connect/Stack.figma.ts", "code-connect/Grid.figma.ts"],
       "remaining": "Implemented on branch feat/ads-layout-primitives (uncommitted, pending ADS admin review). Figma page Layout (5683:112) holds Section (16 variants), Container (2), Stack (10), Grid (12) plus documentation-only Slot. Presentation-only components, no new tokens: surfaces map to --ads-color-background-page/surface/raised/inset, spacing to layout/scale. Container sets no max width (consumer decides). Verified with full npm run check (230 tests). Code Connect templates not yet published (npm run code-connect:publish)."
     },
+    "Page-Header": {
+      "status": "completed",
+      "figma": ["5696:2859", "5701:25", "5701:66"],
+      "implementation": [],
+      "remaining": "Figma-only Page Header component and documented example added to the existing Page Header page. Composes ADS Breadcrumb (2332:3164), IconOnly-Button (223:2525), Bell and Settings icons, and Avatar (2759:256); all layout, color, typography and nested component usage were verified, and the final 1440x1094 page screenshot passed visual review. Limitation: ADS Primary-Button does not expose its label as a component property, so the unreliable text action was omitted rather than changing the existing ADS button contract. No code implementation or Code Connect mapping was requested."
+    },
     "inventoryPending": {
       "status": "completed",
       "source": "docs/figma-component-inventory.json",
