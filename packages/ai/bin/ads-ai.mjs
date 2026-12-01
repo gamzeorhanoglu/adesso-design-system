@@ -6,6 +6,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { validatePage } from "./validate-page.mjs";
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const [command, ...args] = process.argv.slice(2);
@@ -209,6 +210,39 @@ async function init(options, { quiet = false } = {}) {
   if (!quiet) console.log(`ads-ai init wrote:\n- ${written.join("\n- ")}`);
 }
 
+async function loadCatalog() {
+  const read = async (file) => JSON.parse(await readFile(join(packageRoot, "catalog", file), "utf8"));
+  return { catalog: await read("components.json"), placeholders: await read("placeholder-defaults.json") };
+}
+
+async function validate(paths) {
+  if (!paths.length) {
+    console.error("Usage: ads-ai validate <ads-work/page/page.json> [...]");
+    process.exit(1);
+  }
+  const { catalog, placeholders } = await loadCatalog();
+  let total = 0;
+  for (const path of paths) {
+    let page;
+    try {
+      page = JSON.parse(await readFile(path, "utf8"));
+    } catch (error) {
+      console.error(`${path}: cannot read JSON (${error.message})`);
+      total += 1;
+      continue;
+    }
+    for (const finding of validatePage(page, catalog, placeholders)) {
+      console.error(`${path}  ${finding.path}  ${finding.message}`);
+      total += 1;
+    }
+  }
+  if (total) {
+    console.error(`\nads-ai validate: ${total} finding(s).`);
+    process.exit(1);
+  }
+  console.log(`ads-ai validate: ${paths.length} page tree(s) are valid.`);
+}
+
 async function selftest() {
   const failures = [];
   const expect = (label, path, source, rules) => {
@@ -271,6 +305,44 @@ export const Bad = () => (
   expect("app css", "app.css", `@import "@ads/css";\n.hero { padding: 8px; }`, ["no-app-css"]);
   expect("import-only css", "app.css", `/* ADS */\n@import "@ads/css";`, []);
 
+  const { catalog, placeholders } = await loadCatalog();
+  const goodTree = {
+    page: "orders",
+    type: "dashboard",
+    tree: [
+      {
+        component: "Section",
+        props: { as: "main", "aria-label": "Orders" },
+        children: [
+          {
+            component: "Container",
+            props: { size: "wide" },
+            children: [
+              { component: "Text", props: { variant: "heading-xl", as: "h1" }, children: "Orders" },
+              { component: "Button", props: { variant: "icon-only", "aria-label": "Refresh" }, children: [{ component: "RefreshCwIcon" }] }
+            ]
+          }
+        ]
+      }
+    ]
+  };
+  const goodFindings = validatePage(goodTree, catalog, placeholders);
+  if (goodFindings.length) failures.push(`validate: clean tree reported ${JSON.stringify(goodFindings)}`);
+  const badTree = {
+    page: "Bad Page",
+    type: "nope",
+    tree: [
+      { component: "Section", props: { surface: "neon", className: "x" }, children: [{ component: "Banner" }, { component: "Button", props: { variant: "icon-only" }, children: "Go" }] },
+      { component: "Text", props: { as: "h1" }, children: "A" },
+      { component: "Text", props: { as: "h1" }, children: "B" }
+    ]
+  };
+  const badMessages = validatePage(badTree, catalog, placeholders).map((finding) => finding.message).join("\n");
+  for (const expected of ["lowercase slug", "`type` must be one of", "must be one of", "not allowed", "not exported", "Icon-only Button", "`section` landmark", "exactly one h1"]) {
+    if (!badMessages.includes(expected)) failures.push(`validate: bad tree did not report "${expected}"`);
+  }
+  if (!existsSync(join(packageRoot, "schema/page.schema.json"))) failures.push("missing schema/page.schema.json");
+
   const project = await mkdtemp(join(tmpdir(), "ads-ai-"));
   try {
     await writeFile(join(project, "AGENTS.md"), "# Project rules\n");
@@ -297,15 +369,17 @@ export const Bad = () => (
     console.error(`ads-ai selftest failed:\n- ${failures.join("\n- ")}`);
     process.exit(1);
   }
-  console.log("ads-ai selftest passed: check rules, init adapters and package files.");
+  console.log("ads-ai selftest passed: check rules, page tree validation, init adapters and package files.");
 }
 
 const usage = `Usage:
   ads-ai init [projectDir] [--tools=claude,gemini,codex]   install tool adapters + AGENTS.md block
   ads-ai check [paths...]                                   verify page code uses ADS only (default: src)
+  ads-ai validate <page.json...>                            verify an ads-work page tree against the catalog
   ads-ai selftest                                           verify this package`;
 
 if (command === "check") await check(args);
+else if (command === "validate") await validate(args);
 else if (command === "init") await init(args);
 else if (command === "selftest") await selftest();
 else {

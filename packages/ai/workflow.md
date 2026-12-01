@@ -24,8 +24,14 @@ files listed for it, never the conversation history of the previous role.
 | File | Written by | Read by |
 |---|---|---|
 | `layout-plan.md` | planner | media, builder, reviewer |
+| `page.json` | planner (optional until the HTML/Figma modes exist) | builder, renderers |
 | `media-manifest.json` | media | builder, reviewer |
 | `review.md` | reviewer | builder (fix round) |
+
+`page.json` is the machine-readable page tree (shape: `<ai>/schema/page.schema.json`;
+nodes are `{component, props, children}`, no callbacks or styling). Validate it with
+`npx ads-ai validate ads-work/<page-slug>/page.json` before building. Do not read
+`<ai>/catalog/components.json`; it exists for the validator, the `.md` catalog is for agents.
 
 ## Roles
 

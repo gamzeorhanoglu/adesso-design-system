@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ADS page tree",
+  "description": "Structural schema for ads-work/<page>/page.json. Component and prop names are validated against the catalog by `ads-ai validate`.",
+  "type": "object",
+  "required": ["page", "type", "tree"],
+  "additionalProperties": false,
+  "properties": {
+    "page": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "type": { "enum": ["landing", "dashboard", "form", "settings", "article", "list-detail", "other"] },
+    "tree": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/node" } },
+    "blocked": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": ["component"],
+      "additionalProperties": false,
+      "properties": {
+        "component": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+        "props": { "type": "object" },
+        "children": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "oneOf": [{ "type": "string" }, { "$ref": "#/$defs/node" }] } }
+          ]
+        }
+      }
+    }
+  }
+}

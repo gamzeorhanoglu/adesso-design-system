@@ -282,7 +282,33 @@ for (const entry of entries) {
 }
 const placeholderJson = `${JSON.stringify(placeholderDefaults, null, 2)}\n`;
 
+// Machine-readable catalog consumed by `ads-ai validate` (page.json validation).
+const catalogJson = {
+  layout: [...layoutNames].sort(),
+  icons: iconNames,
+  components: Object.fromEntries(
+    entries.map((entry) => [
+      entry.name,
+      {
+        element: entry.element,
+        props: Object.fromEntries(
+          entry.props.map(([propName, prop]) => [
+            propName,
+            {
+              optional: prop.optional,
+              type: [...prop.types].join(" | "),
+              ...(entry.defaults.get(propName) !== undefined ? { default: entry.defaults.get(propName) } : {})
+            }
+          ])
+        )
+      }
+    ])
+  )
+};
+const catalogJsonText = `${JSON.stringify(catalogJson, null, 1)}\n`;
+
 const outputs = new Map([
+  [join(outDir, "components.json"), catalogJsonText],
   [join(outDir, "placeholder-defaults.json"), placeholderJson],
   [join(outDir, "layout.md"), layoutMd],
   [join(outDir, "components.md"), componentsMd],

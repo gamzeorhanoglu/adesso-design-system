@@ -1,0 +1,2985 @@
+{
+ "layout": [
+  "Container",
+  "Grid",
+  "GridItem",
+  "Section",
+  "Stack",
+  "Text"
+ ],
+ "icons": [
+  "ActivityIcon",
+  "AirplayIcon",
+  "AlertCircleIcon",
+  "AlertOctagonIcon",
+  "AlertTriangleIcon",
+  "AlignCenterIcon",
+  "AlignJustifyIcon",
+  "AlignLeftIcon",
+  "AlignRightIcon",
+  "AnchorIcon",
+  "ApertureIcon",
+  "ArchiveIcon",
+  "ArrowDownCircleIcon",
+  "ArrowDownIcon",
+  "ArrowDownLeftIcon",
+  "ArrowDownRightIcon",
+  "ArrowLeftCircleIcon",
+  "ArrowLeftIcon",
+  "ArrowRightCircleIcon",
+  "ArrowRightIcon",
+  "ArrowUpCircleIcon",
+  "ArrowUpIcon",
+  "ArrowUpLeftIcon",
+  "ArrowUpRightIcon",
+  "AtSignIcon",
+  "AwardIcon",
+  "BarChart2Icon",
+  "BarChartIcon",
+  "BatteryChargingIcon",
+  "BatteryIcon",
+  "BellIcon",
+  "BellOffIcon",
+  "BluetoothIcon",
+  "BoldIcon",
+  "BookIcon",
+  "BookOpenIcon",
+  "BookmarkIcon",
+  "BoxIcon",
+  "BriefcaseIcon",
+  "CalendarIcon",
+  "CameraIcon",
+  "CameraOffIcon",
+  "CastIcon",
+  "CheckCircleIcon",
+  "CheckIcon",
+  "CheckSquareIcon",
+  "ChevronDownIcon",
+  "ChevronLeftIcon",
+  "ChevronRightIcon",
+  "ChevronUpIcon",
+  "ChevronsDownIcon",
+  "ChevronsLeftIcon",
+  "ChevronsRightIcon",
+  "ChevronsUpIcon",
+  "ChromeIcon",
+  "CircleIcon",
+  "ClipboardIcon",
+  "ClockIcon",
+  "CloudDrizzleIcon",
+  "CloudIcon",
+  "CloudLightningIcon",
+  "CloudOffIcon",
+  "CloudRainIcon",
+  "CloudSnowIcon",
+  "CodeIcon",
+  "CodepenIcon",
+  "CodesandboxIcon",
+  "CoffeeIcon",
+  "ColumnsIcon",
+  "CommandIcon",
+  "CompassIcon",
+  "CopyIcon",
+  "CornerDownLeftIcon",
+  "CornerDownRightIcon",
+  "CornerLeftDownIcon",
+  "CornerLeftUpIcon",
+  "CornerRightDownIcon",
+  "CornerRightUpIcon",
+  "CornerUpLeftIcon",
+  "CornerUpRightIcon",
+  "CpuIcon",
+  "CreditCardIcon",
+  "CropIcon",
+  "CrosshairIcon",
+  "DatabaseIcon",
+  "DeleteIcon",
+  "DiscIcon",
+  "DivideCircleIcon",
+  "DivideIcon",
+  "DivideSquareIcon",
+  "DollarSignIcon",
+  "DownloadCloudIcon",
+  "DownloadIcon",
+  "DragHorizontalIcon",
+  "DragVerticalIcon",
+  "DribbbleIcon",
+  "DropletIcon",
+  "EditIcon",
+  "ExternalLinkIcon",
+  "EyeIcon",
+  "EyeOffIcon",
+  "FacebookIcon",
+  "FastForwardIcon",
+  "FeatherIcon",
+  "FigmaIcon",
+  "FileIcon",
+  "FileMinusIcon",
+  "FilePlusIcon",
+  "FileTextIcon",
+  "FilmIcon",
+  "FilterIcon",
+  "FlagIcon",
+  "FolderIcon",
+  "FolderMinusIcon",
+  "FolderPlusIcon",
+  "FramerIcon",
+  "FrownIcon",
+  "GiftIcon",
+  "GitBranchIcon",
+  "GitCommitIcon",
+  "GitMergeIcon",
+  "GitPullRequestIcon",
+  "GithubIcon",
+  "GitlabIcon",
+  "GlobeIcon",
+  "GridIcon",
+  "HardDriveIcon",
+  "HashIcon",
+  "HeadphonesIcon",
+  "HeartIcon",
+  "HelpCircleIcon",
+  "HexagonIcon",
+  "HomeIcon",
+  "ImageIcon",
+  "InboxIcon",
+  "InfoIcon",
+  "InstagramIcon",
+  "ItalicIcon",
+  "KeyIcon",
+  "LayersIcon",
+  "LayoutIcon",
+  "LifeBuoyIcon",
+  "LinkIcon",
+  "LinkedinIcon",
+  "ListIcon",
+  "LoaderIcon",
+  "LockIcon",
+  "LogInIcon",
+  "LogOutIcon",
+  "MailIcon",
+  "MailOpenIcon",
+  "MapIcon",
+  "MapPinIcon",
+  "MaximizeIcon",
+  "MehIcon",
+  "MenuIcon",
+  "MessageCircleIcon",
+  "MessageSquareIcon",
+  "MicIcon",
+  "MicOffIcon",
+  "MinimizeIcon",
+  "MinusCircleIcon",
+  "MinusIcon",
+  "MinusSquareIcon",
+  "MonitorIcon",
+  "MoonIcon",
+  "MoreHorizontalIcon",
+  "MoreVerticalIcon",
+  "MousePointerIcon",
+  "MoveIcon",
+  "MusicIcon",
+  "NavigationIcon",
+  "OctagonIcon",
+  "PackageIcon",
+  "PaperclipIcon",
+  "PauseCircleIcon",
+  "PauseIcon",
+  "PenToolIcon",
+  "PercentIcon",
+  "PhoneCallIcon",
+  "PhoneForwardedIcon",
+  "PhoneIcon",
+  "PhoneIncomingIcon",
+  "PhoneMissedIcon",
+  "PhoneOffIcon",
+  "PhoneOutgoingIcon",
+  "PieChartIcon",
+  "PlayCircleIcon",
+  "PlayIcon",
+  "PlusCircleIcon",
+  "PlusIcon",
+  "PlusSquareIcon",
+  "PocketIcon",
+  "PowerIcon",
+  "PrinterIcon",
+  "RadioIcon",
+  "RefreshCcwIcon",
+  "RefreshCwIcon",
+  "RepeatIcon",
+  "RewindIcon",
+  "RotateCcwIcon",
+  "RotateCwIcon",
+  "RssIcon",
+  "SaveIcon",
+  "ScissorsIcon",
+  "SearchIcon",
+  "SendIcon",
+  "ServerIcon",
+  "SettingsIcon",
+  "ShareIcon",
+  "ShieldIcon",
+  "ShieldOffIcon",
+  "ShoppingBagIcon",
+  "ShoppingCartIcon",
+  "ShuffleIcon",
+  "SidebarIcon",
+  "SkipBackIcon",
+  "SkipForwardIcon",
+  "SlackIcon",
+  "SlashIcon",
+  "SlidersIcon",
+  "SmartphoneIcon",
+  "SmileIcon",
+  "SpeakerIcon",
+  "SquareIcon",
+  "StarIcon",
+  "StopCircleIcon",
+  "SunIcon",
+  "SunriseIcon",
+  "SunsetIcon",
+  "TableIcon",
+  "TabletIcon",
+  "TagIcon",
+  "TargetIcon",
+  "TerminalIcon",
+  "ThermometerIcon",
+  "ThumbsDownIcon",
+  "ThumbsUpIcon",
+  "ToggleLeftIcon",
+  "ToggleRightIcon",
+  "ToolIcon",
+  "TrashIcon",
+  "TrelloIcon",
+  "TrendingDownIcon",
+  "TrendingUpIcon",
+  "TriangleIcon",
+  "TruckIcon",
+  "TvIcon",
+  "TwitchIcon",
+  "TwitterIcon",
+  "TypeIcon",
+  "UmbrellaIcon",
+  "UnderlineIcon",
+  "UnlockIcon",
+  "UploadCloudIcon",
+  "UploadIcon",
+  "UserCheckIcon",
+  "UserIcon",
+  "UserMinusIcon",
+  "UserPlusIcon",
+  "UserXIcon",
+  "UsersIcon",
+  "VideoIcon",
+  "VideoOffIcon",
+  "VoicemailIcon",
+  "VolumeIcon",
+  "VolumeXIcon",
+  "WatchIcon",
+  "WifiIcon",
+  "WifiOffIcon",
+  "WindIcon",
+  "XCircleIcon",
+  "XIcon",
+  "XOctagonIcon",
+  "XSquareIcon",
+  "YoutubeIcon",
+  "ZapIcon",
+  "ZapOffIcon",
+  "ZoomInIcon",
+  "ZoomOutIcon"
+ ],
+ "components": {
+  "Accordion": {
+   "element": "div",
+   "props": {
+    "children": {
+     "optional": true,
+     "type": "ReactNode"
+    },
+    "defaultOpen": {
+     "optional": true,
+     "type": "boolean"
+    },
+    "device": {
+     "optional": true,
+     "type": "\"desktop\" | \"mobile\"",
+     "default": "\"desktop\""
+    },
+    "onOpenChange": {
+     "optional": true,
+     "type": "(open: boolean) => void"
+    },
+    "open": {
+     "optional": true,
+     "type": "boolean"
+    },
+    "showIcon": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "title": {
+     "optional": false,
+     "type": "ReactNode"
+    }
+   }
+  },
+  "Avatar": {
+   "element": "span",
+   "props": {
+    "aria-label": {
+     "optional": false,
+     "type": "string"
+    },
+    "initials": {
+     "optional": true,
+     "type": "string"
+    },
+    "shape": {
+     "optional": true,
+     "type": "\"circle\" | \"square\"",
+     "default": "\"circle\""
+    },
+    "showBadge": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "size": {
+     "optional": true,
+     "type": "\"large\" | \"medium\" | \"small\"",
+     "default": "\"medium\""
+    },
+    "src": {
+     "optional": true,
+     "type": "string"
+    },
+    "type": {
+     "optional": true,
+     "type": "\"image\" | \"initial\""
+    }
+   }
+  },
+  "Breadcrumb": {
+   "element": null,
+   "props": {
+    "aria-label": {
+     "optional": true,
+     "type": "string"
+    },
+    "children": {
+     "optional": false,
+     "type": "ReactNode"
+    }
+   }
+  },
+  "BreadcrumbItem": {
+   "element": "a",
+   "props": {
+    "children": {
+     "optional": false,
+     "type": "ReactNode"
+    },
+    "current": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "disabled": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "href": {
+     "optional": true,
+     "type": "string"
+    },
+    "rel": {
+     "optional": true,
+     "type": "string"
+    },
+    "target": {
+     "optional": true,
+     "type": "\"_self\" | \"_blank\" | \"_parent\" | \"_top\" | (string & {})"
+    }
+   }
+  },
+  "Button": {
+   "element": "button",
+   "props": {
+    "aria-label": {
+     "optional": true,
+     "type": "string"
+    },
+    "children": {
+     "optional": false,
+     "type": "ReactNode"
+    },
+    "leadingIcon": {
+     "optional": true,
+     "type": "ReactNode"
+    },
+    "size": {
+     "optional": true,
+     "type": "\"large\" | \"medium\" | \"small\"",
+     "default": "\"medium\""
+    },
+    "trailingIcon": {
+     "optional": true,
+     "type": "ReactNode"
+    },
+    "variant": {
+     "optional": true,
+     "type": "\"icon-only\" | \"primary\" | \"secondary\" | \"outline\" | \"destructive\" | \"ghost\"",
+     "default": "\"primary\""
+    }
+   }
+  },
+  "ButtonGroup": {
+   "element": "div",
+   "props": {
+    "aria-label": {
+     "optional": false,
+     "type": "string"
+    },
+    "children": {
+     "optional": false,
+     "type": "ReactNode"
+    },
+    "orientation": {
+     "optional": true,
+     "type": "\"horizontal\" | \"vertical\"",
+     "default": "\"horizontal\""
+    }
+   }
+  },
+  "Calendar": {
+   "element": "div",
+   "props": {
+    "defaultDisplayedMonth": {
+     "optional": true,
+     "type": "Date"
+    },
+    "defaultRange": {
+     "optional": true,
+     "type": "CalendarRange"
+    },
+    "defaultValue": {
+     "optional": true,
+     "type": "Date"
+    },
+    "displayedMonth": {
+     "optional": true,
+     "type": "Date"
+    },
+    "fromYear": {
+     "optional": true,
+     "type": "number"
+    },
+    "isDateDisabled": {
+     "optional": true,
+     "type": "(date: Date) => boolean"
+    },
+    "locale": {
+     "optional": true,
+     "type": "string",
+     "default": "\"en-US\""
+    },
+    "maxDate": {
+     "optional": true,
+     "type": "Date"
+    },
+    "minDate": {
+     "optional": true,
+     "type": "Date"
+    },
+    "onDisplayedMonthChange": {
+     "optional": true,
+     "type": "(date: Date) => void"
+    },
+    "onRangeChange": {
+     "optional": true,
+     "type": "(range: CalendarRange) => void"
+    },
+    "onValueChange": {
+     "optional": true,
+     "type": "(date: Date) => void"
+    },
+    "period": {
+     "optional": true,
+     "type": "\"day\" | \"month\"",
+     "default": "\"day\""
+    },
+    "range": {
+     "optional": true,
+     "type": "CalendarRange"
+    },
+    "selectionMode": {
+     "optional": true,
+     "type": "\"single\" | \"range\"",
+     "default": "\"single\""
+    },
+    "toYear": {
+     "optional": true,
+     "type": "number"
+    },
+    "value": {
+     "optional": true,
+     "type": "Date"
+    },
+    "weekStartsOn": {
+     "optional": true,
+     "type": "0 | 1",
+     "default": "0"
+    }
+   }
+  },
+  "CalendarItem": {
+   "element": "button",
+   "props": {
+    "aria-label": {
+     "optional": false,
+     "type": "string"
+    },
+    "hidden": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "inRange": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "label": {
+     "optional": false,
+     "type": "string | number"
+    },
+    "onSelect": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "selected": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    }
+   }
+  },
+  "CardContent": {
+   "element": null,
+   "props": {
+    "bodyText": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\""
+    },
+    "buttonLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Button\""
+    },
+    "device": {
+     "optional": true,
+     "type": "\"desktop\" | \"mobile\"",
+     "default": "\"desktop\""
+    },
+    "imageAlt": {
+     "optional": true,
+     "type": "string",
+     "default": "\"\""
+    },
+    "imageSrc": {
+     "optional": true,
+     "type": "string",
+     "default": "cardImage"
+    },
+    "onAction": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "showButton": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showImage": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showText": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "state": {
+     "optional": true,
+     "type": "\"disabled\" | \"default\" | \"hover\"",
+     "default": "\"default\""
+    },
+    "title": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Lorem Ipsum\""
+    }
+   }
+  },
+  "CardExternalLink": {
+   "element": null,
+   "props": {
+    "bodyText": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\""
+    },
+    "onAction": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "showButton": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "state": {
+     "optional": true,
+     "type": "\"default\" | \"hover\"",
+     "default": "\"default\""
+    },
+    "title": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Lorem ipsum dolor sit amet, consectetur adipiscing elite\""
+    }
+   }
+  },
+  "CardKpi": {
+   "element": null,
+   "props": {
+    "amount": {
+     "optional": true,
+     "type": "\"single\" | \"multiple\"",
+     "default": "\"single\""
+    },
+    "metrics": {
+     "optional": true,
+     "type": "CardKpiMetric[]"
+    },
+    "moreLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"More options\""
+    },
+    "onMoreClick": {
+     "optional": true,
+     "type": "(index: number) => void"
+    },
+    "showDecrease": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showIncrease": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showMore": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    }
+   }
+  },
+  "CardNewsBlog": {
+   "element": null,
+   "props": {
+    "date": {
+     "optional": true,
+     "type": "string",
+     "default": "\"09/09/2026\""
+    },
+    "showText": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "state": {
+     "optional": true,
+     "type": "\"default\" | \"hover\"",
+     "default": "\"default\""
+    },
+    "title": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Sed porttitor lectus nibh. Curabitur arcu erat, accumsan id imperdiet et, porttitor at sem.\""
+    },
+    "type": {
+     "optional": true,
+     "type": "\"blog\" | \"news\"",
+     "default": "\"blog\""
+    }
+   }
+  },
+  "CardStats": {
+   "element": null,
+   "props": {
+    "caption": {
+     "optional": true,
+     "type": "string",
+     "default": "\"LOREM IPSUM\""
+    },
+    "label": {
+     "optional": true,
+     "type": "string",
+     "default": "\"LOREM IPSUM\""
+    },
+    "value": {
+     "optional": true,
+     "type": "string",
+     "default": "\"999.99\""
+    }
+   }
+  },
+  "Carousel": {
+   "element": "div",
+   "props": {
+    "buttonLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Lorem Ipsum\""
+    },
+    "count": {
+     "optional": true,
+     "type": "number",
+     "default": "4"
+    },
+    "defaultSelectedIndex": {
+     "optional": true,
+     "type": "number",
+     "default": "0"
+    },
+    "device": {
+     "optional": true,
+     "type": "\"desktop\" | \"mobile\"",
+     "default": "\"desktop\""
+    },
+    "getItemLabel": {
+     "optional": true,
+     "type": "(index: number) => string"
+    },
+    "imageAlt": {
+     "optional": true,
+     "type": "string",
+     "default": "\"\""
+    },
+    "imageSrc": {
+     "optional": true,
+     "type": "string",
+     "default": "carouselImage"
+    },
+    "onButtonClick": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "onSelectedIndexChange": {
+     "optional": true,
+     "type": "(index: number) => void"
+    },
+    "selectedIndex": {
+     "optional": true,
+     "type": "number"
+    },
+    "showButton": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "subtitle": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Lorem ipsum dolor sit amet\""
+    },
+    "title": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Lorem ipsum dolor sit amet\""
+    }
+   }
+  },
+  "CarouselControl": {
+   "element": "div",
+   "props": {
+    "aria-label": {
+     "optional": true,
+     "type": "string"
+    },
+    "count": {
+     "optional": false,
+     "type": "number"
+    },
+    "defaultSelectedIndex": {
+     "optional": true,
+     "type": "number",
+     "default": "0"
+    },
+    "getItemLabel": {
+     "optional": true,
+     "type": "(index: number) => string",
+     "default": "(index) => `Go to slide ${index + 1}`"
+    },
+    "onSelectedIndexChange": {
+     "optional": true,
+     "type": "(index: number) => void"
+    },
+    "selectedIndex": {
+     "optional": true,
+     "type": "number"
+    }
+   }
+  },
+  "CarouselDot": {
+   "element": "button",
+   "props": {
+    "selected": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    }
+   }
+  },
+  "Checkbox": {
+   "element": "input",
+   "props": {
+    "aria-label": {
+     "optional": false,
+     "type": "string"
+    },
+    "error": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "indeterminate": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    }
+   }
+  },
+  "Chip": {
+   "element": "button",
+   "props": {
+    "children": {
+     "optional": false,
+     "type": "ReactNode"
+    },
+    "defaultSelected": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "icon": {
+     "optional": true,
+     "type": "ReactNode"
+    },
+    "onSelectedChange": {
+     "optional": true,
+     "type": "(selected: boolean) => void"
+    },
+    "selected": {
+     "optional": true,
+     "type": "boolean"
+    },
+    "size": {
+     "optional": true,
+     "type": "\"large\" | \"medium\" | \"small\"",
+     "default": "\"large\""
+    }
+   }
+  },
+  "ChipGroup": {
+   "element": "div",
+   "props": {
+    "aria-label": {
+     "optional": false,
+     "type": "string"
+    },
+    "children": {
+     "optional": false,
+     "type": "ReactNode"
+    }
+   }
+  },
+  "Container": {
+   "element": "div",
+   "props": {
+    "device": {
+     "optional": true,
+     "type": "\"desktop\" | \"mobile\"",
+     "default": "\"desktop\""
+    },
+    "size": {
+     "optional": true,
+     "type": "\"default\" | \"full\" | \"narrow\" | \"wide\"",
+     "default": "\"full\""
+    }
+   }
+  },
+  "DatePicker": {
+   "element": "div",
+   "props": {
+    "defaultDisplayedMonth": {
+     "optional": true,
+     "type": "Date"
+    },
+    "defaultInputValue": {
+     "optional": true,
+     "type": "string"
+    },
+    "defaultOpen": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "defaultValue": {
+     "optional": true,
+     "type": "Date"
+    },
+    "disabled": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "displayedMonth": {
+     "optional": true,
+     "type": "Date"
+    },
+    "errorMessage": {
+     "optional": true,
+     "type": "string"
+    },
+    "fromYear": {
+     "optional": true,
+     "type": "number"
+    },
+    "inputName": {
+     "optional": true,
+     "type": "string"
+    },
+    "isDateDisabled": {
+     "optional": true,
+     "type": "(date: Date) => boolean"
+    },
+    "label": {
+     "optional": false,
+     "type": "string"
+    },
+    "locale": {
+     "optional": true,
+     "type": "string",
+     "default": "\"tr-TR\""
+    },
+    "maxDate": {
+     "optional": true,
+     "type": "Date"
+    },
+    "minDate": {
+     "optional": true,
+     "type": "Date"
+    },
+    "onDisplayedMonthChange": {
+     "optional": true,
+     "type": "(date: Date) => void"
+    },
+    "onInputValueChange": {
+     "optional": true,
+     "type": "(value: string) => void"
+    },
+    "onOpenChange": {
+     "optional": true,
+     "type": "(open: boolean) => void"
+    },
+    "onValueChange": {
+     "optional": true,
+     "type": "(value: Date | undefined) => void"
+    },
+    "open": {
+     "optional": true,
+     "type": "boolean"
+    },
+    "placeholder": {
+     "optional": true,
+     "type": "string",
+     "default": "\"GG / AA / YYYY\""
+    },
+    "required": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "showIcon": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showInfo": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "showLabel": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showSupportingText": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "supportingText": {
+     "optional": true,
+     "type": "string"
+    },
+    "toYear": {
+     "optional": true,
+     "type": "number"
+    },
+    "value": {
+     "optional": true,
+     "type": "Date"
+    },
+    "weekStartsOn": {
+     "optional": true,
+     "type": "0 | 1",
+     "default": "1"
+    }
+   }
+  },
+  "Dialog": {
+   "element": "div",
+   "props": {
+    "bodyText": {
+     "optional": true,
+     "type": "string"
+    },
+    "children": {
+     "optional": true,
+     "type": "ReactNode"
+    },
+    "device": {
+     "optional": true,
+     "type": "\"desktop\" | \"mobile\"",
+     "default": "\"desktop\""
+    },
+    "onClose": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "onPrimaryAction": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "onSecondaryAction": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "open": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "primaryLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Button\""
+    },
+    "secondaryLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Button\""
+    },
+    "showIcon": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showSecondaryAction": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "state": {
+     "optional": true,
+     "type": "\"default\" | \"error\"",
+     "default": "\"default\""
+    },
+    "title": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Lorem ipsum dolor sit amet?\""
+    },
+    "type": {
+     "optional": true,
+     "type": "\"pop-up\" | \"sticky\"",
+     "default": "\"pop-up\""
+    }
+   }
+  },
+  "Dropdown": {
+   "element": "div",
+   "props": {
+    "defaultOpen": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "defaultValue": {
+     "optional": true,
+     "type": "readonly string[]"
+    },
+    "disabled": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "errorMessage": {
+     "optional": true,
+     "type": "string"
+    },
+    "label": {
+     "optional": false,
+     "type": "string"
+    },
+    "listLabel": {
+     "optional": true,
+     "type": "string"
+    },
+    "multiple": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "onOpenChange": {
+     "optional": true,
+     "type": "(open: boolean) => void"
+    },
+    "onValueChange": {
+     "optional": true,
+     "type": "(value: string[]) => void"
+    },
+    "open": {
+     "optional": true,
+     "type": "boolean"
+    },
+    "options": {
+     "optional": false,
+     "type": "readonly DropdownListOption[]"
+    },
+    "placeholder": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Placeholder\""
+    },
+    "required": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "showDropdownList": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showIcon": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showInfo": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "showLabel": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showSupportingText": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "supportingText": {
+     "optional": true,
+     "type": "string"
+    },
+    "value": {
+     "optional": true,
+     "type": "readonly string[]"
+    }
+   }
+  },
+  "DropdownList": {
+   "element": "div",
+   "props": {
+    "aria-label": {
+     "optional": false,
+     "type": "string"
+    },
+    "clearAllLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Clear All\""
+    },
+    "defaultValue": {
+     "optional": true,
+     "type": "readonly string[]"
+    },
+    "emptyMessage": {
+     "optional": true,
+     "type": "string",
+     "default": "\"No options found\""
+    },
+    "listboxId": {
+     "optional": true,
+     "type": "string"
+    },
+    "multiple": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "onValueChange": {
+     "optional": true,
+     "type": "(value: string[]) => void"
+    },
+    "options": {
+     "optional": false,
+     "type": "readonly DropdownListOption[]"
+    },
+    "searchable": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "searchLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Search options\""
+    },
+    "searchPlaceholder": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Placeholder\""
+    },
+    "selectAllLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Select All\""
+    },
+    "showButtonGroup": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "value": {
+     "optional": true,
+     "type": "readonly string[]"
+    }
+   }
+  },
+  "Flag": {
+   "element": "img",
+   "props": {
+    "country": {
+     "optional": true,
+     "type": "\"germany\" | \"saudi-arabia\" | \"spain\" | \"turkey\" | \"usa\"",
+     "default": "\"turkey\""
+    },
+    "label": {
+     "optional": true,
+     "type": "string"
+    },
+    "size": {
+     "optional": true,
+     "type": "\"md\" | \"lg\"",
+     "default": "\"md\""
+    }
+   }
+  },
+  "Footer": {
+   "element": null,
+   "props": {
+    "addressLines": {
+     "optional": true,
+     "type": "readonly string[]",
+     "default": "defaultAddress"
+    },
+    "backToTopLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Back to top\""
+    },
+    "device": {
+     "optional": true,
+     "type": "\"desktop\" | \"mobile\"",
+     "default": "\"desktop\""
+    },
+    "email": {
+     "optional": true,
+     "type": "string",
+     "default": "\"info@adesso.com.tr\""
+    },
+    "fax": {
+     "optional": true,
+     "type": "string",
+     "default": "\"+90 212 346 20 03\""
+    },
+    "legalLinks": {
+     "optional": true,
+     "type": "readonly FooterLegalLink[]",
+     "default": "defaultLegalLinks"
+    },
+    "logoHref": {
+     "optional": true,
+     "type": "string",
+     "default": "\"/\""
+    },
+    "logoLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Adesso home\""
+    },
+    "onBackToTop": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "phone": {
+     "optional": true,
+     "type": "string",
+     "default": "\"+90 212 346 20 02\""
+    },
+    "socialLinks": {
+     "optional": true,
+     "type": "readonly FooterSocialLink[]",
+     "default": "defaultSocialLinks"
+    }
+   }
+  },
+  "Grid": {
+   "element": "div",
+   "props": {
+    "columns": {
+     "optional": true,
+     "type": "1 | 2 | 3 | 4 | 6 | 12",
+     "default": "3"
+    },
+    "gap": {
+     "optional": true,
+     "type": "\"md\" | \"lg\" | \"sm\"",
+     "default": "\"md\""
+    },
+    "ratio": {
+     "optional": true,
+     "type": "\"8-4\" | \"4-8\" | \"9-3\" | \"3-9\""
+    }
+   }
+  },
+  "GridItem": {
+   "element": "div",
+   "props": {
+    "span": {
+     "optional": true,
+     "type": "1 | 2 | 3 | 4 | 6 | 12 | 5 | 7 | 8 | 9 | 10 | 11",
+     "default": "1"
+    }
+   }
+  },
+  "Input": {
+   "element": "input",
+   "props": {
+    "clearable": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "clearLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Clear input\""
+    },
+    "containerClassName": {
+     "optional": true,
+     "type": "string"
+    },
+    "countryOptions": {
+     "optional": true,
+     "type": "readonly InputCountryOption[]",
+     "default": "[]"
+    },
+    "countrySelectionLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Country selection\""
+    },
+    "countrySelectName": {
+     "optional": true,
+     "type": "string"
+    },
+    "countryValue": {
+     "optional": true,
+     "type": "string"
+    },
+    "defaultCountryValue": {
+     "optional": true,
+     "type": "string"
+    },
+    "defaultPasswordVisible": {
+     "optional": true,
+     "type": "boolean"
+    },
+    "defaultValue": {
+     "optional": true,
+     "type": "string | number | readonly string[]"
+    },
+    "errorMessage": {
+     "optional": true,
+     "type": "string"
+    },
+    "hidePasswordLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Hide password\""
+    },
+    "label": {
+     "optional": false,
+     "type": "string"
+    },
+    "onClear": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "onCountryChange": {
+     "optional": true,
+     "type": "(value: string) => void"
+    },
+    "onPasswordVisibilityChange": {
+     "optional": true,
+     "type": "(visible: boolean) => void"
+    },
+    "passwordVisible": {
+     "optional": true,
+     "type": "boolean"
+    },
+    "showInfo": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "showPasswordLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Show password\""
+    },
+    "showPasswordToggle": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "supportingText": {
+     "optional": true,
+     "type": "string"
+    },
+    "typeVariant": {
+     "optional": true,
+     "type": "\"text\" | \"masked\"",
+     "default": "\"text\""
+    },
+    "units": {
+     "optional": true,
+     "type": "string"
+    },
+    "value": {
+     "optional": true,
+     "type": "string | number | readonly string[]"
+    }
+   }
+  },
+  "Language": {
+   "element": "div",
+   "props": {
+    "aria-label": {
+     "optional": false,
+     "type": "string"
+    },
+    "defaultOpen": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "defaultValue": {
+     "optional": true,
+     "type": "string"
+    },
+    "menuLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Languages\""
+    },
+    "onOpenChange": {
+     "optional": true,
+     "type": "(open: boolean) => void"
+    },
+    "onValueChange": {
+     "optional": true,
+     "type": "(value: string) => void"
+    },
+    "open": {
+     "optional": true,
+     "type": "boolean"
+    },
+    "options": {
+     "optional": false,
+     "type": "readonly LanguageOption[]"
+    },
+    "value": {
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "ListItem": {
+   "element": "div",
+   "props": {
+    "disabled": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "label": {
+     "optional": false,
+     "type": "string"
+    },
+    "onSelectionChange": {
+     "optional": true,
+     "type": "(selected: boolean) => void"
+    },
+    "selected": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "showCheckbox": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    }
+   }
+  },
+  "Logo": {
+   "element": "img",
+   "props": {
+    "label": {
+     "optional": true,
+     "type": "string",
+     "default": "\"adesso\""
+    },
+    "variant": {
+     "optional": true,
+     "type": "\"original\" | \"white\" | \"favicon-original\" | \"favicon-white\"",
+     "default": "\"original\""
+    }
+   }
+  },
+  "LogoAsset": {
+   "element": "span",
+   "props": {
+    "alt": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Partner logo\""
+    },
+    "src": {
+     "optional": true,
+     "type": "string",
+     "default": "placeholderLogo"
+    }
+   }
+  },
+  "LogoTile": {
+   "element": "div",
+   "props": {
+    "alt": {
+     "optional": true,
+     "type": "string"
+    },
+    "logoSrc": {
+     "optional": true,
+     "type": "string"
+    },
+    "state": {
+     "optional": true,
+     "type": "\"default\" | \"hover\"",
+     "default": "\"default\""
+    }
+   }
+  },
+  "NavigationGroup": {
+   "element": "div",
+   "props": {
+    "backToTopLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Back to top\""
+    },
+    "closeLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Close navigation\""
+    },
+    "defaultOpen": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "device": {
+     "optional": true,
+     "type": "\"desktop\" | \"mobile\"",
+     "default": "\"desktop\""
+    },
+    "items": {
+     "optional": true,
+     "type": "readonly NavigationGroupItem[]",
+     "default": "defaultItems"
+    },
+    "mobileView": {
+     "optional": true,
+     "type": "\"top\" | \"detail\"",
+     "default": "\"top\""
+    },
+    "onBackToTop": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "onOpenChange": {
+     "optional": true,
+     "type": "(open: boolean) => void"
+    },
+    "open": {
+     "optional": true,
+     "type": "boolean"
+    },
+    "topNavigation": {
+     "optional": true,
+     "type": "ReactNode"
+    }
+   }
+  },
+  "NavigationItem": {
+   "element": "a",
+   "props": {
+    "children": {
+     "optional": false,
+     "type": "ReactNode"
+    },
+    "data-preview-state": {
+     "optional": true,
+     "type": "\"hover\""
+    },
+    "device": {
+     "optional": true,
+     "type": "\"desktop\" | \"mobile\"",
+     "default": "\"desktop\""
+    },
+    "icon": {
+     "optional": true,
+     "type": "ReactNode"
+    },
+    "selected": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    }
+   }
+  },
+  "NotificationGroup": {
+   "element": "div",
+   "props": {
+    "children": {
+     "optional": true,
+     "type": "ReactNode"
+    },
+    "closeLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Close notifications\""
+    },
+    "footerLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Tüm Bildirimleri Gör\""
+    },
+    "markAllReadLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Tümünü okundu işaretle\""
+    },
+    "onClose": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "onFooterClick": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "onMarkAllRead": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "onSelectedTabChange": {
+     "optional": true,
+     "type": "(id: string) => void"
+    },
+    "selectedTabId": {
+     "optional": true,
+     "type": "string"
+    },
+    "showTab": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showUnreadInformation": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "tabs": {
+     "optional": true,
+     "type": "readonly TabGroupItem[]",
+     "default": "defaultTabs"
+    },
+    "title": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Bildirimler\""
+    },
+    "unreadText": {
+     "optional": true,
+     "type": "string",
+     "default": "\"3 okunmamış bildirim\""
+    }
+   }
+  },
+  "NotificationGroupHeading": {
+   "element": "div",
+   "props": {
+    "children": {
+     "optional": false,
+     "type": "ReactNode"
+    }
+   }
+  },
+  "NotificationList": {
+   "element": null,
+   "props": {
+    "buttonLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Button\""
+    },
+    "closeActionsLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Close actions\""
+    },
+    "date": {
+     "optional": true,
+     "type": "string",
+     "default": "\"15.10.2026\""
+    },
+    "defaultOpen": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "deleteLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Delete notification\""
+    },
+    "description": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\""
+    },
+    "device": {
+     "optional": true,
+     "type": "\"desktop\" | \"mobile\"",
+     "default": "\"desktop\""
+    },
+    "icon": {
+     "optional": true,
+     "type": "ReactNode"
+    },
+    "markAsReadLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Mark as read\""
+    },
+    "markAsUnreadLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Mark as unread\""
+    },
+    "moreLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Show actions\""
+    },
+    "onButtonClick": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "onDelete": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "onOpenChange": {
+     "optional": true,
+     "type": "(open: boolean) => void"
+    },
+    "onToggleRead": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "open": {
+     "optional": true,
+     "type": "boolean"
+    },
+    "read": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "showButton": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showDescription": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showIcon": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "title": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Lorem ipsum dolor sit amet\""
+    }
+   }
+  },
+  "NotificationMessage": {
+   "element": null,
+   "props": {
+    "buttonLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Button\""
+    },
+    "description": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\""
+    },
+    "device": {
+     "optional": true,
+     "type": "\"desktop\" | \"mobile\"",
+     "default": "\"desktop\""
+    },
+    "dismissLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Dismiss notification\""
+    },
+    "onButtonClick": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "onDismiss": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "showDescription": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "state": {
+     "optional": true,
+     "type": "\"default\" | \"hover\"",
+     "default": "\"default\""
+    },
+    "title": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Lorem ipsum dolor sit amet\""
+    }
+   }
+  },
+  "Pagination": {
+   "element": null,
+   "props": {
+    "defaultPage": {
+     "optional": true,
+     "type": "number"
+    },
+    "nextLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Next\""
+    },
+    "onPageChange": {
+     "optional": true,
+     "type": "(page: number) => void"
+    },
+    "page": {
+     "optional": true,
+     "type": "number"
+    },
+    "pageCount": {
+     "optional": false,
+     "type": "number"
+    },
+    "previousLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Previous\""
+    },
+    "showControlLabels": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    }
+   }
+  },
+  "PaginationControls": {
+   "element": "button",
+   "props": {
+    "data-preview-state": {
+     "optional": true,
+     "type": "\"hover\""
+    },
+    "direction": {
+     "optional": false,
+     "type": "\"previous\" | \"next\""
+    },
+    "label": {
+     "optional": true,
+     "type": "string"
+    },
+    "showLabel": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    }
+   }
+  },
+  "PaginationItem": {
+   "element": "button",
+   "props": {
+    "active": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "data-preview-state": {
+     "optional": true,
+     "type": "\"hover\" | \"active-hover\""
+    },
+    "page": {
+     "optional": false,
+     "type": "number"
+    }
+   }
+  },
+  "PartnerLogoGrid": {
+   "element": "div",
+   "props": {
+    "children": {
+     "optional": true,
+     "type": "ReactNode"
+    }
+   }
+  },
+  "ProgressBar": {
+   "element": "div",
+   "props": {
+    "label": {
+     "optional": false,
+     "type": "string"
+    },
+    "max": {
+     "optional": true,
+     "type": "number",
+     "default": "100"
+    },
+    "min": {
+     "optional": true,
+     "type": "number",
+     "default": "0"
+    },
+    "showInfo": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showLabel": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showValue": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "size": {
+     "optional": true,
+     "type": "\"large\" | \"medium\" | \"small\"",
+     "default": "\"small\""
+    },
+    "type": {
+     "optional": true,
+     "type": "\"brand\" | \"neutral\" | \"green\" | \"red\" | \"orange\"",
+     "default": "\"brand\""
+    },
+    "value": {
+     "optional": false,
+     "type": "number"
+    },
+    "valueText": {
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "RadioButton": {
+   "element": "input",
+   "props": {
+    "aria-label": {
+     "optional": false,
+     "type": "string"
+    },
+    "error": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    }
+   }
+  },
+  "SearchInput": {
+   "element": "input",
+   "props": {
+    "aria-label": {
+     "optional": false,
+     "type": "string"
+    },
+    "clearable": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "clearLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Clear search\""
+    },
+    "error": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "onClear": {
+     "optional": true,
+     "type": "() => void"
+    }
+   }
+  },
+  "Section": {
+   "element": null,
+   "props": {
+    "as": {
+     "optional": true,
+     "type": "\"section\" | \"div\" | \"main\" | \"aside\" | \"header\" | \"footer\"",
+     "default": "\"section\""
+    },
+    "spacing": {
+     "optional": true,
+     "type": "\"md\" | \"lg\" | \"sm\" | \"xl\"",
+     "default": "\"md\""
+    },
+    "surface": {
+     "optional": true,
+     "type": "\"base\" | \"surface\" | \"raised\" | \"inset\"",
+     "default": "\"base\""
+    }
+   }
+  },
+  "SelectionGroup": {
+   "element": "div",
+   "props": {
+    "aria-label": {
+     "optional": false,
+     "type": "string"
+    },
+    "children": {
+     "optional": false,
+     "type": "ReactNode"
+    }
+   }
+  },
+  "SelectionItem": {
+   "element": null,
+   "props": {
+    "className": {
+     "optional": true,
+     "type": "string"
+    },
+    "controlClassName": {
+     "optional": true,
+     "type": "string"
+    },
+    "description": {
+     "optional": true,
+     "type": "string"
+    },
+    "error": {
+     "optional": true,
+     "type": "boolean"
+    },
+    "id": {
+     "optional": true,
+     "type": "string"
+    },
+    "indeterminate": {
+     "optional": true,
+     "type": "boolean"
+    },
+    "label": {
+     "optional": false,
+     "type": "string"
+    },
+    "type": {
+     "optional": false,
+     "type": "\"radio\" | \"checkbox\""
+    }
+   }
+  },
+  "Sidebar": {
+   "element": null,
+   "props": {
+    "collapseLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Collapse sidebar\""
+    },
+    "defaultOpen": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "errorItemLabel": {
+     "optional": true,
+     "type": "ReactNode",
+     "default": "\"Lorem Ipsum\""
+    },
+    "expandLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Expand sidebar\""
+    },
+    "items": {
+     "optional": true,
+     "type": "readonly SidebarNavigationItem[]",
+     "default": "defaultItems"
+    },
+    "logoLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"adesso\""
+    },
+    "navLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Primary navigation\""
+    },
+    "onOpenChange": {
+     "optional": true,
+     "type": "(open: boolean) => void"
+    },
+    "open": {
+     "optional": true,
+     "type": "boolean"
+    },
+    "profile": {
+     "optional": true,
+     "type": "SidebarProfileData"
+    },
+    "showProfile": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "theme": {
+     "optional": true,
+     "type": "\"light\" | \"dark\"",
+     "default": "\"light\""
+    }
+   }
+  },
+  "SidebarItem": {
+   "element": "a",
+   "props": {
+    "active": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "badge": {
+     "optional": true,
+     "type": "ReactNode"
+    },
+    "children": {
+     "optional": false,
+     "type": "ReactNode"
+    },
+    "data-preview-state": {
+     "optional": true,
+     "type": "\"hover\" | \"active-hover\""
+    },
+    "disabled": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "error": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "icon": {
+     "optional": true,
+     "type": "ReactNode"
+    },
+    "showArrow": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "showIcon": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showText": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "theme": {
+     "optional": true,
+     "type": "\"light\" | \"dark\"",
+     "default": "\"light\""
+    }
+   }
+  },
+  "SidebarProfile": {
+   "element": "div",
+   "props": {
+    "initials": {
+     "optional": true,
+     "type": "string",
+     "default": "\"AB\""
+    },
+    "name": {
+     "optional": true,
+     "type": "string",
+     "default": "\"John Doe\""
+    },
+    "role": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Product Designer\""
+    },
+    "showIdentity": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "theme": {
+     "optional": true,
+     "type": "\"light\" | \"dark\"",
+     "default": "\"light\""
+    }
+   }
+  },
+  "Stack": {
+   "element": "div",
+   "props": {
+    "align": {
+     "optional": true,
+     "type": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\"",
+     "default": "\"stretch\""
+    },
+    "direction": {
+     "optional": true,
+     "type": "\"horizontal\" | \"vertical\"",
+     "default": "\"vertical\""
+    },
+    "gap": {
+     "optional": true,
+     "type": "\"md\" | \"lg\" | \"sm\" | \"xl\" | \"xs\"",
+     "default": "\"md\""
+    },
+    "justify": {
+     "optional": true,
+     "type": "\"start\" | \"center\" | \"end\" | \"between\"",
+     "default": "\"start\""
+    },
+    "wrap": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    }
+   }
+  },
+  "Step": {
+   "element": "div",
+   "props": {
+    "device": {
+     "optional": true,
+     "type": "\"desktop\" | \"mobile\"",
+     "default": "\"desktop\""
+    },
+    "number": {
+     "optional": true,
+     "type": "ReactNode",
+     "default": "1"
+    },
+    "showTitle": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "state": {
+     "optional": true,
+     "type": "\"disabled\" | \"default\" | \"active\" | \"completed\" | \"completed-active\"",
+     "default": "\"default\""
+    },
+    "title": {
+     "optional": true,
+     "type": "ReactNode",
+     "default": "\"Lorem Ipsum\""
+    }
+   }
+  },
+  "Stepper": {
+   "element": "div",
+   "props": {
+    "currentStep": {
+     "optional": true,
+     "type": "number",
+     "default": "1"
+    },
+    "showTitles": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "steps": {
+     "optional": true,
+     "type": "readonly StepperItem[]",
+     "default": "defaultSteps"
+    }
+   }
+  },
+  "StepperConnector": {
+   "element": "span",
+   "props": {
+    "state": {
+     "optional": true,
+     "type": "\"disabled\" | \"default\" | \"completed\"",
+     "default": "\"default\""
+    }
+   }
+  },
+  "Switch": {
+   "element": "input",
+   "props": {
+    "aria-label": {
+     "optional": false,
+     "type": "string"
+    },
+    "size": {
+     "optional": true,
+     "type": "\"desktop\" | \"mobile\"",
+     "default": "\"desktop\""
+    }
+   }
+  },
+  "SwitchGroup": {
+   "element": null,
+   "props": {
+    "className": {
+     "optional": true,
+     "type": "string"
+    },
+    "description": {
+     "optional": true,
+     "type": "string"
+    },
+    "id": {
+     "optional": true,
+     "type": "string"
+    },
+    "label": {
+     "optional": false,
+     "type": "string"
+    },
+    "switchClassName": {
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "Tab": {
+   "element": "button",
+   "props": {
+    "children": {
+     "optional": true,
+     "type": "ReactNode",
+     "default": "\"Option Text\""
+    },
+    "selected": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "size": {
+     "optional": true,
+     "type": "\"large\" | \"medium\" | \"small\"",
+     "default": "\"medium\""
+    },
+    "variant": {
+     "optional": true,
+     "type": "\"primary\" | \"secondary\"",
+     "default": "\"primary\""
+    }
+   }
+  },
+  "TabGroup": {
+   "element": "div",
+   "props": {
+    "defaultSelectedId": {
+     "optional": true,
+     "type": "string"
+    },
+    "items": {
+     "optional": true,
+     "type": "readonly TabGroupItem[]",
+     "default": "defaultItems"
+    },
+    "onSelectedIdChange": {
+     "optional": true,
+     "type": "(id: string) => void"
+    },
+    "selectedId": {
+     "optional": true,
+     "type": "string"
+    },
+    "variant": {
+     "optional": true,
+     "type": "\"primary\" | \"secondary\"",
+     "default": "\"primary\""
+    }
+   }
+  },
+  "Table": {
+   "element": "div",
+   "props": {
+    "aria-label": {
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "TableCell": {
+   "element": "div",
+   "props": {
+    "checkboxLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Select row\""
+    },
+    "checked": {
+     "optional": true,
+     "type": "boolean"
+    },
+    "deleteLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Delete\""
+    },
+    "disabled": {
+     "optional": true,
+     "type": "boolean"
+    },
+    "editLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Edit\""
+    },
+    "indeterminate": {
+     "optional": true,
+     "type": "boolean"
+    },
+    "initials": {
+     "optional": true,
+     "type": "string"
+    },
+    "name": {
+     "optional": true,
+     "type": "string",
+     "default": "\"John Doe\""
+    },
+    "onCheckedChange": {
+     "optional": true,
+     "type": "(event: ChangeEvent<HTMLInputElement, Element>) => void"
+    },
+    "onDelete": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "onEdit": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "onView": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "showAvatar": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "statusLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Lorem Ipsum\""
+    },
+    "supportingText": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Product Designer\""
+    },
+    "tagLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Lorem Ipsum\""
+    },
+    "type": {
+     "optional": true,
+     "type": "\"value\" | \"checkbox\" | \"person\" | \"identity\" | \"status\" | \"tag\" | \"actions\"",
+     "default": "\"value\""
+    },
+    "value": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Value\""
+    },
+    "viewLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"View\""
+    }
+   }
+  },
+  "TableEmpty": {
+   "element": "div",
+   "props": {
+    "description": {
+     "optional": true,
+     "type": "string"
+    },
+    "title": {
+     "optional": true,
+     "type": "string"
+    },
+    "type": {
+     "optional": true,
+     "type": "\"error\" | \"no-results\" | \"no-items\"",
+     "default": "\"no-results\""
+    }
+   }
+  },
+  "TableFooter": {
+   "element": "div",
+   "props": {
+    "defaultPage": {
+     "optional": true,
+     "type": "number"
+    },
+    "onPageChange": {
+     "optional": true,
+     "type": "(page: number) => void"
+    },
+    "page": {
+     "optional": true,
+     "type": "number"
+    },
+    "pageCount": {
+     "optional": true,
+     "type": "number",
+     "default": "57"
+    },
+    "summary": {
+     "optional": true,
+     "type": "string",
+     "default": "\"1–10 of 48 records\""
+    },
+    "total": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Total · ₺48,240\""
+    },
+    "type": {
+     "optional": true,
+     "type": "\"pagination\" | \"summary\"",
+     "default": "\"pagination\""
+    }
+   }
+  },
+  "TableHeader": {
+   "element": "div",
+   "props": {
+    "checked": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "indeterminate": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "onCheckedChange": {
+     "optional": true,
+     "type": "(checked: boolean) => void"
+    },
+    "selectable": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "selectLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Select all rows\""
+    }
+   }
+  },
+  "TableHeaderCell": {
+   "element": "div",
+   "props": {
+    "defaultSort": {
+     "optional": true,
+     "type": "\"default\" | \"ascending\" | \"descending\""
+    },
+    "label": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Column label\""
+    },
+    "onSortChange": {
+     "optional": true,
+     "type": "(sort: TableSortDirection) => void"
+    },
+    "sort": {
+     "optional": true,
+     "type": "\"actions\" | TableSortDirection"
+    },
+    "sortable": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    }
+   }
+  },
+  "TableRow": {
+   "element": "div",
+   "props": {
+    "disabled": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "onSelectedChange": {
+     "optional": true,
+     "type": "(selected: boolean) => void"
+    },
+    "selectable": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "selected": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "selectLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Select row\""
+    },
+    "state": {
+     "optional": true,
+     "type": "\"disabled\" | \"default\" | \"hover\" | \"selected\""
+    }
+   }
+  },
+  "Tag": {
+   "element": "span",
+   "props": {
+    "aria-label": {
+     "optional": true,
+     "type": "string"
+    },
+    "children": {
+     "optional": true,
+     "type": "ReactNode"
+    },
+    "color": {
+     "optional": true,
+     "type": "\"brand\" | \"neutral\" | \"green\" | \"red\" | \"orange\"",
+     "default": "\"brand\""
+    },
+    "icon": {
+     "optional": true,
+     "type": "ReactNode"
+    },
+    "size": {
+     "optional": true,
+     "type": "\"large\" | \"medium\" | \"small\"",
+     "default": "\"medium\""
+    },
+    "variant": {
+     "optional": true,
+     "type": "\"soft\" | \"solid\"",
+     "default": "\"soft\""
+    }
+   }
+  },
+  "Text": {
+   "element": null,
+   "props": {
+    "as": {
+     "optional": true,
+     "type": "\"small\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"p\" | \"span\" | \"strong\" | \"em\" | \"label\" | \"figcaption\" | \"legend\""
+    },
+    "truncate": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "variant": {
+     "optional": true,
+     "type": "TextVariant",
+     "default": "\"body-md-regular\""
+    }
+   }
+  },
+  "TextArea": {
+   "element": "textarea",
+   "props": {
+    "containerClassName": {
+     "optional": true,
+     "type": "string"
+    },
+    "defaultValue": {
+     "optional": true,
+     "type": "string | number | readonly string[]"
+    },
+    "errorMessage": {
+     "optional": true,
+     "type": "string"
+    },
+    "label": {
+     "optional": false,
+     "type": "string"
+    },
+    "showInfo": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "showLabel": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showResizeHandle": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showSupportingText": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "supportingText": {
+     "optional": true,
+     "type": "string"
+    },
+    "value": {
+     "optional": true,
+     "type": "string | number | readonly string[]"
+    }
+   }
+  },
+  "ToastMessage": {
+   "element": null,
+   "props": {
+    "buttonLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Button\""
+    },
+    "description": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\""
+    },
+    "device": {
+     "optional": true,
+     "type": "\"desktop\" | \"mobile\"",
+     "default": "\"desktop\""
+    },
+    "dismissLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Dismiss message\""
+    },
+    "onButtonClick": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "onDismiss": {
+     "optional": true,
+     "type": "() => void"
+    },
+    "showButton": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "showDescription": {
+     "optional": true,
+     "type": "boolean",
+     "default": "true"
+    },
+    "title": {
+     "optional": true,
+     "type": "string"
+    },
+    "type": {
+     "optional": true,
+     "type": "\"error\" | \"success\" | \"warning\" | \"info\"",
+     "default": "\"success\""
+    }
+   }
+  },
+  "Tooltip": {
+   "element": "span",
+   "props": {
+    "bodyText": {
+     "optional": true,
+     "type": "string"
+    },
+    "color": {
+     "optional": true,
+     "type": "\"light\" | \"dark\"",
+     "default": "\"light\""
+    },
+    "placement": {
+     "optional": true,
+     "type": "\"top\" | \"bottom\" | \"right\" | \"left\"",
+     "default": "\"top\""
+    },
+    "title": {
+     "optional": false,
+     "type": "string"
+    }
+   }
+  },
+  "TopNavigation": {
+   "element": null,
+   "props": {
+    "children": {
+     "optional": true,
+     "type": "ReactNode"
+    },
+    "device": {
+     "optional": false,
+     "type": "\"desktop\" | \"mobile\""
+    },
+    "languageSelector": {
+     "optional": true,
+     "type": "ReactNode",
+     "default": "defaultLanguageSelector"
+    },
+    "logoHref": {
+     "optional": true,
+     "type": "string",
+     "default": "\"/\""
+    },
+    "logoLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Adesso home\""
+    },
+    "menuControls": {
+     "optional": true,
+     "type": "string"
+    },
+    "menuExpanded": {
+     "optional": true,
+     "type": "boolean",
+     "default": "false"
+    },
+    "menuLabel": {
+     "optional": true,
+     "type": "string",
+     "default": "\"Open navigation\""
+    },
+    "onMenuClick": {
+     "optional": true,
+     "type": "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void"
+    }
+   }
+  }
+ }
+}

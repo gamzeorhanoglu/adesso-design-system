@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Tool-neutral AI roles, page recipes and the generated ADS catalog for composing pages from @ads/ui-web.",
-  "files": ["README.md", "workflow.md", "roles", "references", "catalog", "adapters", "bin"],
+  "files": ["README.md", "workflow.md", "roles", "references", "catalog", "schema", "adapters", "bin"],
   "bin": {
     "ads-ai": "./bin/ads-ai.mjs"
   },
