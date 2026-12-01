@@ -31,8 +31,9 @@ npx ads-ai init                      # or --tools=claude,codex
 `ads-ai` block in `AGENTS.md` (read natively by Codex) and makes `CLAUDE.md` /
 `GEMINI.md` import `AGENTS.md`. Re-running it updates the same files.
 
-Then ask any tool for a page, e.g. "build the orders dashboard" (quick mode) or
-"full: build the product landing page". Gemini: `/ads:page full …`. Hand-off
+Then ask any tool for a page, e.g. "build the orders dashboard". The agent first asks
+once for the depth (`quick` or `full`) and the output (React, HTML or Figma); state them
+in the request ("full: build the product landing page as HTML") to skip the question. Gemini: `/ads:page full …`. Hand-off
 files go to `ads-work/<page-slug>/`; commit or ignore them per project.
 
 ```bash

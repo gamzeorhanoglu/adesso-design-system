@@ -7,6 +7,22 @@ tools with subagents may run a role as a subagent, the contract stays the same.
 `<ai>` below means this package's directory: `node_modules/@ads/ai` in a
 consuming project, `packages/ai` inside the ADS repository.
 
+## Start: ask once
+
+Before any work on a new page, ask the user **one short question** that settles the two
+choices below. Skip every part they already stated in the request ("full", "prototype",
+"in Figma", "as HTML", "React"). If both are stated, do not ask; just start.
+
+> Two quick questions so I build the right thing:
+> 1. **Depth** — `quick` (prototype, one pass, scripted checks) or `full` (a page that
+>    will be shown: art direction, UX decisions, media, visual and UX review)?
+> 2. **Output** — React code (default), static HTML, or a Figma frame?
+
+Offer a recommendation based on the wording (a deliverable, a customer or a launch
+suggests `full`). Wait for the answer; do not start planning first. Continuing work on an
+existing `ads-work/<page>/` keeps its earlier answers. Record them as the first line of
+`layout-plan.md` (`mode: … · output: …`).
+
 ## Modes
 
 | Mode | When | Roles | Review |
@@ -14,12 +30,13 @@ consuming project, `packages/ai` inside the ADS repository.
 | `quick` (default) | prototypes, tests, a single screen | planner and builder in one pass | `ads-ai check` only |
 | `full` | a real page or flow that will be shown | art director → planner (with UX decisions) → media → builder → reviewer → UX reviewer | one visual review and one UX review, at most 2 fix rounds |
 
-Use `full` only when the user asks for it or names a real deliverable.
+`full` costs noticeably more (extra roles and two reviews); recommend it only for a
+real deliverable, and `quick` otherwise.
 
 ## Output modes
 
-`page.json` is built into one of three outputs; pick with the user's words ("in Figma",
-"as HTML", otherwise React).
+`page.json` is built into one of three outputs, chosen in the start question (or from
+the request wording; React when unspecified and the user declines to choose).
 
 | Output | Built by | Command / role |
 |---|---|---|
