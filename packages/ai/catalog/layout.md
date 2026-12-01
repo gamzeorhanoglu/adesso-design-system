@@ -42,3 +42,10 @@ Renders text in an ADS typography role. Colour is inherited from the surrounding
 - `as?`: `"small" | "div" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span" | "strong" | "em" | "label" | "figcaption" | "legend"` — Semantic element. Defaults to `h2` for heading roles, `p` for body roles and `span` otherwise.
 - `truncate?`: `boolean` = `false` — Clips the text to one line with an ellipsis.
 - `variant?`: `TextVariant` = `"body-md-regular"` — Typography role. Keep visual size independent from the heading level chosen with `as`.
+
+## Hooks
+
+### useBreakpoint
+Reports the current ADS breakpoint so pages can switch layouts (e.g. Sidebar ↔ mobile TopNavigation) without CSS.
+- options: `fallback?: "desktop" | "mobile" | "tablet"` (Breakpoint used during server rendering and where `matchMedia` is unavailable.)
+- returns: `breakpoint: "desktop" | "mobile" | "tablet"`, `device: "desktop" | "mobile"` (`mobile` below `layout/breakpoint/tablet`, otherwise `desktop`.), `isMobile: boolean`, `isTablet: boolean`, `isDesktop: boolean`

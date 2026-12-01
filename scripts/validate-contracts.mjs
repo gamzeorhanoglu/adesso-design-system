@@ -258,6 +258,10 @@ const desktopWidth = resolveManifestFloat(breakpointTokens.desktop);
 if (tabletWidth !== 768 || desktopWidth !== 1200) {
   errors.push("Layout breakpoint tokens changed; update the literal media queries in grid.css and grid-item.css.");
 }
+const breakpointHook = await readFile(new URL("../packages/ui-web/src/hooks/useBreakpoint.ts", import.meta.url), "utf8");
+if (!breakpointHook.includes(`ADS_BREAKPOINTS = { tablet: ${tabletWidth}, desktop: ${desktopWidth} }`)) {
+  errors.push("useBreakpoint ADS_BREAKPOINTS must match the layout/breakpoint tokens.");
+}
 const breakpointQueries = `${gridStyles}\n${gridItemStyles}`.match(/@media \(max-width: [0-9.]+px\)/g) ?? [];
 for (const query of breakpointQueries) {
   const width = Number(query.match(/([0-9.]+)px/)[1]);

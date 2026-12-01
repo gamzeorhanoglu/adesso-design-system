@@ -229,3 +229,10 @@ export { GridItem } from "./components/GridItem/GridItem";
 export type { GridItemProps, GridItemSpan } from "./components/GridItem/GridItem";
 export { Text } from "./components/Text/Text";
 export type { TextElement, TextProps, TextVariant } from "./components/Text/Text";
+export { ADS_BREAKPOINTS, useBreakpoint } from "./hooks/useBreakpoint";
+export type {
+  AdsBreakpoint,
+  AdsDevice,
+  UseBreakpointOptions,
+  UseBreakpointResult
+} from "./hooks/useBreakpoint";

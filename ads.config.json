@@ -92,11 +92,11 @@
       "manifest": "packages/tokens/src/figma.tokens.json",
       "generatedCss": "packages/tokens/src/generated/figma.css",
       "resolvedJson": "packages/tokens/src/generated/figma.resolved.json",
-      "localVariableCount": 891,
+      "localVariableCount": 900,
       "dependencyCount": 7,
       "collections": {
-        "Primitives": 226,
-        "Layout": 42,
+        "Primitives": 230,
+        "Layout": 47,
         "Component": 372,
         "Typography": 140,
         "Color": 111
@@ -1007,6 +1007,13 @@
         },
         "primitives": ["Tab"]
       }
+    }
+  },
+  "hooks": {
+    "useBreakpoint": {
+      "code": "packages/ui-web/src/hooks/useBreakpoint.ts",
+      "purpose": "Current ADS breakpoint and matching component device for page layouts without CSS.",
+      "variables": ["layout/breakpoint/tablet", "layout/breakpoint/desktop"]
     }
   },
   "packages": [
