@@ -8,6 +8,7 @@ import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolveSlots, validatePage } from "./validate-page.mjs";
 import { renderPage } from "./render-page.mjs";
+import { buildFigmaPlan } from "./figma-plan.mjs";
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const [command, ...args] = process.argv.slice(2);
@@ -168,7 +169,8 @@ const adapterTargets = {
     ["adapters/claude/ads-page-builder.md", ".claude/agents/ads-page-builder.md"],
     ["adapters/claude/ads-page-reviewer.md", ".claude/agents/ads-page-reviewer.md"],
     ["adapters/claude/ads-page-art-director.md", ".claude/agents/ads-page-art-director.md"],
-    ["adapters/claude/ads-page-ux-reviewer.md", ".claude/agents/ads-page-ux-reviewer.md"]
+    ["adapters/claude/ads-page-ux-reviewer.md", ".claude/agents/ads-page-ux-reviewer.md"],
+    ["adapters/claude/ads-page-figma-builder.md", ".claude/agents/ads-page-figma-builder.md"]
   ],
   gemini: [["adapters/gemini/ads-page.toml", ".gemini/commands/ads/page.toml"]],
   codex: []
@@ -271,6 +273,28 @@ async function render(rest) {
   const manifest = existsSync(manifestPath) ? JSON.parse(await readFile(manifestPath, "utf8")) : undefined;
   const result = await renderPage({ page, projectRoot: process.cwd(), outDir, manifest });
   console.log(`ads-ai render wrote:\n- ${relative(process.cwd(), result.html)}\n- ${relative(process.cwd(), result.css)}`);
+}
+
+async function figmaPlan(rest) {
+  const [path, ...options] = rest;
+  if (!path) {
+    console.error("Usage: ads-ai figma-plan <ads-work/page/page.json> [--out=file]");
+    process.exit(1);
+  }
+  const { catalog, placeholders } = await loadCatalog();
+  const page = JSON.parse(await readFile(path, "utf8"));
+  const errors = validatePage(page, catalog, placeholders).filter((finding) => finding.severity !== "warn");
+  if (errors.length) {
+    for (const finding of errors) console.error(`${path}  ${finding.path}  ${finding.message}`);
+    console.error(`\nads-ai figma-plan: fix ${errors.length} validation finding(s) first.`);
+    process.exit(1);
+  }
+  const figma = JSON.parse(await readFile(join(packageRoot, "catalog", "figma.json"), "utf8"));
+  const plan = buildFigmaPlan(page, figma);
+  const outArg = options.find((option) => option.startsWith("--out="));
+  const out = resolve(outArg ? outArg.split("=")[1] : join(dirname(resolve(path)), "figma-plan.json"));
+  await writeFile(out, `${JSON.stringify(plan, null, 2)}\n`);
+  console.log(`ads-ai figma-plan wrote ${relative(process.cwd(), out)}: ${plan.ops.length} top-level node(s), ${plan.needsInspection.length} need inspection, ${plan.missing.length} missing.`);
 }
 
 async function selftest() {
@@ -405,6 +429,22 @@ export const Bad = () => (
   for (const expected of ["primary Buttons", "not descriptive"]) {
     if (!uxWarnings.includes(expected)) failures.push(`validate: ux tree did not warn "${expected}"`);
   }
+  const figmaCatalog = JSON.parse(await readFile(join(packageRoot, "catalog", "figma.json"), "utf8"));
+  const plan = buildFigmaPlan(
+    { page: "x", type: "other", tree: [{ component: "Section", props: { surface: "raised", spacing: "lg", "aria-label": "A" }, children: [{ component: "Button", props: { variant: "icon-only", "aria-label": "R", leadingIcon: { component: "RefreshCwIcon" } }, children: "Go" }] }] },
+    figmaCatalog
+  );
+  const section = plan.ops[0];
+  const button = section.children?.[0];
+  if (section.nodeId !== "5683:202" || section.variant.Surface !== "raised" || section.variant.Spacing !== "lg") {
+    failures.push(`figma-plan: section mapped to ${JSON.stringify(section)}`);
+  }
+  if (button?.nodeId !== figmaCatalog.components.Button.nodes.iconOnlyComponentSetNodeId || button?.slots?.leadingIcon?.[0]?.kind !== "icon") {
+    failures.push(`figma-plan: button mapped to ${JSON.stringify(button)}`);
+  }
+  if (buildFigmaPlan({ page: "x", type: "other", tree: [{ component: "Nope" }] }, figmaCatalog).missing.length !== 1) {
+    failures.push("figma-plan: unknown component must be reported as missing");
+  }
   if (!existsSync(join(packageRoot, "schema/page.schema.json"))) failures.push("missing schema/page.schema.json");
 
   const project = await mkdtemp(join(tmpdir(), "ads-ai-"));
@@ -421,7 +461,7 @@ export const Bad = () => (
     await rm(project, { recursive: true, force: true });
   }
 
-  for (const file of ["workflow.md", "roles/page-planner.md", "roles/media-curator.md", "roles/page-builder.md", "roles/page-reviewer.md", "roles/art-director.md", "roles/ux-designer.md", "roles/ux-reviewer.md", "references/ux-patterns.md", "references/composition.md", "references/imagery.md", "references/recipes/index.md"]) {
+  for (const file of ["workflow.md", "roles/page-planner.md", "roles/media-curator.md", "roles/page-builder.md", "roles/page-reviewer.md", "roles/art-director.md", "roles/ux-designer.md", "roles/ux-reviewer.md", "roles/figma-builder.md", "references/ux-patterns.md", "references/composition.md", "references/imagery.md", "references/recipes/index.md"]) {
     if (!existsSync(join(packageRoot, file))) failures.push(`missing ${file}`);
   }
   const index = await readFile(join(packageRoot, "references/recipes/index.md"), "utf8");
@@ -441,11 +481,13 @@ const usage = `Usage:
   ads-ai check [paths...]                                   verify page code uses ADS only (default: src)
   ads-ai validate <page.json...>                            verify an ads-work page tree against the catalog
   ads-ai render <page.json> [--out=dir]                     render a page tree to static HTML + CSS (needs esbuild)
+  ads-ai figma-plan <page.json> [--out=file]                build an ordered Figma build plan from a page tree
   ads-ai selftest                                           verify this package`;
 
 if (command === "check") await check(args);
 else if (command === "validate") await validate(args);
 else if (command === "render") await render(args);
+else if (command === "figma-plan") await figmaPlan(args);
 else if (command === "init") await init(args);
 else if (command === "selftest") await selftest();
 else {

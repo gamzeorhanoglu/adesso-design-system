@@ -9,7 +9,7 @@ Node script; each tool only gets a short adapter that points here.
 | Path | What | Who edits |
 |---|---|---|
 | `workflow.md` | modes, hand-off files, context budget rules | ADS team |
-| `roles/` | art-director, page-planner (+ux-designer), media-curator, page-builder, page-reviewer, ux-reviewer | ADS team |
+| `roles/` | art-director, page-planner (+ux-designer), media-curator, page-builder, figma-builder, page-reviewer, ux-reviewer | ADS team |
 | `references/composition.md` | layout rules, known ADS limits, review rubric | ADS team |
 | `references/recipes/` | one recipe per page type | ADS team |
 | `references/ux-patterns.md` | interaction patterns mapped to ADS components | ADS team |
@@ -38,6 +38,7 @@ files go to `ads-work/<page-slug>/`; commit or ignore them per project.
 npx ads-ai check src/pages/orders     # ADS-only rules + placeholder defaults
 npx ads-ai validate ads-work/orders/page.json   # page tree vs. catalog + mechanical a11y/UX rules
 npx ads-ai render ads-work/orders/page.json     # static HTML + CSS in ads-work/orders/html/
+npx ads-ai figma-plan ads-work/orders/page.json # ordered Figma build plan (executed by roles/figma-builder.md)
 ```
 
 `render` validates first, then server-renders the tree with the real `@ads/ui-web`

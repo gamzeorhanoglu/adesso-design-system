@@ -1,0 +1,936 @@
+{
+ "fileKey": "amS8gweXJwZXhCNWE8tB1o",
+ "iconSizes": {
+  "xs": 16,
+  "sm": 20,
+  "md": 24,
+  "lg": 32,
+  "xl": 40,
+  "2xl": 48
+ },
+ "components": {
+  "Accordion": {
+   "nodes": {
+    "componentSetNodeId": "2429:1223"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Avatar": {
+   "nodes": {
+    "componentSetNodeId": "2759:256"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Breadcrumb": {
+   "nodes": {
+    "componentNodeId": "2332:3164"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "BreadcrumbItem": {
+   "nodes": {
+    "componentSetNodeId": "2332:3233"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Button": {
+   "nodes": {
+    "componentSetNodeId": "140:28279",
+    "defaultNodeId": "140:28280",
+    "secondaryComponentSetNodeId": "146:721",
+    "outlineComponentSetNodeId": "146:884",
+    "ghostComponentSetNodeId": "146:1046",
+    "destructiveComponentSetNodeId": "223:1365",
+    "iconOnlyComponentSetNodeId": "223:2525"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "ButtonGroup": {
+   "nodes": {
+    "componentNodeId": "225:476",
+    "horizontalComponentNodeId": "224:401",
+    "verticalComponentNodeId": "225:477"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Calendar": {
+   "nodes": {
+    "componentSetNodeId": "5386:1707"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "CalendarItem": {
+   "nodes": {
+    "componentSetNodeId": "2181:8155"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "CardContent": {
+   "nodes": {
+    "componentSetNodeId": "2332:1701"
+   },
+   "propertyMap": {
+    "Title": "title",
+    "Body text": "bodyText",
+    "Show Text": "showText",
+    "Show Image": "showImage",
+    "Show Button": "showButton",
+    "State": "state",
+    "Device": "device"
+   },
+   "unmapped": []
+  },
+  "CardExternalLink": {
+   "nodes": {
+    "componentSetNodeId": "5561:427"
+   },
+   "propertyMap": {
+    "Title": "title",
+    "Show Button": "showButton",
+    "State": "state"
+   },
+   "unmapped": []
+  },
+  "CardKpi": {
+   "nodes": {
+    "componentSetNodeId": "5423:3401"
+   },
+   "propertyMap": {
+    "Amount": "amount",
+    "Show More": "showMore",
+    "Show Increase": "showIncrease",
+    "Show Decrease": "showDecrease"
+   },
+   "unmapped": []
+  },
+  "CardNewsBlog": {
+   "nodes": {
+    "componentSetNodeId": "3315:867"
+   },
+   "propertyMap": {
+    "Type": "type",
+    "State": "state",
+    "Title": "title",
+    "Show Text": "showText"
+   },
+   "unmapped": []
+  },
+  "CardStats": {
+   "nodes": {
+    "componentNodeId": "2332:2146"
+   },
+   "propertyMap": {
+    "Label": "label",
+    "Value": "value",
+    "Caption": "caption"
+   },
+   "unmapped": []
+  },
+  "Carousel": {
+   "nodes": {
+    "componentNodeId": "2497:1153",
+    "mobileComponentNodeId": "2526:837"
+   },
+   "propertyMap": {
+    "Show Button": "showButton"
+   },
+   "unmapped": []
+  },
+  "CarouselControl": {
+   "nodes": {
+    "componentNodeId": "2497:239"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "CarouselDot": {
+   "nodes": {
+    "componentSetNodeId": "2496:407"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Checkbox": {
+   "nodes": {
+    "componentSetNodeId": "239:1178"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Chip": {
+   "nodes": {
+    "componentSetNodeId": "2334:6047"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "ChipGroup": {
+   "nodes": {
+    "componentNodeId": "5112:2972"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Container": {
+   "nodes": {
+    "componentSetNodeId": "5683:137"
+   },
+   "propertyMap": {
+    "Device": "device",
+    "Size": "size"
+   },
+   "unmapped": []
+  },
+  "DatePicker": {
+   "nodes": {
+    "componentSetNodeId": "5420:2631"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Dialog": {
+   "nodes": {
+    "componentSetNodeId": "2322:1675",
+    "desktopComponentSetNodeId": "2322:1675",
+    "mobileComponentSetNodeId": "2322:2002"
+   },
+   "propertyMap": {
+    "Show Icon": "showIcon",
+    "State": "state",
+    "Type": "type"
+   },
+   "unmapped": []
+  },
+  "Dropdown": {
+   "nodes": {
+    "componentSetNodeId": "2172:1208"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "DropdownList": {
+   "nodes": {
+    "componentSetNodeId": "2172:907"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Flag": {
+   "nodes": {
+    "componentSetNodeId": "2181:5614"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Footer": {
+   "nodes": {
+    "componentNodeId": "2334:6296",
+    "desktopComponentNodeId": "2334:6296",
+    "mobileComponentNodeId": "2517:647"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Grid": {
+   "nodes": {
+    "componentSetNodeId": "5683:430"
+   },
+   "propertyMap": {
+    "Columns": "columns",
+    "Gap": "gap",
+    "Ratio": "ratio"
+   },
+   "unmapped": []
+  },
+  "GridItem": {
+   "nodes": {
+    "componentSetNodeId": "5687:661"
+   },
+   "propertyMap": {
+    "Span": "span"
+   },
+   "unmapped": []
+  },
+  "Input": {
+   "nodes": {
+    "componentSetNodeId": "228:2526",
+    "defaultNodeId": "228:2525"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Language": {
+   "nodes": {
+    "componentSetNodeId": "2681:2229"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "ListItem": {
+   "nodes": {
+    "componentSetNodeId": "2172:851"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Logo": {
+   "nodes": {
+    "componentNodeId": "120:19",
+    "whiteComponentNodeId": "120:37",
+    "faviconOriginalComponentNodeId": "120:169",
+    "faviconWhiteComponentNodeId": "120:181"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "LogoAsset": {
+   "nodes": {
+    "componentNodeId": "2947:37"
+   },
+   "propertyMap": {},
+   "unmapped": [
+    "Logo"
+   ]
+  },
+  "LogoTile": {
+   "nodes": {
+    "componentSetNodeId": "2948:36"
+   },
+   "propertyMap": {
+    "State": "state"
+   },
+   "unmapped": [
+    "Logo"
+   ]
+  },
+  "NavigationGroup": {
+   "nodes": {
+    "componentNodeId": "2434:895",
+    "desktopOpenComponentNodeId": "2434:895",
+    "mobileTopComponentNodeId": "2517:1336",
+    "mobileDetailComponentNodeId": "2517:1876"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "NavigationItem": {
+   "nodes": {
+    "componentSetNodeId": "2334:5718"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "NotificationGroup": {
+   "nodes": {
+    "componentNodeId": "5374:4141"
+   },
+   "propertyMap": {
+    "Show Tab": "showTab",
+    "Show Unread Information": "showUnreadInformation"
+   },
+   "unmapped": []
+  },
+  "NotificationList": {
+   "nodes": {
+    "componentSetNodeId": "5371:1513"
+   },
+   "propertyMap": {
+    "Device": "device",
+    "Show Icon": "showIcon",
+    "Show Description": "showDescription",
+    "Show Button": "showButton"
+   },
+   "unmapped": [
+    "State",
+    "Show Date",
+    "Notification Type"
+   ]
+  },
+  "NotificationMessage": {
+   "nodes": {
+    "componentSetNodeId": "2739:180"
+   },
+   "propertyMap": {
+    "Device": "device",
+    "State": "state",
+    "Show Description": "showDescription"
+   },
+   "unmapped": []
+  },
+  "Pagination": {
+   "nodes": {
+    "componentNodeId": "2181:10459"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "PaginationControls": {
+   "nodes": {
+    "componentSetNodeId": "2181:10190"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "PaginationItem": {
+   "nodes": {
+    "componentSetNodeId": "2181:9317"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "PartnerLogoGrid": {
+   "nodes": {
+    "componentNodeId": "2948:2420"
+   },
+   "propertyMap": {},
+   "unmapped": [
+    "Tiles"
+   ]
+  },
+  "ProgressBar": {
+   "nodes": {
+    "componentSetNodeId": "2787:2475"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "RadioButton": {
+   "nodes": {
+    "componentSetNodeId": "239:1050"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "SearchInput": {
+   "nodes": {
+    "componentSetNodeId": "229:2793"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Section": {
+   "nodes": {
+    "componentSetNodeId": "5683:202"
+   },
+   "propertyMap": {
+    "Surface": "surface",
+    "Spacing": "spacing"
+   },
+   "unmapped": []
+  },
+  "SelectionGroup": {
+   "nodes": {
+    "componentNodeId": "244:1325"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "SelectionItem": {
+   "nodes": {
+    "componentNodeId": "244:1236"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Sidebar": {
+   "nodes": {
+    "componentSetNodeId": "5301:998"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "SidebarItem": {
+   "nodes": {
+    "componentSetNodeId": "5301:815"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "SidebarProfile": {
+   "nodes": {
+    "componentSetNodeId": "5301:2928"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Stack": {
+   "nodes": {
+    "componentSetNodeId": "5683:273"
+   },
+   "propertyMap": {
+    "Direction": "direction",
+    "Gap": "gap",
+    "Align": "align",
+    "Justify": "justify",
+    "Wrap": "wrap"
+   },
+   "unmapped": []
+  },
+  "Step": {
+   "nodes": {
+    "componentSetNodeId": "2747:1616",
+    "mobileComponentSetNodeId": "2751:917"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Stepper": {
+   "nodes": {
+    "componentNodeId": "2751:579"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "StepperConnector": {
+   "nodes": {
+    "componentSetNodeId": "2747:1570"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Switch": {
+   "nodes": {
+    "componentSetNodeId": "245:158",
+    "mobileComponentSetNodeId": "2690:177"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "SwitchGroup": {
+   "nodes": {
+    "componentNodeId": "246:798"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Tab": {
+   "nodes": {
+    "componentSetNodeId": "246:916",
+    "primaryComponentSetNodeId": "246:916",
+    "secondaryComponentSetNodeId": "246:1122"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "TabGroup": {
+   "nodes": {
+    "componentNodeId": "246:1187",
+    "primaryComponentNodeId": "246:1187",
+    "secondaryComponentNodeId": "246:1229"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Table": {
+   "nodes": {
+    "componentSetNodeId": "2992:2895"
+   },
+   "propertyMap": {},
+   "unmapped": [
+    "State",
+    "Show Footer"
+   ]
+  },
+  "TableCell": {
+   "nodes": {
+    "componentSetNodeId": "2989:2553"
+   },
+   "propertyMap": {
+    "Type": "type"
+   },
+   "unmapped": []
+  },
+  "TableEmpty": {
+   "nodes": {
+    "componentSetNodeId": "2996:3110"
+   },
+   "propertyMap": {
+    "Type": "type"
+   },
+   "unmapped": []
+  },
+  "TableFooter": {
+   "nodes": {
+    "componentSetNodeId": "2991:218"
+   },
+   "propertyMap": {
+    "Type": "type",
+    "Summary": "summary"
+   },
+   "unmapped": []
+  },
+  "TableHeader": {
+   "nodes": {
+    "componentNodeId": "2988:2508"
+   },
+   "propertyMap": {
+    "Selectable": "selectable"
+   },
+   "unmapped": []
+  },
+  "TableHeaderCell": {
+   "nodes": {
+    "componentSetNodeId": "2987:2505"
+   },
+   "propertyMap": {
+    "Sort": "sort",
+    "Label": "label"
+   },
+   "unmapped": []
+  },
+  "TableRow": {
+   "nodes": {
+    "componentSetNodeId": "2990:2669"
+   },
+   "propertyMap": {
+    "State": "state",
+    "Selectable": "selectable"
+   },
+   "unmapped": []
+  },
+  "Tag": {
+   "nodes": {
+    "componentSetNodeId": "2768:2266",
+    "solidComponentSetNodeId": "2779:2953"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "Text": {
+   "nodes": {
+    "componentSetNodeId": "5687:718"
+   },
+   "propertyMap": {
+    "Variant": "variant"
+   },
+   "unmapped": [
+    "Content"
+   ]
+  },
+  "TextArea": {
+   "nodes": {
+    "componentSetNodeId": "239:581"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "ToastMessage": {
+   "nodes": {
+    "componentSetNodeId": "2714:49"
+   },
+   "propertyMap": {
+    "Type": "type",
+    "Device": "device",
+    "Show Description": "showDescription",
+    "Show Button": "showButton"
+   },
+   "unmapped": []
+  },
+  "Tooltip": {
+   "nodes": {
+    "componentSetNodeId": "2896:555"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  },
+  "TopNavigation": {
+   "nodes": {
+    "componentNodeId": "2334:5664",
+    "desktopComponentNodeId": "2334:5664",
+    "mobileComponentNodeId": "2517:555"
+   },
+   "propertyMap": {},
+   "unmapped": []
+  }
+ },
+ "icons": {
+  "ActivityIcon": "2135:22",
+  "AirplayIcon": "2135:35",
+  "AlertCircleIcon": "2135:48",
+  "AlertOctagonIcon": "2135:61",
+  "AlertTriangleIcon": "2135:74",
+  "AlignCenterIcon": "2135:87",
+  "AlignJustifyIcon": "2135:100",
+  "AlignLeftIcon": "2135:113",
+  "AlignRightIcon": "2135:126",
+  "AnchorIcon": "2135:139",
+  "ApertureIcon": "2135:152",
+  "ArchiveIcon": "2135:165",
+  "ArrowDownCircleIcon": "2135:191",
+  "ArrowDownIcon": "2135:178",
+  "ArrowDownLeftIcon": "2135:204",
+  "ArrowDownRightIcon": "2135:217",
+  "ArrowLeftCircleIcon": "2135:243",
+  "ArrowLeftIcon": "2135:230",
+  "ArrowRightCircleIcon": "2135:269",
+  "ArrowRightIcon": "2135:256",
+  "ArrowUpCircleIcon": "2135:295",
+  "ArrowUpIcon": "2135:282",
+  "ArrowUpLeftIcon": "2135:308",
+  "ArrowUpRightIcon": "2135:321",
+  "AtSignIcon": "2135:334",
+  "AwardIcon": "2135:347",
+  "BarChart2Icon": "2135:373",
+  "BarChartIcon": "2135:360",
+  "BatteryChargingIcon": "2135:399",
+  "BatteryIcon": "2135:386",
+  "BellIcon": "2135:412",
+  "BellOffIcon": "2135:425",
+  "BluetoothIcon": "2135:438",
+  "BoldIcon": "2135:451",
+  "BookIcon": "2135:464",
+  "BookOpenIcon": "2135:477",
+  "BookmarkIcon": "2135:490",
+  "BoxIcon": "2135:503",
+  "BriefcaseIcon": "2135:516",
+  "CalendarIcon": "2135:529",
+  "CameraIcon": "2135:542",
+  "CameraOffIcon": "2135:555",
+  "CastIcon": "2135:568",
+  "CheckCircleIcon": "2135:594",
+  "CheckIcon": "2135:581",
+  "CheckSquareIcon": "2135:607",
+  "ChevronDownIcon": "2135:620",
+  "ChevronLeftIcon": "2135:633",
+  "ChevronRightIcon": "2135:646",
+  "ChevronUpIcon": "2135:659",
+  "ChevronsDownIcon": "2135:672",
+  "ChevronsLeftIcon": "2135:685",
+  "ChevronsRightIcon": "2135:698",
+  "ChevronsUpIcon": "2135:711",
+  "ChromeIcon": "2135:724",
+  "CircleIcon": "2135:737",
+  "ClipboardIcon": "2135:750",
+  "ClockIcon": "2135:763",
+  "CloudDrizzleIcon": "2135:789",
+  "CloudIcon": "2135:776",
+  "CloudLightningIcon": "2135:802",
+  "CloudOffIcon": "2135:815",
+  "CloudRainIcon": "2135:828",
+  "CloudSnowIcon": "2135:841",
+  "CodeIcon": "2135:854",
+  "CodepenIcon": "2135:867",
+  "CodesandboxIcon": "2135:880",
+  "CoffeeIcon": "2135:893",
+  "ColumnsIcon": "2135:906",
+  "CommandIcon": "2135:919",
+  "CompassIcon": "2135:932",
+  "CopyIcon": "2135:945",
+  "CornerDownLeftIcon": "2135:958",
+  "CornerDownRightIcon": "2135:971",
+  "CornerLeftDownIcon": "2135:984",
+  "CornerLeftUpIcon": "2135:997",
+  "CornerRightDownIcon": "2135:1010",
+  "CornerRightUpIcon": "2135:1023",
+  "CornerUpLeftIcon": "2135:1036",
+  "CornerUpRightIcon": "2135:1049",
+  "CpuIcon": "2135:1062",
+  "CreditCardIcon": "2135:1075",
+  "CropIcon": "2135:1088",
+  "CrosshairIcon": "2135:1101",
+  "DatabaseIcon": "2135:1114",
+  "DeleteIcon": "2135:1127",
+  "DiscIcon": "2135:1140",
+  "DivideCircleIcon": "2135:1166",
+  "DivideIcon": "2135:1153",
+  "DivideSquareIcon": "2135:1179",
+  "DollarSignIcon": "2135:1192",
+  "DownloadCloudIcon": "2135:1218",
+  "DownloadIcon": "2135:1205",
+  "DragHorizontalIcon": "2178:1117",
+  "DragVerticalIcon": "2178:1086",
+  "DribbbleIcon": "2135:1231",
+  "DropletIcon": "2135:1244",
+  "EditIcon": "2135:1257",
+  "ExternalLinkIcon": "2135:1270",
+  "EyeIcon": "2135:1283",
+  "EyeOffIcon": "2135:1296",
+  "FacebookIcon": "2135:1309",
+  "FastForwardIcon": "2135:1322",
+  "FeatherIcon": "2135:1335",
+  "FigmaIcon": "2135:1348",
+  "FileIcon": "2135:1361",
+  "FileMinusIcon": "2135:1374",
+  "FilePlusIcon": "2135:1387",
+  "FileTextIcon": "2135:1400",
+  "FilmIcon": "2135:1413",
+  "FilterIcon": "2135:1426",
+  "FlagIcon": "2135:1439",
+  "FolderIcon": "2135:1452",
+  "FolderMinusIcon": "2135:1465",
+  "FolderPlusIcon": "2135:1478",
+  "FramerIcon": "2135:1491",
+  "FrownIcon": "2135:1504",
+  "GiftIcon": "2135:1517",
+  "GitBranchIcon": "2135:1530",
+  "GitCommitIcon": "2135:1543",
+  "GitMergeIcon": "2135:1556",
+  "GitPullRequestIcon": "2135:1569",
+  "GithubIcon": "2135:1582",
+  "GitlabIcon": "2135:1595",
+  "GlobeIcon": "2135:1608",
+  "GridIcon": "2135:1621",
+  "HardDriveIcon": "2135:1634",
+  "HashIcon": "2135:1647",
+  "HeadphonesIcon": "2135:1660",
+  "HeartIcon": "2135:1673",
+  "HelpCircleIcon": "2135:1686",
+  "HexagonIcon": "2135:1699",
+  "HomeIcon": "2135:1712",
+  "ImageIcon": "2135:1725",
+  "InboxIcon": "2135:1738",
+  "InfoIcon": "2135:1751",
+  "InstagramIcon": "2135:1764",
+  "ItalicIcon": "2135:1777",
+  "KeyIcon": "2135:1790",
+  "LayersIcon": "2135:1803",
+  "LayoutIcon": "2135:1816",
+  "LifeBuoyIcon": "2135:1829",
+  "LinkIcon": "2135:1842",
+  "LinkedinIcon": "2135:1855",
+  "ListIcon": "2135:1868",
+  "LoaderIcon": "2135:1881",
+  "LockIcon": "2135:1894",
+  "LogInIcon": "2135:1907",
+  "LogOutIcon": "2135:1920",
+  "MailIcon": "2135:1933",
+  "MailOpenIcon": "5384:630",
+  "MapIcon": "2135:1946",
+  "MapPinIcon": "2135:1959",
+  "MaximizeIcon": "2135:1972",
+  "MehIcon": "2135:1985",
+  "MenuIcon": "2135:1998",
+  "MessageCircleIcon": "2135:2011",
+  "MessageSquareIcon": "2135:2024",
+  "MicIcon": "2135:2037",
+  "MicOffIcon": "2135:2050",
+  "MinimizeIcon": "2135:2063",
+  "MinusCircleIcon": "2135:2089",
+  "MinusIcon": "2135:2076",
+  "MinusSquareIcon": "2135:2102",
+  "MonitorIcon": "2135:2115",
+  "MoonIcon": "2135:2128",
+  "MoreHorizontalIcon": "2135:2141",
+  "MoreVerticalIcon": "2135:2154",
+  "MousePointerIcon": "2135:2167",
+  "MoveIcon": "2135:2180",
+  "MusicIcon": "2135:2193",
+  "NavigationIcon": "2135:2206",
+  "OctagonIcon": "2135:2219",
+  "PackageIcon": "2135:2232",
+  "PaperclipIcon": "2135:2245",
+  "PauseCircleIcon": "2135:2271",
+  "PauseIcon": "2135:2258",
+  "PenToolIcon": "2135:2284",
+  "PercentIcon": "2135:2297",
+  "PhoneCallIcon": "2135:2323",
+  "PhoneForwardedIcon": "2135:2336",
+  "PhoneIcon": "2135:2310",
+  "PhoneIncomingIcon": "2135:2349",
+  "PhoneMissedIcon": "2135:2362",
+  "PhoneOffIcon": "2135:2375",
+  "PhoneOutgoingIcon": "2135:2388",
+  "PieChartIcon": "2135:2401",
+  "PlayCircleIcon": "2135:2427",
+  "PlayIcon": "2135:2414",
+  "PlusCircleIcon": "2135:2453",
+  "PlusIcon": "2135:2440",
+  "PlusSquareIcon": "2135:2466",
+  "PocketIcon": "2135:2479",
+  "PowerIcon": "2135:2492",
+  "PrinterIcon": "2135:2505",
+  "RadioIcon": "2135:2518",
+  "RefreshCcwIcon": "2135:2531",
+  "RefreshCwIcon": "2135:2544",
+  "RepeatIcon": "2135:2557",
+  "RewindIcon": "2135:2570",
+  "RotateCcwIcon": "2135:2583",
+  "RotateCwIcon": "2135:2596",
+  "RssIcon": "2135:2609",
+  "SaveIcon": "2135:2622",
+  "ScissorsIcon": "2135:2635",
+  "SearchIcon": "2135:2648",
+  "SendIcon": "2135:2661",
+  "ServerIcon": "2135:2674",
+  "SettingsIcon": "2135:2687",
+  "ShareIcon": "2135:2700",
+  "ShieldIcon": "2135:2713",
+  "ShieldOffIcon": "2135:2726",
+  "ShoppingBagIcon": "2135:2739",
+  "ShoppingCartIcon": "2135:2752",
+  "ShuffleIcon": "2135:2765",
+  "SidebarIcon": "2135:2778",
+  "SkipBackIcon": "2135:2791",
+  "SkipForwardIcon": "2135:2804",
+  "SlackIcon": "2135:2817",
+  "SlashIcon": "2135:2830",
+  "SlidersIcon": "2135:2843",
+  "SmartphoneIcon": "2135:2856",
+  "SmileIcon": "2135:2869",
+  "SpeakerIcon": "2135:2882",
+  "SquareIcon": "2135:2895",
+  "StarIcon": "2135:2908",
+  "StopCircleIcon": "2135:2921",
+  "SunIcon": "2135:2934",
+  "SunriseIcon": "2135:2947",
+  "SunsetIcon": "2135:2960",
+  "TableIcon": "2135:2973",
+  "TabletIcon": "2135:2986",
+  "TagIcon": "2135:2999",
+  "TargetIcon": "2135:3012",
+  "TerminalIcon": "2135:3025",
+  "ThermometerIcon": "2135:3038",
+  "ThumbsDownIcon": "2135:3051",
+  "ThumbsUpIcon": "2135:3064",
+  "ToggleLeftIcon": "2135:3077",
+  "ToggleRightIcon": "2135:3090",
+  "ToolIcon": "2135:3103",
+  "TrashIcon": "2135:3116",
+  "TrelloIcon": "2135:3129",
+  "TrendingDownIcon": "2135:3142",
+  "TrendingUpIcon": "2135:3155",
+  "TriangleIcon": "2135:3168",
+  "TruckIcon": "2135:3181",
+  "TvIcon": "2135:3194",
+  "TwitchIcon": "2135:3207",
+  "TwitterIcon": "2135:3220",
+  "TypeIcon": "2135:3233",
+  "UmbrellaIcon": "2135:3246",
+  "UnderlineIcon": "2135:3259",
+  "UnlockIcon": "2135:3272",
+  "UploadCloudIcon": "2135:3298",
+  "UploadIcon": "2135:3285",
+  "UserCheckIcon": "2135:3324",
+  "UserIcon": "2135:3311",
+  "UserMinusIcon": "2135:3337",
+  "UserPlusIcon": "2135:3350",
+  "UserXIcon": "2135:3363",
+  "UsersIcon": "2135:3376",
+  "VideoIcon": "2135:3389",
+  "VideoOffIcon": "2135:3402",
+  "VoicemailIcon": "2135:3415",
+  "VolumeIcon": "2135:3428",
+  "VolumeXIcon": "2135:3441",
+  "WatchIcon": "2135:3454",
+  "WifiIcon": "2135:3467",
+  "WifiOffIcon": "2135:3480",
+  "WindIcon": "2135:3493",
+  "XCircleIcon": "2135:3519",
+  "XIcon": "2135:3506",
+  "XOctagonIcon": "2135:3532",
+  "XSquareIcon": "2135:3545",
+  "YoutubeIcon": "2135:3558",
+  "ZapIcon": "2135:3571",
+  "ZapOffIcon": "2135:3584",
+  "ZoomInIcon": "2135:3597",
+  "ZoomOutIcon": "2135:3610"
+ }
+}

@@ -307,8 +307,38 @@ const catalogJson = {
 };
 const catalogJsonText = `${JSON.stringify(catalogJson, null, 1)}\n`;
 
+// Figma mapping for `ads-ai figma-plan`: node IDs from ads.config.json (no Figma fetch)
+// and the Figma variant property each code prop maps to (matched by name).
+const camelCase = (text) => {
+  const words = text.trim().split(/[\s/_-]+/);
+  return words[0].toLowerCase() + words.slice(1).map((word) => word[0].toUpperCase() + word.slice(1)).join("");
+};
+const figmaComponents = {};
+for (const entry of entries) {
+  const figma = config.figma?.components?.[entry.name[0].toLowerCase() + entry.name.slice(1)];
+  if (!figma) continue;
+  const nodes = Object.fromEntries(Object.entries(figma).filter(([key, value]) => /NodeId$/.test(key) && typeof value === "string"));
+  const propertyMap = {};
+  const unmapped = [];
+  for (const figmaProperty of Object.keys(figma.properties ?? {})) {
+    const codeProp = entry.props.find(([name]) => name === camelCase(figmaProperty) || name === figmaProperty.toLowerCase());
+    if (codeProp) propertyMap[figmaProperty] = codeProp[0];
+    else unmapped.push(figmaProperty);
+  }
+  figmaComponents[entry.name] = { nodes, propertyMap, unmapped };
+}
+const iconNodes = {};
+for (const file of await readdir(join(root, "code-connect/icons"))) {
+  if (!file.endsWith(".figma.ts")) continue;
+  const header = (await readFile(join(root, "code-connect/icons", file), "utf8")).split("\n", 1)[0];
+  const id = header.match(/node-id=(\d+)-(\d+)/);
+  if (id) iconNodes[file.replace(".figma.ts", "")] = `${id[1]}:${id[2]}`;
+}
+const figmaJsonText = `${JSON.stringify({ fileKey: config.figma?.fileKey, iconSizes: config.figma?.icons?.sizes, components: figmaComponents, icons: iconNodes }, null, 1)}\n`;
+
 const outputs = new Map([
   [join(outDir, "components.json"), catalogJsonText],
+  [join(outDir, "figma.json"), figmaJsonText],
   [join(outDir, "placeholder-defaults.json"), placeholderJson],
   [join(outDir, "layout.md"), layoutMd],
   [join(outDir, "components.md"), componentsMd],

@@ -16,6 +16,22 @@ consuming project, `packages/ai` inside the ADS repository.
 
 Use `full` only when the user asks for it or names a real deliverable.
 
+## Output modes
+
+`page.json` is built into one of three outputs; pick with the user's words ("in Figma",
+"as HTML", otherwise React).
+
+| Output | Built by | Command / role |
+|---|---|---|
+| `react` (default) | page builder | `roles/page-builder.md` |
+| `html` | script | `npx ads-ai render ads-work/<page>/page.json` |
+| `figma` | Figma builder | `npx ads-ai figma-plan …` then `roles/figma-builder.md` |
+
+Planning, media and the UX review are identical for all three. In `figma` mode the
+reviewer takes its three screenshots with the Figma MCP `get_screenshot` of the frame
+(375/900/1440 do not apply: review the desktop frame), and fix rounds go to the Figma
+builder.
+
 ## Hand-off files
 
 All work for one page lives in `ads-work/<page-slug>/`. Each role reads only the
@@ -30,6 +46,9 @@ files listed for it, never the conversation history of the previous role.
 | `review.md` | reviewer | builder (fix round), ux reviewer |
 | `shots/*.png` | reviewer | ux reviewer |
 | `review-ux.md` | ux reviewer | builder (fix round) |
+| `figma-plan.json` | `ads-ai figma-plan` | figma builder |
+| `figma-keys.json`, `figma-cache.json` | figma builder | figma builder (reuse) |
+| `figma-result.json` | figma builder | reviewer |
 
 `page.json` is the machine-readable page tree (shape: `<ai>/schema/page.schema.json`;
 nodes are `{component, props, children}`, no callbacks or styling). Validate it with
@@ -45,6 +64,7 @@ nodes are `{component, props, children}`, no callbacks or styling). Validate it 
   applies `<ai>/roles/ux-designer.md` (pattern choices, states) while planning.
 - `<ai>/roles/media-curator.md` — images for ADS image slots only.
 - `<ai>/roles/page-builder.md` — code from `@ads/ui-web` only.
+- `<ai>/roles/figma-builder.md` — figma mode: page.json → frame of ADS instances.
 - `<ai>/roles/page-reviewer.md` — scripted checks first, then one visual review.
 - `<ai>/roles/ux-reviewer.md` — full mode: heuristic judgement, evidence-marked findings.
 
