@@ -15539,7 +15539,7 @@
       "id": "VariableID:2021:1745",
       "key": "0158256600798f7e2f3551386ec0a0fd3096ce74",
       "name": "color/background/tinted/primary",
-      "description": "Use for primary tinted backgrounds that provide low-emphasis grouping or interaction feedback. Referenced broadly across ADS component tokens, including Button, Selection and List.",
+      "description": "Use for primary tinted backgrounds that provide low-emphasis grouping or interaction feedback, including icon group backgrounds. Referenced broadly across ADS component tokens, including Button, Selection, and List.",
       "resolvedType": "COLOR",
       "variableCollectionId": "VariableCollectionId:2021:1739",
       "scopes": [

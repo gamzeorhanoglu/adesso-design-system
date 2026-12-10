@@ -2,7 +2,8 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  width: 400px;
+  width: 100%;
+  min-width: 0;
   overflow: hidden;
   color: var(--ads-component-color-card-text-primary);
   background: var(--ads-component-color-card-background-default);
@@ -10,7 +11,7 @@
 }
 
 .ads-card-content.device-mobile {
-  width: 361px;
+  width: 100%;
 }
 
 .ads-card-content-image {

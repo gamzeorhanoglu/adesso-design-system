@@ -18,6 +18,8 @@ export interface AdsIconProps
   label?: string;
   /** Exact ADS size variant exported from Figma. */
   size?: IconSize;
+  /** Allow the selected size variant to shrink with its container, preserving its aspect ratio. */
+  fluid?: boolean;
 }
 
 export type AdsIconComponent = ForwardRefExoticComponent<
@@ -31,10 +33,10 @@ export function createAdsIcon(
   svgBySize: AdsIconSvgSet
 ): AdsIconComponent {
   const Icon = forwardRef<HTMLSpanElement, AdsIconProps>(function AdsIcon(
-    { size = "xs", label, className, ...props },
+    { size = "xs", fluid = false, label, className, ...props },
     ref
   ) {
-    const classes = ["ads-icon", className].filter(Boolean).join(" ");
+    const classes = ["ads-icon", fluid && "is-fluid", className].filter(Boolean).join(" ");
 
     return (
       <span

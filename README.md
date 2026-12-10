@@ -18,7 +18,7 @@ Product teams using Claude Code, Gemini CLI, or Codex should follow the private
 
 - `@ads/tokens`: ADS tokens and CSS custom properties.
 - `@ads/css`: component styles built on ADS tokens.
-- `@ads/icons`: 280 React icons in six Figma sizes.
+- `@ads/icons`: 280 React icons in six Figma sizes (`xs` 16, `sm` 20, `md` 24, `lg` 32, `xl` 40, `2xl` 48 px). Set `fluid` to let the chosen variant shrink within a narrower container while keeping its square SVG proportions.
 - `@ads/ui-web`: accessible React components mapped to Figma components.
 
 Component APIs model runtime behavior rather than Figma-only states.
