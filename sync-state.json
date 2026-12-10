@@ -2,6 +2,31 @@
   "version": 1,
   "source": "docs/figma-component-inventory.json (cached; no Figma fetch)",
   "next": null,
+  "migrationFirstBatch": {
+    "status": "completed",
+    "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md", "../ads-implementation-guideline/guides/migrating-existing-ui.md"],
+    "remaining": "None for documentation. First batch includes ADS color, typography/fonts, spacing, Navigation, Sidebar, and Page Header under one approval. Prompt parity and diff checks passed in commit 25ca01c."
+  },
+  "migrationScreenShellBatch": {
+    "status": "completed",
+    "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md", "../ads-implementation-guideline/guides/migrating-existing-ui.md"],
+    "remaining": "None for documentation. Screen-shell batching and partial progress documented, prompt parity and diff checked, and commit dc9cd6a pushed to guide main."
+  },
+  "migrationSimplification": {
+    "status": "completed",
+    "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md", "../ads-implementation-guideline/guides/migrating-existing-ui.md"],
+    "remaining": "None for documentation. Restored baseline migration workflow, removed platform/device fields, and specified UI and ADS visual token scope. Verified against baseline diff and pushed as aebd6c8."
+  },
+  "migrationAdaptations": {
+    "status": "completed",
+    "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/guides/migrating-existing-ui.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md"],
+    "remaining": "None for documentation. Closest published ADS variants, ADS compositions, and partial migration reporting documented. Prompt parity and git diff --check passed. Commit 9506f24 pushed to guide main."
+  },
+  "migrationPromptInputs": {
+    "status": "completed",
+    "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md"],
+    "remaining": "None. Deliverable restored and platform/device inferred from existing product sources. Verified prompt parity and git diff --check. Commit 808e90b pushed to guide main."
+  },
   "migrationLayoutVerification": {
     "status": "completed",
     "implementation": ["../ads-implementation-guideline/guides/migrating-existing-ui.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md"],
