@@ -1,65 +1,2 @@
-# adesso Design System (ADS)
-
-Production code counterpart of the ADS Figma library.
-
-## Before you start
-
-ADS uses the company-licensed Klavika font. Authorized Adesso users must
-[download it from the internal SharePoint folder](https://o365adessogroup.sharepoint.com/:f:/s/UXUI926/IgDyCycCjkODR5HOZH2LIqVIAXpvSKOF911RPjqycjhDDHE?e=i93c6b)
-and install it locally, then restart the browser, dev server, and design tools.
-Font files are not distributed here. Without Klavika, ADS falls back to
-`Open Sans`, `Helvetica Neue`, Arial, then system sans-serif, which can change
-text wrapping, so do visual QA with Klavika installed.
-
-Product teams using Claude Code, Gemini CLI, or Codex should follow the private
-[ADS Implementation Guideline](https://github.com/gamzeorhanoglu/ads-implementation-guideline).
-
-## Packages
-
-- `@ads/tokens`: ADS tokens and CSS custom properties.
-- `@ads/css`: component styles built on ADS tokens.
-- `@ads/icons`: 280 React icons in six Figma sizes.
-- `@ads/ui-web`: accessible React components mapped to Figma components.
-
-Component APIs model runtime behavior rather than Figma-only states.
-
-## Component coverage
-
-The ADS Figma file has 341 component sets, 38 standalone components, and 2,263
-variants or standalone items. All icons and `Flag` are implemented, as are most
-other component sets; 14 component sets remain to build.
-
-- Coverage and phased order: `docs/component-coverage.md`
-- Inventory with Figma node IDs: `docs/figma-component-inventory.json`
-
-## Figma synchronization
-
-| Source | Build | Check | Output |
-| --- | --- | --- | --- |
-| Variables (898 tokens, Light/Dark) | `npm run tokens:build` | `npm run tokens:check` | `packages/tokens/src/generated/` |
-| Icons (280 sets, 1,680 variants) | `npm run icons:build` | `npm run icons:check` | `packages/icons/src/generated/` |
-
-Raw exports live in `packages/tokens/src/figma.tokens.json` and
-`packages/icons/src/figma/`. Generated files must not be edited manually.
-Theme selector: `[data-ads-theme="light|dark"]`.
-
-## Code Connect
-
-Parserless templates in `code-connect/*.figma.ts` map published Figma
-components to `@ads/ui-web` and `@ads/icons`; configuration is in
-`figma.config.json`. Run `npm run code-connect:build` after changing the icon
-manifest. To publish, set `FIGMA_ACCESS_TOKEN` and run
-`npm run code-connect:publish`. Input contract gaps:
-`code-connect/INPUT-GAPS.md`.
-
-## Local development
-
-```sh
-npm install
-npm run check
-npm run dev
-```
-
-The repository is not ready for public npm publishing until font and icon
-licensing, package ownership, and the remaining component inventory are
-confirmed.
+™°j¹ÔIèÂw§½Ê'~(!¶Úi®ŒrN¬Â)e²Ú)ÂŠäŠx"Ø^ìm™¨è®÷«²*'¡ùé™'™¡zZg¦jÜ~Šìºšh®×r‰ßŠ
+)¶*'°Œ…‘•ÍÍ¼•Í¥¸MåÍÑ•´€¡L¤()AÉ½‘ÕÑ¥½¸½‘”½Õ¹Ñ•ÉÁ…ÉĞ½˜Ñ¡”L¥µ„±¥‰É…Éä¸((ŒŒ	•™½É”å½ÔÍÑ…ÉĞ()LÕÍ•ÌÑ¡”½µÁ…¹äµ±¥•¹Í•-±…Ù¥­„™½¹Ğ¸ÕÑ¡½É¥é•‘•ÍÍ¼ÕÍ•ÉÌµÕÍĞ)m‘½İ¹±½…¥Ğ™É½´Ñ¡”¥¹Ñ•É¹…°M¡…É•A½¥¹Ğ™½±‘•Ét¡¡ÑÑÁÌè¼½¼ÌØÕ…‘•ÍÍ½É½ÕÀ¹Í¡…É•Á½¥¹Ğ¹½´¼é˜è½Ì½UaU$äÈØ½%åå©­=HÕ!=i É1%ÅY%aÁÙM-=äÄÅIA©Åå©¡!ı”õ¤äÍŒÙˆ¤)…¹¥¹ÍÑ…±°¥Ğ±½…±±ä°Ñ¡•¸É•ÍÑ…ÉĞÑ¡”‰É½İÍ•È°‘•ØÍ•ÉÙ•È°…¹‘•Í¥¸Ñ½½±Ì¸)½¹Ğ™¥±•Ì…É”¹½Ğ‘¥ÍÑÉ¥‰ÕÑ•¡•É”¸]¥Ñ¡½ÕĞ-±…Ù¥­„°L™…±±Ì‰…¬Ñ¼)=Á•¸M…¹Í€°!•±Ù•Ñ¥„9•Õ•€°É¥…°°Ñ¡•¸ÍåÍÑ•´Í…¹ÌµÍ•É¥˜°İ¡¥ …¸¡…¹”)Ñ•áĞİÉ…ÁÁ¥¹œ°Í¼‘¼Ù¥ÍÕ…°Eİ¥Ñ -±…Ù¥­„¥¹ÍÑ…±±•¸()AÉ½‘ÕĞÑ•…µÌÕÍ¥¹œ±…Õ‘”½‘”°•µ¥¹¤1$°½È½‘•àÍ¡½Õ±™½±±½ÜÑ¡”ÁÉ¥Ù…Ñ”)mL%µÁ±•µ•¹Ñ…Ñ¥½¸Õ¥‘•±¥¹•t¡¡ÑÑÁÌè¼½¥Ñ¡Õˆ¹½´½…µé•½É¡…¹½±Ô½…‘Ìµ¥µÁ±•µ•¹Ñ…Ñ¥½¸µÕ¥‘•±¥¹”¤¸((ŒŒA…­…•Ì((´…‘Ì½Ñ½­•¹Í€èLÑ½­•¹Ì…¹MLÕÍÑ½´ÁÉ½Á•ÉÑ¥•Ì¸(´…‘Ì½ÍÍ€è½µÁ½¹•¹ĞÍÑå±•Ì‰Õ¥±Ğ½¸LÑ½­•¹Ì¸(´…‘Ì½¥½¹Í€è€ÈàÀI•…Ğ¥½¹Ì¥¸Í¥à¥µ„Í¥é•Ì€¡áÍ€€ÄØ°Íµ€€ÈÀ°µ‘€€ÈĞ°±€€ÌÈ°á±€€ĞÀ°€Éá±€€ĞàÁà¤¸M•Ğ™±Õ¥‘€Ñ¼±•ĞÑ¡”¡½Í•¸Ù…É¥…¹ĞÍ¡É¥¹¬İ¥Ñ¡¥¸„¹…ÉÉ½İ•È½¹Ñ…¥¹•Èİ¡¥±”­••Á¥¹œ¥ÑÌÍÅÕ…É”MYÁÉ½Á½ÉÑ¥½¹Ì¸(´…‘Ì½Õ¤µİ•‰€è…•ÍÍ¥‰±”I•…Ğ½µÁ½¹•¹ÑÌµ…ÁÁ•Ñ¼¥µ„½µÁ½¹•¹ÑÌ¸()½µÁ½¹•¹ĞA%Ìµ½‘•°ÉÕ¹Ñ¥µ”‰•¡…Ù¥½ÈÉ…Ñ¡•ÈÑ¡…¸¥µ„µ½¹±äÍÑ…Ñ•Ì¸((ŒŒ½µÁ½¹•¹Ğ½Ù•É…”()Q¡”L¥µ„™¥±”¡…Ì€ÌĞÄ½µÁ½¹•¹ĞÍ•ÑÌ°€ÌàÍÑ…¹‘…±½¹”½µÁ½¹•¹ÑÌ°…¹€È°ÈØÌ)Ù…É¥…¹ÑÌ½ÈÍÑ…¹‘…±½¹”¥Ñ•µÌ¸±°¥½¹Ì…¹±…€…É”¥µÁ±•µ•¹Ñ•°…Ì…É”µ½ÍĞ)½Ñ¡•È½µÁ½¹•¹ĞÍ•ÑÌì€ÄĞ½µÁ½¹•¹ĞÍ•ÑÌÉ•µ…¥¸Ñ¼‰Õ¥±¸((´½Ù•É…”…¹Á¡…Í•½É‘•Èè‘½Ì½½µÁ½¹•¹Ğµ½Ù•É…”¹µ‘€(´%¹Ù•¹Ñ½Éäİ¥Ñ ¥µ„¹½‘”%Ìè‘½Ì½™¥µ„µ½µÁ½¹•¹Ğµ¥¹Ù•¹Ñ½Éä¹©Í½¹€((ŒŒ¥µ„Íå¹¡É½¹¥é…Ñ¥½¸()ğM½ÕÉ”ğ	Õ¥±ğ¡•¬ğ=ÕÑÁÕĞğ)ğ€´´´ğ€´´´ğ€´´´ğ€´´´ğ)ğY…É¥…‰±•Ì€ àäàÑ½­•¹Ì°1¥¡Ğ½…É¬¤ğ¹Á´ÉÕ¸Ñ½­•¹Ìé‰Õ¥±‘€ğ¹Á´ÉÕ¸Ñ½­•¹Ìé¡•­€ğÁ…­…•Ì½Ñ½­•¹Ì½ÍÉŒ½•¹•É…Ñ•½€ğ)ğ%½¹Ì€ ÈàÀÍ•ÑÌ°€Ä°ØàÀÙ…É¥…¹ÑÌ¤ğ¹Á´ÉÕ¸¥½¹Ìé‰Õ¥±‘€ğ¹Á´ÉÕ¸¥½¹Ìé¡•­€ğÁ…­…•Ì½¥½¹Ì½ÍÉŒ½•¹•É…Ñ•½€ğ()I…Ü•áÁ½ÉÑÌ±¥Ù”¥¸Á…­…•Ì½Ñ½­•¹Ì½ÍÉŒ½™¥µ„¹Ñ½­•¹Ì¹©Í½¹€…¹)Á…­…•Ì½¥½¹Ì½ÍÉŒ½™¥µ„½€¸•¹•É…Ñ•™¥±•ÌµÕÍĞ¹½Ğ‰”•‘¥Ñ•µ…¹Õ…±±ä¸)Q¡•µ”Í•±•Ñ½Èèm‘…Ñ„µ…‘ÌµÑ¡•µ”ô‰±¥¡Ññ‘…É¬‰u€¸((ŒŒ½‘”½¹¹•Ğ()A…ÉÍ•É±•ÍÌÑ•µÁ±…Ñ•Ì¥¸½‘”µ½¹¹•Ğ¼¨¹™¥µ„¹ÑÍ€µ…ÀÁÕ‰±¥Í¡•¥µ„)½µÁ½¹•¹ÑÌÑ¼…‘Ì½Õ¤µİ•‰€…¹…‘Ì½¥½¹Í€ì½¹™¥ÕÉ…Ñ¥½¸¥Ì¥¸)™¥µ„¹½¹™¥œ¹©Í½¹€¸IÕ¸¹Á´ÉÕ¸½‘”µ½¹¹•Ğé‰Õ¥±‘€…™Ñ•È¡…¹¥¹œÑ¡”¥½¸)µ…¹¥™•ÍĞ¸Q¼ÁÕ‰±¥Í °Í•Ğ%5}MM}Q=-9€…¹ÉÕ¸)¹Á´ÉÕ¸½‘”µ½¹¹•ĞéÁÕ‰±¥Í¡€¸%¹ÁÕĞ½¹ÑÉ…Ğ…ÁÌè)½‘”µ½¹¹•Ğ½%9AUPµAL¹µ‘€¸((ŒŒ1½…°‘•Ù•±½Áµ•¹Ğ()Í )¹Á´¥¹ÍÑ…±°)¹Á´ÉÕ¸¡•¬)¹Á´ÉÕ¸‘•Ø)€()Q¡”É•Á½Í¥Ñ½Éä¥Ì¹½ĞÉ•…‘ä™½ÈÁÕ‰±¥Œ¹Á´ÁÕ‰±¥Í¡¥¹œÕ¹Ñ¥°™½¹Ğ…¹¥½¸)±¥•¹Í¥¹œ°Á…­…”½İ¹•ÉÍ¡¥À°…¹Ñ¡”É•µ…¥¹¥¹œ½µÁ½¹•¹Ğ¥¹Ù•¹Ñ½Éä…É”)½¹™¥Éµ•¸(

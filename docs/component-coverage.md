@@ -79,7 +79,8 @@ Tamamlandı.
 
 `Card-Content` is implemented as `CardContent` with desktop/mobile layouts,
 default/hover/disabled states, optional image/text/action slots, and an ADS
-Ghost Button action.
+Ghost Button action. Its width fills the parent; place at most three equal-width
+cards in a row and reduce the column count on smaller screens.
 
 `notificationgroup` is implemented as `NotificationGroup` (plus
 `NotificationGroupHeading`): header with dismiss control, unread information with
@@ -133,7 +134,7 @@ decrease indicators, composed from ADS icons.
 default/hover states, editable date and title, and an optional category label.
 
 `Card-Stats` is implemented as `CardStats` with editable label, value and
-caption.
+caption. Its width fills the parent so adjacent cards share the available space.
 
 `Notification/List` is implemented as `NotificationList` with desktop/mobile
 devices, default/open/read/read-open states, optional icon, description and ghost

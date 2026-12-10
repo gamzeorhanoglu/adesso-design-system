@@ -2,7 +2,7 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  padding: var(--layout-space-xs) var(--layout-space-sm);
+  padding: var(--layout-space-sm);
   background: var(--ads-color-background-page);
   border-bottom: var(--ads-layout-layout-stroke-weight-sm) solid var(--color-border-neutral-primary);
   color: var(--color-text-default-primary);

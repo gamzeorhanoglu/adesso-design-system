@@ -9,6 +9,17 @@
   display: block;
 }
 
+.ads-icon.is-fluid {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ads-icon.is-fluid > svg {
+  max-width: 100%;
+  height: auto;
+}
+
 .ads-icon [stroke]:not([stroke="none"]) {
   stroke: currentColor;
 }

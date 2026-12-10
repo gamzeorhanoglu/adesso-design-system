@@ -21,4 +21,11 @@ describe("ADS icons", () => {
     rerender(<InfoIcon size="md" label="Information" />);
     expect(screen.getByRole("img", { name: "Information" })).toBeInTheDocument();
   });
+
+  it("can shrink the selected Figma variant without changing its SVG aspect ratio", () => {
+    const { container } = render(<InfoIcon size="xl" fluid />);
+    expect(container.querySelector(".ads-icon")).toHaveClass("is-fluid");
+    expect(container.querySelector("svg")).toHaveAttribute("viewBox", "0 0 40 40");
+    expect(container.querySelector("svg")).toHaveAttribute("width", "40");
+  });
 });
