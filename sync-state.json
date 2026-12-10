@@ -2,6 +2,16 @@
   "version": 1,
   "source": "docs/figma-component-inventory.json (cached; no Figma fetch)",
   "next": null,
+  "migrationGuideLink": {
+    "status": "completed",
+    "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md", "../ads-implementation-guideline/guides/migrating-existing-ui.md"],
+    "remaining": "None. Guide-only navigation details, prompt links, and first-batch foundations verified. Commit 78014ff pushed to guide main."
+  },
+  "migrationNavigationMapping": {
+    "status": "completed",
+    "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md", "../ads-implementation-guideline/guides/migrating-existing-ui.md"],
+    "remaining": "None for documentation. First-batch icon and navigation mapping, adjacent ADS actions, and layout verification documented. Prompt parity and git diff --check passed. Commit 7dff531 pushed to guide main."
+  },
   "migrationFirstBatch": {
     "status": "completed",
     "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md", "../ads-implementation-guideline/guides/migrating-existing-ui.md"],
