@@ -25,6 +25,8 @@ components. Values refer to props in `<ai>/catalog/layout.md`.
     columns with `isMobile`). For cell selection, status color mapping, and
     header/row alignment, read `references/table-composition.md` before building
     any table. Preserve essential fields and report any omitted columns.
+  - For tag emphasis, badge usage, and dense status rows, read
+    `references/tag-usage.md` before choosing Soft or Solid.
   - No hero, image or empty-state primitive beyond `TableEmpty`.
 
 ## Rhythm

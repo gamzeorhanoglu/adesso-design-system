@@ -82,6 +82,11 @@ default/hover/disabled states, optional image/text/action slots, and an ADS
 Ghost Button action. Its width fills the parent; place at most three equal-width
 cards in a row and reduce the column count on smaller screens.
 
+`Tags/Soft` and `Tags/Solid` share the ADS `Tag` implementation. Soft is for
+routine, low-emphasis information in dense tables and lists; Solid is for
+selected high-emphasis statuses, featured content, and compact badges. See
+`packages/ai/references/tag-usage.md` for composition guidance.
+
 `notificationgroup` is implemented as `NotificationGroup` (plus
 `NotificationGroupHeading`): header with dismiss control, unread information with
 an ADS Outline Button, an ADS primary TabGroup, a free `children` slot for

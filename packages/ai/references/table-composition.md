@@ -25,7 +25,7 @@ and `TableEmpty` primitives. Do not build a parallel table from local controls.
 | --- | --- | --- |
 | Name with avatar, one line | `person` | Use `name`, optionally `initials`; e.g. employee. |
 | Name with secondary detail | `identity` | Use `name` and `supportingText`; e.g. leave type and category. |
-| Plain text, date, date range, number, duration | `value` | Format the value before passing it. Do not create a new pill just for a number. |
+| Plain text, date, date range, number, duration | `value` | Format the value before passing it. The text fills its cell and truncates with an ellipsis when necessary; the full value remains in its title. Do not create a new pill just for a number. |
 | Workflow state | `status` | Use `statusLabel` and an existing ADS Tag color through `tagColor`. Default is green soft. |
 | Category or compact label | `tag` | Use `tagLabel`; default is orange solid. Override with existing ADS `tagColor`/`tagVariant` only when the meaning calls for it. |
 | Edit, view, delete | `actions` | Supply meaningful localized action labels and handlers. |
@@ -37,6 +37,7 @@ approved → green soft, pending → orange soft, rejected → red soft. Do not 
 the color from arbitrary display text or use color as the only status cue. Keep
 the visible status label. A duration badge such as “5 gün” is a Tag cell only if
 the product treats duration as a labeled category; otherwise use `value`.
+For visual emphasis and badge use, follow `references/tag-usage.md`.
 
 ## Verify the composed table
 

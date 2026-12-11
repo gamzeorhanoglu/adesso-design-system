@@ -133,6 +133,10 @@
   white-space: nowrap;
 }
 
+.ads-table-cell.type-value .ads-table-cell-value {
+  flex: 1 1 0;
+}
+
 .ads-table-cell.type-person .ads-table-cell-value {
   flex: 1 1 0;
 }
