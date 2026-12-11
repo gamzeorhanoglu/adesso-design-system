@@ -33,7 +33,7 @@ export function TableHeaderCell({
     .join(" ");
   const content = (
     <>
-      <span className="ads-table-header-cell-label">{isActions ? "Actions" : label}</span>
+      <span className="ads-table-header-cell-label">{isActions && label === "Column label" ? "Actions" : label}</span>
       {sorting.sort === "ascending" && !isActions ? <ArrowUpIcon size="sm" /> : null}
       {sorting.sort === "descending" && !isActions ? <ArrowDownIcon size="sm" /> : null}
     </>

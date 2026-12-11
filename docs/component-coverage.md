@@ -120,7 +120,8 @@ The Table page is implemented as a composition family: `Table` (container),
 selection checkbox), `TableCell` (value, person, identity, status, tag, actions,
 checkbox; built from ADS Avatar, Tag, Button and Checkbox), `TableFooter`
 (pagination via ADS Pagination, or summary) and `TableEmpty` (no-results, no-items,
-error).
+error). See `packages/ai/references/table-composition.md` for cell selection, status colors, and
+column alignment.
 
 `Card-ExternalLink` is implemented as `CardExternalLink` with default/hover
 states, editable title and description, and an optional ADS Secondary Button

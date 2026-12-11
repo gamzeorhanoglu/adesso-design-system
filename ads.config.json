@@ -572,7 +572,9 @@
         "codeConnect": "code-connect/TableCell.figma.ts",
         "types": ["value", "person", "identity", "status", "tag", "actions", "checkbox"],
         "properties": {
-          "Type": ["value", "person", "identity", "status", "tag", "actions", "checkbox"]
+          "Type": ["value", "person", "identity", "status", "tag", "actions", "checkbox"],
+          "Tag Color": "tagColor (existing ADS Tag color)",
+          "Tag Variant": "tagVariant (existing ADS Tag variant)"
         },
         "primitives": ["Avatar", "Button", "Checkbox", "Tag"]
       },

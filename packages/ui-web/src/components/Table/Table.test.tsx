@@ -51,6 +51,32 @@ describe("Table family", () => {
     expect(screen.getByRole("checkbox", { name: "Select row" })).toBeInTheDocument();
   });
 
+  it("uses consistent column order and existing ADS status colors for a localized leave table", () => {
+    render(
+      <Table aria-label="İzinler">
+        <TableHeader selectable={false}>
+          <TableHeaderCell label="Çalışan" />
+          <TableHeaderCell label="Tür" />
+          <TableHeaderCell label="Durum" />
+          <TableHeaderCell sort="actions" label="İşlem" />
+        </TableHeader>
+        <TableRow selectable={false}>
+          <TableCell name="Elif Yıldız" type="person" />
+          <TableCell name="Yıllık izin" supportingText="Yıllık" type="identity" />
+          <TableCell statusLabel="Onay bekliyor" tagColor="orange" type="status" />
+          <TableCell type="actions" />
+        </TableRow>
+      </Table>
+    );
+
+    expect(screen.getAllByRole("columnheader").map((cell) => cell.textContent)).toEqual([
+      "Çalışan", "Tür", "Durum", "İşlem"
+    ]);
+    expect(screen.getByRole("row", { name: /Elif Yıldız/ }).querySelectorAll('[role="cell"]')).toHaveLength(4);
+    expect(screen.getByText("Onay bekliyor").closest(".ads-tag")).toHaveClass("color-orange", "variant-soft");
+    expect(screen.getByText("Elif Yıldız")).toHaveAttribute("title", "Elif Yıldız");
+  });
+
   it("reports row selection and supports selected, disabled, and non-selectable rows", () => {
     const onSelectedChange = vi.fn();
     const { rerender } = render(<TableRow onSelectedChange={onSelectedChange} />);

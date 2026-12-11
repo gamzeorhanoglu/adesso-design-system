@@ -4,6 +4,7 @@ import { Avatar } from "../Avatar/Avatar";
 import { Button } from "../Button/Button";
 import { Checkbox } from "../Checkbox/Checkbox";
 import { Tag } from "../Tag/Tag";
+import type { TagColor, TagVariant } from "../Tag/Tag";
 
 export type TableCellType = "value" | "person" | "identity" | "status" | "tag" | "actions" | "checkbox";
 
@@ -22,8 +23,12 @@ export interface TableCellProps extends HTMLAttributes<HTMLDivElement> {
   onView?: () => void;
   showAvatar?: boolean;
   statusLabel?: string;
+  /** Existing ADS Tag color for a status or tag cell. */
+  tagColor?: TagColor;
   supportingText?: string;
   tagLabel?: string;
+  /** Existing ADS Tag treatment; status defaults to soft, tag to solid. */
+  tagVariant?: TagVariant;
   type?: TableCellType;
   value?: string;
   viewLabel?: string;
@@ -54,8 +59,10 @@ export function TableCell({
   onView,
   showAvatar = true,
   statusLabel = "Lorem Ipsum",
+  tagColor,
   supportingText = "Product Designer",
   tagLabel = "Lorem Ipsum",
+  tagVariant,
   type = "value",
   value = "Value",
   viewLabel = "View",
@@ -66,29 +73,29 @@ export function TableCell({
 
   return (
     <div role="cell" {...props} className={classNames} data-type={type}>
-      {type === "value" ? <span className="ads-table-cell-value">{value}</span> : null}
+      {type === "value" ? <span className="ads-table-cell-value" title={value}>{value}</span> : null}
       {type === "person" ? (
         <>
           {showAvatar ? <Avatar aria-label={name} initials={avatarInitials} size="small" /> : null}
-          <span className="ads-table-cell-value">{name}</span>
+          <span className="ads-table-cell-value" title={name}>{name}</span>
         </>
       ) : null}
       {type === "identity" ? (
         <>
           {showAvatar ? <Avatar aria-label={name} initials={avatarInitials} size="small" /> : null}
           <span className="ads-table-cell-identity">
-            <span className="ads-table-cell-name">{name}</span>
-            <span className="ads-table-cell-supporting">{supportingText}</span>
+            <span className="ads-table-cell-name" title={name}>{name}</span>
+            <span className="ads-table-cell-supporting" title={supportingText}>{supportingText}</span>
           </span>
         </>
       ) : null}
       {type === "status" ? (
-        <Tag color="green" size="small" variant="soft">
+        <Tag color={tagColor ?? "green"} size="small" variant={tagVariant ?? "soft"}>
           {statusLabel}
         </Tag>
       ) : null}
       {type === "tag" ? (
-        <Tag color="orange" size="small" variant="solid">
+        <Tag color={tagColor ?? "orange"} size="small" variant={tagVariant ?? "solid"}>
           {tagLabel}
         </Tag>
       ) : null}

@@ -615,7 +615,9 @@ _native attrs: div · composes: Avatar, Button, Checkbox, Tag_
 - `showAvatar?`: `boolean` = `true`
 - `statusLabel?`: `string` = `"Lorem Ipsum"`
 - `supportingText?`: `string` = `"Product Designer"`
+- `tagColor?`: `"brand" | "neutral" | "green" | "red" | "orange"` — Existing ADS Tag color for a status or tag cell.
 - `tagLabel?`: `string` = `"Lorem Ipsum"`
+- `tagVariant?`: `"soft" | "solid"` — Existing ADS Tag treatment; status defaults to soft, tag to solid.
 - `type?`: `"value" | "checkbox" | "person" | "identity" | "status" | "tag" | "actions"` = `"value"`
 - `value?`: `string` = `"Value"`
 - `viewLabel?`: `string` = `"View"`

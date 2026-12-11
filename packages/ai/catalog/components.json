@@ -2616,10 +2616,18 @@
      "type": "string",
      "default": "\"Product Designer\""
     },
+    "tagColor": {
+     "optional": true,
+     "type": "\"brand\" | \"neutral\" | \"green\" | \"red\" | \"orange\""
+    },
     "tagLabel": {
      "optional": true,
      "type": "string",
      "default": "\"Lorem Ipsum\""
+    },
+    "tagVariant": {
+     "optional": true,
+     "type": "\"soft\" | \"solid\""
     },
     "type": {
      "optional": true,

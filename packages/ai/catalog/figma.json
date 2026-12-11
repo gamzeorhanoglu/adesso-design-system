@@ -558,7 +558,9 @@
     "componentSetNodeId": "2989:2553"
    },
    "propertyMap": {
-    "Type": "type"
+    "Type": "type",
+    "Tag Color": "tagColor",
+    "Tag Variant": "tagVariant"
    },
    "unmapped": []
   },

@@ -22,7 +22,9 @@ components. Values refer to props in `<ai>/catalog/layout.md`.
   - `CardKpi` is a fixed 361 px card: beside an open `Sidebar` use at most
     `Grid columns={2}` on desktop; on tablet and mobile use the fluid `CardStats`.
   - `Table` does not reflow; on mobile show at most 2–3 columns (drop secondary
-    columns with `isMobile`).
+    columns with `isMobile`). For cell selection, status color mapping, and
+    header/row alignment, read `references/table-composition.md` before building
+    any table. Preserve essential fields and report any omitted columns.
   - No hero, image or empty-state primitive beyond `TableEmpty`.
 
 ## Rhythm
