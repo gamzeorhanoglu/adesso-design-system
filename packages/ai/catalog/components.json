@@ -676,16 +676,6 @@
      "optional": true,
      "type": "(index: number) => void"
     },
-    "showDecrease": {
-     "optional": true,
-     "type": "boolean",
-     "default": "true"
-    },
-    "showIncrease": {
-     "optional": true,
-     "type": "boolean",
-     "default": "true"
-    },
     "showMore": {
      "optional": true,
      "type": "boolean",

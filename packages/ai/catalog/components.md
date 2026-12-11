@@ -109,10 +109,8 @@ _composes: Button_
 - `metrics?`: `CardKpiMetric[]`
 - `moreLabel?`: `string` = `"More options"`
 - `onMoreClick?`: `(index: number) => void`
-- `showDecrease?`: `boolean` = `true`
-- `showIncrease?`: `boolean` = `true`
 - `showMore?`: `boolean` = `true`
-- types: `CardKpiMetric { decrease?: string; description?: string; increase?: string; label?: string; value?: string }`
+- types: `CardKpiMetric { change?: string; description?: string; label?: string; trend?: CardKpiTrend; value?: string }`
 
 ### CardNewsBlog
 - `date?`: `string` = `"09/09/2026"`

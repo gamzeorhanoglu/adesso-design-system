@@ -132,9 +132,12 @@ column alignment.
 states, editable title and description, and an optional ADS Secondary Button
 action.
 
-`Card-KPI` is implemented as `CardKpi` with single/multiple amounts, editable
-metric label/value/description, optional more action and optional increase and
-decrease indicators, composed from ADS icons.
+`Card-KPI` is implemented as `CardKpi` with Single for one metric and Multiple
+for grouped related metrics with dividers. A metric has exactly one optional
+`trend`: green increase, red decrease, or none. Never show both directions for
+the same value. Three related KPIs should use Multiple; larger groups must
+remain readable or split into balanced rows. Several Single cards do not need
+a shared background simply to group them.
 
 `Card-News&Blog` is implemented as `CardNewsBlog` with blog/news types,
 default/hover states, editable date and title, and an optional category label.

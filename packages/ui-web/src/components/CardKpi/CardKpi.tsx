@@ -2,12 +2,13 @@ import { ArrowDownIcon, ArrowUpRightIcon, MoreVerticalIcon, UserIcon } from "@ad
 import type { HTMLAttributes } from "react";
 
 export type CardKpiAmount = "single" | "multiple";
+export type CardKpiTrend = "increase" | "decrease" | "none";
 
 export interface CardKpiMetric {
-  decrease?: string;
+  change?: string;
   description?: string;
-  increase?: string;
   label?: string;
+  trend?: CardKpiTrend;
   value?: string;
 }
 
@@ -16,16 +17,14 @@ export interface CardKpiProps extends HTMLAttributes<HTMLElement> {
   metrics?: CardKpiMetric[];
   moreLabel?: string;
   onMoreClick?: (index: number) => void;
-  showDecrease?: boolean;
-  showIncrease?: boolean;
   showMore?: boolean;
 }
 
 const defaultMetric: Required<CardKpiMetric> = {
-  decrease: "45%",
+  change: "45%",
   description: "Lorem ipsum dolor sit",
-  increase: "45%",
   label: "Lorem ipsum",
+  trend: "none",
   value: "99+ Lorem"
 };
 
@@ -35,12 +34,10 @@ export function CardKpi({
   metrics,
   moreLabel = "More options",
   onMoreClick,
-  showDecrease = true,
-  showIncrease = true,
   showMore = true,
   ...props
 }: CardKpiProps) {
-  const count = amount === "multiple" ? 3 : 1;
+  const count = amount === "multiple" ? Math.max(3, metrics?.length ?? 0) : 1;
   const items = Array.from({ length: count }, (_, index) => ({
     ...defaultMetric,
     ...metrics?.[index]
@@ -71,16 +68,16 @@ export function CardKpi({
             <p className="ads-card-kpi-value">{metric.value}</p>
             <div className="ads-card-kpi-meta">
               <p className="ads-card-kpi-description">{metric.description}</p>
-              {showIncrease ? (
+              {metric.trend === "increase" ? (
                 <span className="ads-card-kpi-change is-increase">
                   <ArrowUpRightIcon size="sm" />
-                  <span>{metric.increase}</span>
+                  <span>{metric.change}</span>
                 </span>
               ) : null}
-              {showDecrease ? (
+              {metric.trend === "decrease" ? (
                 <span className="ads-card-kpi-change is-decrease">
                   <ArrowDownIcon size="sm" />
-                  <span>{metric.decrease}</span>
+                  <span>{metric.change}</span>
                 </span>
               ) : null}
             </div>

@@ -52,7 +52,7 @@ export type { CardContentDevice, CardContentProps, CardContentState } from "./co
 export { CardExternalLink } from "./components/CardExternalLink/CardExternalLink";
 export type { CardExternalLinkProps, CardExternalLinkState } from "./components/CardExternalLink/CardExternalLink";
 export { CardKpi } from "./components/CardKpi/CardKpi";
-export type { CardKpiAmount, CardKpiMetric, CardKpiProps } from "./components/CardKpi/CardKpi";
+export type { CardKpiAmount, CardKpiMetric, CardKpiProps, CardKpiTrend } from "./components/CardKpi/CardKpi";
 export { CardNewsBlog } from "./components/CardNewsBlog/CardNewsBlog";
 export type { CardNewsBlogProps, CardNewsBlogState, CardNewsBlogType } from "./components/CardNewsBlog/CardNewsBlog";
 export { CardStats } from "./components/CardStats/CardStats";

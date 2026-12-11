@@ -333,6 +333,8 @@
           "Show Increase": "boolean",
           "Show Decrease": "boolean"
         },
+        "metricTrend": ["none", "increase", "decrease"],
+        "usage": "Choose one trend per metric. Multiple groups related KPIs with dividers; split cramped groups into balanced rows.",
         "primitives": []
       },
       "cardNewsBlog": {

@@ -105,11 +105,12 @@
    },
    "propertyMap": {
     "Amount": "amount",
-    "Show More": "showMore",
-    "Show Increase": "showIncrease",
-    "Show Decrease": "showDecrease"
+    "Show More": "showMore"
    },
-   "unmapped": []
+   "unmapped": [
+    "Show Increase",
+    "Show Decrease"
+   ]
   },
   "CardNewsBlog": {
    "nodes": {

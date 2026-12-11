@@ -89,8 +89,9 @@ Put the section action on the same row with
 Many components ship demo text as defaults (Lorem ipsum, "Button", "John Doe",
 "45%"). Set every visible text prop, or hide it with its `show*` prop;
 `ads-ai check` reports the ones it knows (`catalog/placeholder-defaults.json`).
-Toggles follow the data: e.g. `CardKpi showIncrease`/`showDecrease` only when the
-metric has that trend, `showMore={false}` without a menu action.
+Props follow the data: set each `CardKpi` metric's `trend` to `increase`,
+`decrease`, or `none` and its `change` text accordingly; never render both
+directions for one metric. Use `showMore={false}` without a menu action.
 
 ## Anti-patterns ("flat page" smells)
 

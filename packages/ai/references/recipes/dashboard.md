@@ -23,5 +23,7 @@ mobile: TopNavigation device="mobile" above the main Section (no Sidebar)
 Set `Sidebar errorItemLabel` (it renders a sign-out style item, e.g. "Sign out").
 Content: domain metrics with units and trends (`increase`/`decrease`), table
 cells mixing `person`, `status`, `tag`, `value` and `actions` types, dates relative
-to today. `CardKpi`: `showIncrease`/`showDecrease` only when the metric has that
-trend. Mobile: `heading-lg` h1, table reduced to 2–3 columns.
+to today. `CardKpi`: use one metric `trend` (`increase`, `decrease`, or `none`)
+and a matching `change` value. Use Multiple for three related metrics; split a
+cramped larger group into balanced rows. Mobile: `heading-lg` h1, table reduced
+to 2–3 columns.

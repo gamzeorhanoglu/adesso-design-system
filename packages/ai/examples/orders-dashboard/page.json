@@ -167,13 +167,12 @@
              "component": "CardKpi",
              "props": {
               "showMore": false,
-              "showDecrease": false,
-              "showIncrease": true,
               "metrics": [
                {
                 "label": "Açık siparişler",
                 "value": "128",
-                "increase": "+12%",
+                "trend": "increase",
+                "change": "+12%",
                 "description": "Geçen haftaya göre"
                }
               ]
@@ -183,13 +182,12 @@
              "component": "CardKpi",
              "props": {
               "showMore": false,
-              "showDecrease": false,
-              "showIncrease": true,
               "metrics": [
                {
                 "label": "Haftalık ciro",
                 "value": "₺412.600",
-                "increase": "+8%",
+                "trend": "increase",
+                "change": "+8%",
                 "description": "Geçen haftaya göre"
                }
               ]
@@ -199,13 +197,12 @@
              "component": "CardKpi",
              "props": {
               "showMore": false,
-              "showDecrease": false,
-              "showIncrease": true,
               "metrics": [
                {
                 "label": "Ortalama sepet",
                 "value": "₺1.664",
-                "increase": "+3%",
+                "trend": "increase",
+                "change": "+3%",
                 "description": "Geçen haftaya göre"
                }
               ]
@@ -215,13 +212,12 @@
              "component": "CardKpi",
              "props": {
               "showMore": false,
-              "showDecrease": false,
-              "showIncrease": true,
               "metrics": [
                {
                 "label": "Zamanında teslimat",
                 "value": "%96,4",
-                "increase": "+1,2 puan",
+                "trend": "increase",
+                "change": "+1,2 puan",
                 "description": "Geçen haftaya göre"
                }
               ]
