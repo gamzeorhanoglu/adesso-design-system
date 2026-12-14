@@ -4,163 +4,365 @@
   "next": "Upload",
   "migrationGuideLink": {
     "status": "completed",
-    "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md", "../ads-implementation-guideline/guides/migrating-existing-ui.md"],
+    "implementation": [
+      "../ads-implementation-guideline/README.md",
+      "../ads-implementation-guideline/prompts/add-to-existing-project.md",
+      "../ads-implementation-guideline/prompts/migrate-ui-batch.md",
+      "../ads-implementation-guideline/guides/migrating-existing-ui.md"
+    ],
     "remaining": "None. Guide-only navigation details, prompt links, and first-batch foundations verified. Commit 78014ff pushed to guide main."
   },
   "migrationNavigationMapping": {
     "status": "completed",
-    "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md", "../ads-implementation-guideline/guides/migrating-existing-ui.md"],
+    "implementation": [
+      "../ads-implementation-guideline/README.md",
+      "../ads-implementation-guideline/prompts/add-to-existing-project.md",
+      "../ads-implementation-guideline/prompts/migrate-ui-batch.md",
+      "../ads-implementation-guideline/guides/migrating-existing-ui.md"
+    ],
     "remaining": "None for documentation. First-batch icon and navigation mapping, adjacent ADS actions, and layout verification documented. Prompt parity and git diff --check passed. Commit 7dff531 pushed to guide main."
   },
   "migrationFirstBatch": {
     "status": "completed",
-    "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md", "../ads-implementation-guideline/guides/migrating-existing-ui.md"],
+    "implementation": [
+      "../ads-implementation-guideline/README.md",
+      "../ads-implementation-guideline/prompts/add-to-existing-project.md",
+      "../ads-implementation-guideline/prompts/migrate-ui-batch.md",
+      "../ads-implementation-guideline/guides/migrating-existing-ui.md"
+    ],
     "remaining": "None for documentation. First batch includes ADS color, typography/fonts, spacing, Navigation, Sidebar, and Page Header under one approval. Prompt parity and diff checks passed in commit 25ca01c."
   },
   "migrationScreenShellBatch": {
     "status": "completed",
-    "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md", "../ads-implementation-guideline/guides/migrating-existing-ui.md"],
+    "implementation": [
+      "../ads-implementation-guideline/README.md",
+      "../ads-implementation-guideline/prompts/add-to-existing-project.md",
+      "../ads-implementation-guideline/prompts/migrate-ui-batch.md",
+      "../ads-implementation-guideline/guides/migrating-existing-ui.md"
+    ],
     "remaining": "None for documentation. Screen-shell batching and partial progress documented, prompt parity and diff checked, and commit dc9cd6a pushed to guide main."
   },
   "migrationSimplification": {
     "status": "completed",
-    "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md", "../ads-implementation-guideline/guides/migrating-existing-ui.md"],
+    "implementation": [
+      "../ads-implementation-guideline/README.md",
+      "../ads-implementation-guideline/prompts/add-to-existing-project.md",
+      "../ads-implementation-guideline/prompts/migrate-ui-batch.md",
+      "../ads-implementation-guideline/guides/migrating-existing-ui.md"
+    ],
     "remaining": "None for documentation. Restored baseline migration workflow, removed platform/device fields, and specified UI and ADS visual token scope. Verified against baseline diff and pushed as aebd6c8."
   },
   "migrationAdaptations": {
     "status": "completed",
-    "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/guides/migrating-existing-ui.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md"],
+    "implementation": [
+      "../ads-implementation-guideline/README.md",
+      "../ads-implementation-guideline/guides/migrating-existing-ui.md",
+      "../ads-implementation-guideline/prompts/add-to-existing-project.md",
+      "../ads-implementation-guideline/prompts/migrate-ui-batch.md"
+    ],
     "remaining": "None for documentation. Closest published ADS variants, ADS compositions, and partial migration reporting documented. Prompt parity and git diff --check passed. Commit 9506f24 pushed to guide main."
   },
   "migrationPromptInputs": {
     "status": "completed",
-    "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md"],
+    "implementation": [
+      "../ads-implementation-guideline/README.md",
+      "../ads-implementation-guideline/prompts/add-to-existing-project.md"
+    ],
     "remaining": "None. Deliverable restored and platform/device inferred from existing product sources. Verified prompt parity and git diff --check. Commit 808e90b pushed to guide main."
   },
   "migrationLayoutVerification": {
     "status": "completed",
-    "implementation": ["../ads-implementation-guideline/guides/migrating-existing-ui.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md"],
+    "implementation": [
+      "../ads-implementation-guideline/guides/migrating-existing-ui.md",
+      "../ads-implementation-guideline/prompts/migrate-ui-batch.md"
+    ],
     "remaining": "None for documentation. git diff --check passed and commit f01216c was pushed to the guide repository's main branch."
   },
   "components": {
-    "Upload": {"status": "in_progress", "figma": ["5747:166", "5747:138", "5747:147", "5747:156"], "cache": null, "implementation": [], "remaining": "Figma source has Default, Hover, Uploaded variants and review instances. Figma-only deliverable verified visually. Code implementation, ads.config.json selector, Code Connect, and publication remain pending; do not use in consuming products yet."},
+    "Upload": {
+      "status": "in_progress",
+      "figma": [
+        "5747:166",
+        "5747:138",
+        "5747:147",
+        "5747:156"
+      ],
+      "cache": null,
+      "implementation": [],
+      "remaining": "Figma source has Default, Hover, Uploaded variants and review instances. Figma-only deliverable verified visually. Code implementation, ads.config.json selector, Code Connect, and publication remain pending; do not use in consuming products yet."
+    },
     "Dialog": {
       "status": "completed",
-      "figma": ["2322:1675", "2322:2002"],
+      "figma": [
+        "2322:1675",
+        "2322:2002"
+      ],
       "cache": "docs/figma-component-inventory.json",
-      "implementation": ["packages/ui-web/src/components/Dialog/Dialog.tsx", "packages/ui-web/src/components/Dialog/Dialog.test.tsx", "packages/ui-web/src/hooks/useDialogBehavior.ts", "packages/css/src/components/dialog.css"],
-      "codeConnect": ["code-connect/DesktopDialog.figma.ts", "code-connect/MobileDialog.figma.ts"],
+      "implementation": [
+        "packages/ui-web/src/components/Dialog/Dialog.tsx",
+        "packages/ui-web/src/components/Dialog/Dialog.test.tsx",
+        "packages/ui-web/src/hooks/useDialogBehavior.ts",
+        "packages/css/src/components/dialog.css"
+      ],
+      "codeConnect": [
+        "code-connect/DesktopDialog.figma.ts",
+        "code-connect/MobileDialog.figma.ts"
+      ],
       "remaining": "None. Verified with npm run check (160 tests passed) and ADS audit."
     },
     "Card-Content": {
       "status": "completed",
-      "figma": ["2332:1701"],
+      "figma": [
+        "2332:1701"
+      ],
       "cache": "docs/figma-component-inventory.json",
-      "implementation": ["packages/ui-web/src/components/CardContent/CardContent.tsx", "packages/css/src/components/card-content.css"],
-      "codeConnect": ["code-connect/CardContent.figma.ts"],
+      "implementation": [
+        "packages/ui-web/src/components/CardContent/CardContent.tsx",
+        "packages/css/src/components/card-content.css"
+      ],
+      "codeConnect": [
+        "code-connect/CardContent.figma.ts"
+      ],
       "remaining": "None. Verified with focused tests (3 passed), Code Connect check, TypeScript check, full npm run check, and ADS audit."
     },
     "Card-ExternalLink": {
       "status": "completed",
-      "figma": ["5561:427"],
+      "figma": [
+        "5561:427"
+      ],
       "cache": "docs/figma-component-inventory.json",
-      "implementation": ["packages/ui-web/src/components/CardExternalLink/CardExternalLink.tsx", "packages/css/src/components/card-external-link.css"],
-      "codeConnect": ["code-connect/CardExternalLink.figma.ts"],
+      "implementation": [
+        "packages/ui-web/src/components/CardExternalLink/CardExternalLink.tsx",
+        "packages/css/src/components/card-external-link.css"
+      ],
+      "codeConnect": [
+        "code-connect/CardExternalLink.figma.ts"
+      ],
       "remaining": "Verified with focused tests, full npm run check, and ADS audit."
     },
     "Card-KPI": {
       "status": "completed",
-      "figma": ["5423:3401"],
+      "figma": [
+        "5423:3401"
+      ],
       "cache": "docs/figma-component-inventory.json",
-      "implementation": ["packages/ui-web/src/components/CardKpi/CardKpi.tsx", "packages/css/src/components/card-kpi.css"],
-      "codeConnect": ["code-connect/CardKpi.figma.ts"],
+      "implementation": [
+        "packages/ui-web/src/components/CardKpi/CardKpi.tsx",
+        "packages/css/src/components/card-kpi.css"
+      ],
+      "codeConnect": [
+        "code-connect/CardKpi.figma.ts"
+      ],
       "remaining": "Verified with npm run build and full npm run check (168 tests). ADS audit skipped by user decision: audit-ads.mjs is outside the repo and no dist/ exists."
     },
     "Card-News&Blog": {
       "status": "completed",
-      "figma": ["3315:867"],
+      "figma": [
+        "3315:867"
+      ],
       "cache": "docs/figma-component-inventory.json",
-      "implementation": ["packages/ui-web/src/components/CardNewsBlog/CardNewsBlog.tsx", "packages/css/src/components/card-news-blog.css"],
-      "codeConnect": ["code-connect/CardNewsBlog.figma.ts"],
+      "implementation": [
+        "packages/ui-web/src/components/CardNewsBlog/CardNewsBlog.tsx",
+        "packages/css/src/components/card-news-blog.css"
+      ],
+      "codeConnect": [
+        "code-connect/CardNewsBlog.figma.ts"
+      ],
       "remaining": "Verified with npm run build, full npm run check (170 tests), and ADS audit on packages/ui-web/src, packages/css/src and apps/playground/src (audit-ads.mjs lives in ../.agents and dist/ does not exist)."
     },
     "Card-Stats": {
       "status": "completed",
-      "figma": ["2332:2146"],
+      "figma": [
+        "2332:2146"
+      ],
       "cache": "docs/figma-component-inventory.json",
-      "implementation": ["packages/ui-web/src/components/CardStats/CardStats.tsx", "packages/css/src/components/card-stats.css"],
-      "codeConnect": ["code-connect/CardStats.figma.ts"],
+      "implementation": [
+        "packages/ui-web/src/components/CardStats/CardStats.tsx",
+        "packages/css/src/components/card-stats.css"
+      ],
+      "codeConnect": [
+        "code-connect/CardStats.figma.ts"
+      ],
       "remaining": "Verified with npm run build, full npm run check (172 tests), and ADS audit on packages/ui-web/src, packages/css/src and apps/playground/src. All Cards page items are done; next is the first missing phase 4 item in the inventory."
     },
     "Notification/List": {
       "status": "completed",
-      "figma": ["5371:1513"],
+      "figma": [
+        "5371:1513"
+      ],
       "cache": "docs/figma-component-inventory.json",
-      "implementation": ["packages/ui-web/src/components/NotificationList/NotificationList.tsx", "packages/ui-web/src/hooks/useNotificationListActions.ts", "packages/css/src/components/notification-list.css"],
-      "codeConnect": ["code-connect/NotificationList.figma.ts"],
+      "implementation": [
+        "packages/ui-web/src/components/NotificationList/NotificationList.tsx",
+        "packages/ui-web/src/hooks/useNotificationListActions.ts",
+        "packages/css/src/components/notification-list.css"
+      ],
+      "codeConnect": [
+        "code-connect/NotificationList.figma.ts"
+      ],
       "remaining": "Verified with npm run build, full npm run check (177 tests), ADS audit on source folders, and playground geometry/visual comparison against the Figma screenshot. Figma MCP call limit was reached before the unread-dot layer could be inspected: the dot (8px, top-right of the bell) is estimated from the screenshot. Known repo issue: generated typography tokens (line-height as px, font-weight as strings like \"Bold\") are invalid CSS; Card-KPI, Card-News&Blog, Card-Stats and Notification/List use unitless line-height and numeric weights instead. Card-Content and Card-ExternalLink now use the same literal values; the root cause (invalid generated tokens) still needs a fix in the token build."
     },
     "Notification/Message": {
       "status": "completed",
-      "figma": ["2739:180"],
+      "figma": [
+        "2739:180"
+      ],
       "cache": "docs/figma-component-inventory.json",
-      "implementation": ["packages/ui-web/src/components/NotificationMessage/NotificationMessage.tsx", "packages/css/src/components/notification-message.css"],
-      "codeConnect": ["code-connect/NotificationMessage.figma.ts"],
+      "implementation": [
+        "packages/ui-web/src/components/NotificationMessage/NotificationMessage.tsx",
+        "packages/css/src/components/notification-message.css"
+      ],
+      "codeConnect": [
+        "code-connect/NotificationMessage.figma.ts"
+      ],
       "remaining": "Verified with npm run build, full npm run check (180 tests), ADS audit on source folders, and playground size/visual comparison against the Figma screenshot (desktop 400x150, mobile 320). Design was fetched with the adesso.com.tr Figma connector; the other Figma connector is signed in with a View-seat account that hit the MCP call limit."
     },
     "notificationgroup": {
       "status": "completed",
-      "figma": ["5374:4141"],
+      "figma": [
+        "5374:4141"
+      ],
       "cache": "docs/figma-component-inventory.json",
-      "implementation": ["packages/ui-web/src/components/NotificationGroup/NotificationGroup.tsx", "packages/css/src/components/notification-group.css"],
-      "codeConnect": ["code-connect/NotificationGroup.figma.ts"],
+      "implementation": [
+        "packages/ui-web/src/components/NotificationGroup/NotificationGroup.tsx",
+        "packages/css/src/components/notification-group.css"
+      ],
+      "codeConnect": [
+        "code-connect/NotificationGroup.figma.ts"
+      ],
       "remaining": "Verified with npm run build, full npm run check (183 tests), ADS audit on source folders, and playground comparison against the Figma screenshot (602px panel). Composes ADS Button, TabGroup and NotificationList; items are passed as children. Figma Code Connect mentions BellIcon showBadge, which does not exist in @ads/icons; the unread dot remains the estimated CSS dot from Notification/List. Note: the playground serves @ads/ui-web from the build output, so run npm run build before previewing component changes. Next is the first missing phase 4 item (Toasts: Messages)."
     },
     "Messages": {
       "status": "completed",
-      "figma": ["2714:49"],
+      "figma": [
+        "2714:49"
+      ],
       "cache": "docs/figma-component-inventory.json",
-      "implementation": ["packages/ui-web/src/components/ToastMessage/ToastMessage.tsx", "packages/css/src/components/toast-message.css"],
-      "codeConnect": ["code-connect/ToastMessage.figma.ts"],
+      "implementation": [
+        "packages/ui-web/src/components/ToastMessage/ToastMessage.tsx",
+        "packages/css/src/components/toast-message.css"
+      ],
+      "codeConnect": [
+        "code-connect/ToastMessage.figma.ts"
+      ],
       "remaining": "Verified with npm run build, full npm run check (189 tests), ADS audit on source folders, and playground comparison against the Figma screenshot (4 types x desktop 400px / mobile 320px). Implemented as ToastMessage. All phase 4 items are done; next is the first missing phase 5 item (Carousel: Desktop/Carousel)."
     },
     "Carousel": {
       "status": "completed",
-      "figma": ["2497:1153", "2526:837"],
+      "figma": [
+        "2497:1153",
+        "2526:837"
+      ],
       "cache": "docs/figma-component-inventory.json",
-      "implementation": ["packages/ui-web/src/components/Carousel/Carousel.tsx", "packages/css/src/components/carousel.css"],
-      "codeConnect": ["code-connect/Carousel.figma.ts", "code-connect/CarouselMobile.figma.ts"],
+      "implementation": [
+        "packages/ui-web/src/components/Carousel/Carousel.tsx",
+        "packages/css/src/components/carousel.css"
+      ],
+      "codeConnect": [
+        "code-connect/Carousel.figma.ts",
+        "code-connect/CarouselMobile.figma.ts"
+      ],
       "remaining": "Desktop/Carousel and Mobile/Carousel implemented as one Carousel with a device prop. Verified with npm run build, full npm run check (192 tests), ADS audit on source folders, and playground size/typography check against Figma (1440x720, 393x720). The Figma sample slide image (one 2560x1440 JPEG used by both devices, ~582 KB, downloaded with user approval) is bundled as packages/ui-web/src/assets/carousel-image-1.jpeg and is the default imageSrc; mobile uses object-position 85% to match the Figma crop. Next is the Partner Logo Grid group (Logo Asset / Akbank, Logo Tile, Partner Logo Grid/6)."
     },
     "Partner Logo Grid": {
       "status": "completed",
-      "figma": ["2947:37", "2948:36", "2948:2420"],
+      "figma": [
+        "2947:37",
+        "2948:36",
+        "2948:2420"
+      ],
       "cache": "docs/figma-component-inventory.json",
-      "implementation": ["packages/ui-web/src/components/LogoAsset/LogoAsset.tsx", "packages/ui-web/src/components/LogoTile/LogoTile.tsx", "packages/ui-web/src/components/PartnerLogoGrid/PartnerLogoGrid.tsx", "packages/css/src/components/logo-asset.css", "packages/css/src/components/logo-tile.css", "packages/css/src/components/partner-logo-grid.css"],
-      "codeConnect": ["code-connect/LogoAsset.figma.ts", "code-connect/LogoTile.figma.ts", "code-connect/PartnerLogoGrid.figma.ts"],
+      "implementation": [
+        "packages/ui-web/src/components/LogoAsset/LogoAsset.tsx",
+        "packages/ui-web/src/components/LogoTile/LogoTile.tsx",
+        "packages/ui-web/src/components/PartnerLogoGrid/PartnerLogoGrid.tsx",
+        "packages/css/src/components/logo-asset.css",
+        "packages/css/src/components/logo-tile.css",
+        "packages/css/src/components/partner-logo-grid.css"
+      ],
+      "codeConnect": [
+        "code-connect/LogoAsset.figma.ts",
+        "code-connect/LogoTile.figma.ts",
+        "code-connect/PartnerLogoGrid.figma.ts"
+      ],
       "remaining": "Verified with npm run build, full npm run check (196 tests), ADS audit on source folders, and playground checks (tile 184x112, default luminosity/72% opacity vs hover original, grid wraps and centers). By user decision ('dummy logo ekle') the Akbank artwork is NOT downloaded: packages/ui-web/src/assets/partner-logo-placeholder.svg is a neutral placeholder and real logos are passed via src/logoSrc. Logo Tile hover treatment follows the Figma description (original logo, no blend/opacity); the Logo Tile variants were not fetched individually. Next is the Table group (Table, Table/Cell, Table/Empty, Table/Footer, Table/Header Cell, Table/Row, Header)."
     },
     "Table": {
       "status": "completed",
-      "figma": ["2992:2895", "2988:2508", "2987:2505", "2989:2553", "2990:2669", "2991:218", "2996:3110"],
+      "figma": [
+        "2992:2895",
+        "2988:2508",
+        "2987:2505",
+        "2989:2553",
+        "2990:2669",
+        "2991:218",
+        "2996:3110"
+      ],
       "cache": "docs/figma-component-inventory.json",
-      "implementation": ["packages/ui-web/src/components/Table/Table.tsx", "packages/ui-web/src/components/TableHeader/TableHeader.tsx", "packages/ui-web/src/components/TableHeaderCell/TableHeaderCell.tsx", "packages/ui-web/src/components/TableRow/TableRow.tsx", "packages/ui-web/src/components/TableCell/TableCell.tsx", "packages/ui-web/src/components/TableFooter/TableFooter.tsx", "packages/ui-web/src/components/TableEmpty/TableEmpty.tsx", "packages/ui-web/src/hooks/useTableHeaderSort.ts", "packages/css/src/components/table.css"],
-      "codeConnect": ["code-connect/Table.figma.ts", "code-connect/TableHeader.figma.ts", "code-connect/TableHeaderCell.figma.ts", "code-connect/TableRow.figma.ts", "code-connect/TableCell.figma.ts", "code-connect/TableFooter.figma.ts", "code-connect/TableEmpty.figma.ts"],
+      "implementation": [
+        "packages/ui-web/src/components/Table/Table.tsx",
+        "packages/ui-web/src/components/TableHeader/TableHeader.tsx",
+        "packages/ui-web/src/components/TableHeaderCell/TableHeaderCell.tsx",
+        "packages/ui-web/src/components/TableRow/TableRow.tsx",
+        "packages/ui-web/src/components/TableCell/TableCell.tsx",
+        "packages/ui-web/src/components/TableFooter/TableFooter.tsx",
+        "packages/ui-web/src/components/TableEmpty/TableEmpty.tsx",
+        "packages/ui-web/src/hooks/useTableHeaderSort.ts",
+        "packages/css/src/components/table.css"
+      ],
+      "codeConnect": [
+        "code-connect/Table.figma.ts",
+        "code-connect/TableHeader.figma.ts",
+        "code-connect/TableHeaderCell.figma.ts",
+        "code-connect/TableRow.figma.ts",
+        "code-connect/TableCell.figma.ts",
+        "code-connect/TableFooter.figma.ts",
+        "code-connect/TableEmpty.figma.ts"
+      ],
       "remaining": "Whole Table page implemented as a composition family (Table container, TableHeader, TableHeaderCell, TableRow, TableCell, TableFooter, TableEmpty) on top of ADS Checkbox, Avatar, Tag, Button and Pagination; header sort cycling lives in useTableHeaderSort. Verified with npm run build, full npm run check (203 tests), ADS audit on source folders, and playground measurements/visual comparison with the Figma screenshot (header 56, row 64, footer 64, empty 320; selected/hover/disabled backgrounds). Notes: Table is a container (children), so Figma's State/Show Footer are expressed by composition; the Figma Header node is exported as TableHeader to avoid clashing with the Brand Header; table footer pagination items are made transparent inside .ads-table-footer to match Figma. Only Brand Footer and Brand Header remain (phase 6)."
     },
     "Layout-Primitives": {
       "status": "completed",
-      "figma": ["5683:202", "5683:137", "5683:273", "5683:430", "5683:129"],
+      "figma": [
+        "5683:202",
+        "5683:137",
+        "5683:273",
+        "5683:430",
+        "5683:129"
+      ],
       "cache": "docs/figma-component-inventory.json",
-      "implementation": ["packages/ui-web/src/components/Section/Section.tsx", "packages/ui-web/src/components/Container/Container.tsx", "packages/ui-web/src/components/Stack/Stack.tsx", "packages/ui-web/src/components/Grid/Grid.tsx", "packages/css/src/components/section.css", "packages/css/src/components/container.css", "packages/css/src/components/stack.css", "packages/css/src/components/grid.css"],
-      "codeConnect": ["code-connect/Section.figma.ts", "code-connect/Container.figma.ts", "code-connect/Stack.figma.ts", "code-connect/Grid.figma.ts"],
+      "implementation": [
+        "packages/ui-web/src/components/Section/Section.tsx",
+        "packages/ui-web/src/components/Container/Container.tsx",
+        "packages/ui-web/src/components/Stack/Stack.tsx",
+        "packages/ui-web/src/components/Grid/Grid.tsx",
+        "packages/css/src/components/section.css",
+        "packages/css/src/components/container.css",
+        "packages/css/src/components/stack.css",
+        "packages/css/src/components/grid.css"
+      ],
+      "codeConnect": [
+        "code-connect/Section.figma.ts",
+        "code-connect/Container.figma.ts",
+        "code-connect/Stack.figma.ts",
+        "code-connect/Grid.figma.ts"
+      ],
       "remaining": "Implemented on branch feat/ads-layout-primitives (uncommitted, pending ADS admin review). Figma page Layout (5683:112) holds Section (16 variants), Container (2), Stack (10), Grid (12) plus documentation-only Slot. Presentation-only components, no new tokens: surfaces map to --ads-color-background-page/surface/raised/inset, spacing to layout/scale. Container sets no max width (consumer decides). Verified with full npm run check (230 tests). Code Connect templates not yet published (npm run code-connect:publish)."
     },
     "Page-Header": {
       "status": "completed",
-      "figma": ["5696:2859", "5701:25", "5701:66"],
-      "implementation": ["packages/ui-web/src/components/PageHeader/PageHeader.tsx", "packages/ui-web/src/components/PageHeader/PageHeader.test.tsx", "packages/css/src/components/page-header.css"],
-      "codeConnect": ["code-connect/PageHeader.figma.ts"],
+      "figma": [
+        "5696:2859",
+        "5701:25",
+        "5701:66"
+      ],
+      "implementation": [
+        "packages/ui-web/src/components/PageHeader/PageHeader.tsx",
+        "packages/ui-web/src/components/PageHeader/PageHeader.test.tsx",
+        "packages/css/src/components/page-header.css"
+      ],
+      "codeConnect": [
+        "code-connect/PageHeader.figma.ts"
+      ],
       "remaining": "Figma component 5701:25 (Breadcrumb + title left, actions right; 12/16 padding, bottom border, heading-sm title) implemented as PageHeader with title, titleAs, breadcrumb and actions slots composed from ADS Text, Breadcrumb, Button icon-only and Avatar. Verified with npm run ai:build and full npm run check (276 tests). Code Connect template not yet published (npm run code-connect:publish); template property names (Title, Show Breadcrumb/Notifications/Settings/Avatar) follow the Figma design context and should be confirmed on publish."
     },
     "inventoryPending": {
@@ -168,18 +370,217 @@
       "source": "docs/figma-component-inventory.json",
       "remaining": "None. All required components are implemented. Brand Footer (134:735) and Brand Header (3192:10) are intentionally not implemented: by user decision they only exist for the Figma file structure, so their inventory status stays 'missing' on purpose."
     },
-    "Typography-Token-Output": {"status": "completed", "implementation": ["scripts/build-figma-tokens.mjs", "packages/tokens/src/generated/figma.css"], "remaining": "None. Token build now emits unitless line heights and opacities, numeric font weights (Light 300, Regular 400, Medium 500, Bold 700; italic styles map to the same weight) and rounded floats. Verified with npm run check (230 tests). Components that hardcoded literal line-height/weight because of this bug can now switch to the typography tokens."},
-    "Layout-Extensions": {"status": "completed", "approved": "2026-12-01 by design owner: Stack align/justify/wrap; Grid columns 6/12, GridItem span 1-12, ratios 8-4/4-8/9-3/3-9; Text component over existing text/<role> typography variables; breakpoint tokens 768/1200 px; Container max-width tokens narrow 720 / default 1200 / wide 1440.", "figma": ["5687:286", "5687:287", "5687:288", "5687:289", "5687:290", "5683:273", "5683:430", "5683:137", "5687:661", "5687:718"], "cache": "docs/figma-component-inventory.json", "implementation": ["packages/tokens/src/figma.tokens.json", "packages/ui-web/src/components/Stack/Stack.tsx", "packages/ui-web/src/components/Grid/Grid.tsx", "packages/ui-web/src/components/GridItem/GridItem.tsx", "packages/ui-web/src/components/Text/Text.tsx", "packages/ui-web/src/components/Container/Container.tsx", "packages/css/src/components/stack.css", "packages/css/src/components/grid.css", "packages/css/src/components/grid-item.css", "packages/css/src/components/text.css", "packages/css/src/components/container.css"], "codeConnect": ["code-connect/Stack.figma.ts", "code-connect/Grid.figma.ts", "code-connect/Container.figma.ts", "code-connect/GridItem.figma.ts", "code-connect/Text.figma.ts"], "remaining": "None. Figma: 4 size primitives and 5 Layout variables (breakpoint tablet/desktop, container narrow/default/wide) added and exported (900 variables); Stack set has sparse Align/Justify/Wrap variants (18), Grid has Columns 6/12 and Ratio (22), Container has Size (5), new GridItem (12) and Text (28) sets. Verified with npm run check (262 tests). Code Connect templates are not yet published (npm run code-connect:publish)."},
-    "AI-Composition-Kit": {"status": "completed", "implementation": ["packages/ai", "scripts/build-ai-catalog.mjs"], "remaining": "None for v1. Tool-neutral page composition kit: generated catalog (74 components, 280 icons, placeholder defaults), 4 roles, composition rules, 6 recipes, imagery rules, ads-ai init/check/selftest, adapters for Claude, Gemini and Codex (AGENTS.md). Verified with npm run check and a quick-mode orders dashboard rendered at 1440/900/375 (no horizontal overflow at 375/900/1200 after the useBreakpoint and Section fixes). Open: imagery art direction needs design approval; @ads/ai is private and not yet published."},
-    "Hook-useBreakpoint": {"status": "completed", "approved": "2026-12-01 by design owner (useBreakpoint for responsive app shells).", "variables": ["layout/breakpoint/tablet", "layout/breakpoint/desktop"], "implementation": ["packages/ui-web/src/hooks/useBreakpoint.ts", "packages/ui-web/src/hooks/useBreakpoint.test.tsx", "packages/css/src/components/section.css"], "remaining": "None. useBreakpoint returns breakpoint/device from matchMedia (SSR fallback), values validated against the breakpoint tokens. Section gained min-width: 0 so it shrinks beside a Sidebar. Recipes switch Sidebar to mobile TopNavigation below 768 px and CardKpi to CardStats below 1200 px. Verified in the playground at 375/900/1200/1440 and with npm run check."},
-    "Implementation-Guide-Migration": {"status": "completed", "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/guides/migrating-existing-ui.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md"], "remaining": "None. Migration prompt no longer asks for a deliverable; Figma migration now requires published ADS library enablement, real ADS instances, ADS variable/style bindings, preservation rules, honest unsupported-operation reporting, and link evidence. Verified with git diff --check and targeted prompt assertions; commit 1988afa was pushed to ads-implementation-guideline main."}
+    "Typography-Token-Output": {
+      "status": "completed",
+      "implementation": [
+        "scripts/build-figma-tokens.mjs",
+        "packages/tokens/src/generated/figma.css"
+      ],
+      "remaining": "None. Token build now emits unitless line heights and opacities, numeric font weights (Light 300, Regular 400, Medium 500, Bold 700; italic styles map to the same weight) and rounded floats. Verified with npm run check (230 tests). Components that hardcoded literal line-height/weight because of this bug can now switch to the typography tokens."
+    },
+    "Layout-Extensions": {
+      "status": "completed",
+      "approved": "2026-12-01 by design owner: Stack align/justify/wrap; Grid columns 6/12, GridItem span 1-12, ratios 8-4/4-8/9-3/3-9; Text component over existing text/<role> typography variables; breakpoint tokens 768/1200 px; Container max-width tokens narrow 720 / default 1200 / wide 1440.",
+      "figma": [
+        "5687:286",
+        "5687:287",
+        "5687:288",
+        "5687:289",
+        "5687:290",
+        "5683:273",
+        "5683:430",
+        "5683:137",
+        "5687:661",
+        "5687:718"
+      ],
+      "cache": "docs/figma-component-inventory.json",
+      "implementation": [
+        "packages/tokens/src/figma.tokens.json",
+        "packages/ui-web/src/components/Stack/Stack.tsx",
+        "packages/ui-web/src/components/Grid/Grid.tsx",
+        "packages/ui-web/src/components/GridItem/GridItem.tsx",
+        "packages/ui-web/src/components/Text/Text.tsx",
+        "packages/ui-web/src/components/Container/Container.tsx",
+        "packages/css/src/components/stack.css",
+        "packages/css/src/components/grid.css",
+        "packages/css/src/components/grid-item.css",
+        "packages/css/src/components/text.css",
+        "packages/css/src/components/container.css"
+      ],
+      "codeConnect": [
+        "code-connect/Stack.figma.ts",
+        "code-connect/Grid.figma.ts",
+        "code-connect/Container.figma.ts",
+        "code-connect/GridItem.figma.ts",
+        "code-connect/Text.figma.ts"
+      ],
+      "remaining": "None. Figma: 4 size primitives and 5 Layout variables (breakpoint tablet/desktop, container narrow/default/wide) added and exported (900 variables); Stack set has sparse Align/Justify/Wrap variants (18), Grid has Columns 6/12 and Ratio (22), Container has Size (5), new GridItem (12) and Text (28) sets. Verified with npm run check (262 tests). Code Connect templates are not yet published (npm run code-connect:publish)."
+    },
+    "AI-Composition-Kit": {
+      "status": "completed",
+      "implementation": [
+        "packages/ai",
+        "scripts/build-ai-catalog.mjs"
+      ],
+      "remaining": "None for v1. Tool-neutral page composition kit: generated catalog (74 components, 280 icons, placeholder defaults), 4 roles, composition rules, 6 recipes, imagery rules, ads-ai init/check/selftest, adapters for Claude, Gemini and Codex (AGENTS.md). Verified with npm run check and a quick-mode orders dashboard rendered at 1440/900/375 (no horizontal overflow at 375/900/1200 after the useBreakpoint and Section fixes). Open: imagery art direction needs design approval; @ads/ai is private and not yet published."
+    },
+    "Hook-useBreakpoint": {
+      "status": "completed",
+      "approved": "2026-12-01 by design owner (useBreakpoint for responsive app shells).",
+      "variables": [
+        "layout/breakpoint/tablet",
+        "layout/breakpoint/desktop"
+      ],
+      "implementation": [
+        "packages/ui-web/src/hooks/useBreakpoint.ts",
+        "packages/ui-web/src/hooks/useBreakpoint.test.tsx",
+        "packages/css/src/components/section.css"
+      ],
+      "remaining": "None. useBreakpoint returns breakpoint/device from matchMedia (SSR fallback), values validated against the breakpoint tokens. Section gained min-width: 0 so it shrinks beside a Sidebar. Recipes switch Sidebar to mobile TopNavigation below 768 px and CardKpi to CardStats below 1200 px. Verified in the playground at 375/900/1200/1440 and with npm run check."
+    },
+    "Implementation-Guide-Migration": {
+      "status": "completed",
+      "implementation": [
+        "../ads-implementation-guideline/README.md",
+        "../ads-implementation-guideline/guides/migrating-existing-ui.md",
+        "../ads-implementation-guideline/prompts/add-to-existing-project.md",
+        "../ads-implementation-guideline/prompts/migrate-ui-batch.md"
+      ],
+      "remaining": "None. Migration prompt no longer asks for a deliverable; Figma migration now requires published ADS library enablement, real ADS instances, ADS variable/style bindings, preservation rules, honest unsupported-operation reporting, and link evidence. Verified with git diff --check and targeted prompt assertions; commit 1988afa was pushed to ads-implementation-guideline main."
+    }
   },
-  "figmaSync20261210": {"status": "completed", "figma": ["2332:1701", "2332:2146", "5561:427", "5701:25", "2021:1745"], "implementation": ["packages/css/src/components/card-content.css", "packages/css/src/components/card-stats.css", "packages/css/src/components/page-header.css", "packages/tokens/src/figma.tokens.json", "packages/icons/src/createAdsIcon.tsx", "packages/css/src/components/icon.css"], "remaining": "None. Content and Stats cards fill their parent; Page Header 16px padding; tinted primary description includes icon groups. External Link inspected and matches. Six icon variants gain opt-in proportional shrink. npm run check passed (277 tests), ADS audits passed."},
-  "tableComposition20261211": {"status": "completed", "figma": ["2992:2895", "2988:2508", "2987:2505", "2989:2553", "2990:2669"], "implementation": ["AGENTS.md", "packages/ai/references/table-composition.md", "packages/ai/references/composition.md", "packages/css/src/components/table.css", "packages/ui-web/src/components/TableCell/TableCell.tsx", "packages/ui-web/src/components/TableHeaderCell/TableHeaderCell.tsx", "ads.config.json", "packages/ui-web/src/components/Table/Table.test.tsx"], "remaining": "None. Header and row action columns share 140px right alignment; body cells use existing Tag colors and variants; localized action header, truncation titles, and cell selection guidance verified with npm run check (278 tests) and ADS audit."},
-  "figmaTagsTableValue20261211": {"status": "completed", "figma": ["2768:2266", "2779:2953", "2989:344"], "implementation": ["packages/ai/references/tag-usage.md", "packages/ai/references/table-composition.md", "packages/ai/references/composition.md", "packages/css/src/components/table.css", "docs/component-coverage.md"], "remaining": "None. Soft/Solid Figma descriptions transferred to composition guidance. Tag dimensions and variables verified against existing code; no token or Tag component change required. Table value now fills its cell and ellipsizes, matching Figma. Verified with npm run check and ADS audit."},
-  "figmaKpi20261211": {"status": "completed", "figma": ["5423:3401", "5423:3357", "5423:3402"], "implementation": ["packages/ui-web/src/components/CardKpi/CardKpi.tsx", "packages/ui-web/src/components/CardKpi/CardKpi.test.tsx", "code-connect/CardKpi.figma.ts", "ads.config.json", "packages/ai/references/composition.md", "packages/ai/references/recipes/dashboard.md", "docs/component-coverage.md"], "remaining": "None in code. Metric trend is a single increase/decrease/none value; Multiple defaults to three and supports extra supplied metrics. Figma source still exposes independent Show Increase/Show Decrease toggles that can both be enabled; Code Connect maps that invalid combination to none. npm run check (279 tests), AI example validation and ADS audit passed."},
-  "figmaPageLayoutQA20261214": {"status": "completed", "implementation": ["../ads-implementation-guideline/guides/common-rules.md", "../ads-implementation-guideline/guides/page-composition.md"], "remaining": "None for guide. Figma wrapper clipping and heading-description Auto Layout spacing checks documented; existing Figma files are not modified."},
-  "websiteGradientGuidance20261214": {"status": "completed", "figma": ["ADS published Color Styles: gradient-2", "gradient-3", "gradient-4", "gradient-5"], "implementation": ["../ads-implementation-guideline/guides/common-rules.md", "../ads-implementation-guideline/guides/page-composition.md"], "remaining": "Guide updated for Figma style use and code parity. Gradient export/mapping in ADS code is not implemented; existing ADS components unchanged."},
-  "gradientStyles20261214": {"status": "completed", "figma": ["gradient-1/vertical", "gradient-1/horizontal", "gradient-1/diagonal", "gradient-2", "gradient-3", "gradient-4", "gradient-5"], "implementation": ["packages/tokens/src/figma.gradients.json", "packages/tokens/src/figma.gradients.test.ts", "scripts/build-figma-tokens.mjs", "packages/tokens/src/generated/figma.css", "packages/tokens/src/generated/figma.resolved.json", "ads.config.json", "docs/page-composition.md"], "remaining": "None for gradient style token mapping. Figma style keys and paint stops inspected; npm run check passed (280 tests), ADS audit passed. Published Button/Card variants are unchanged."},
-  "policy": "Use cached inventory; inspect only tracked incomplete items. Update this file after each implementation."
+  "figmaSync20261210": {
+    "status": "completed",
+    "figma": [
+      "2332:1701",
+      "2332:2146",
+      "5561:427",
+      "5701:25",
+      "2021:1745"
+    ],
+    "implementation": [
+      "packages/css/src/components/card-content.css",
+      "packages/css/src/components/card-stats.css",
+      "packages/css/src/components/page-header.css",
+      "packages/tokens/src/figma.tokens.json",
+      "packages/icons/src/createAdsIcon.tsx",
+      "packages/css/src/components/icon.css"
+    ],
+    "remaining": "None. Content and Stats cards fill their parent; Page Header 16px padding; tinted primary description includes icon groups. External Link inspected and matches. Six icon variants gain opt-in proportional shrink. npm run check passed (277 tests), ADS audits passed."
+  },
+  "tableComposition20261211": {
+    "status": "completed",
+    "figma": [
+      "2992:2895",
+      "2988:2508",
+      "2987:2505",
+      "2989:2553",
+      "2990:2669"
+    ],
+    "implementation": [
+      "AGENTS.md",
+      "packages/ai/references/table-composition.md",
+      "packages/ai/references/composition.md",
+      "packages/css/src/components/table.css",
+      "packages/ui-web/src/components/TableCell/TableCell.tsx",
+      "packages/ui-web/src/components/TableHeaderCell/TableHeaderCell.tsx",
+      "ads.config.json",
+      "packages/ui-web/src/components/Table/Table.test.tsx"
+    ],
+    "remaining": "None. Header and row action columns share 140px right alignment; body cells use existing Tag colors and variants; localized action header, truncation titles, and cell selection guidance verified with npm run check (278 tests) and ADS audit."
+  },
+  "figmaTagsTableValue20261211": {
+    "status": "completed",
+    "figma": [
+      "2768:2266",
+      "2779:2953",
+      "2989:344"
+    ],
+    "implementation": [
+      "packages/ai/references/tag-usage.md",
+      "packages/ai/references/table-composition.md",
+      "packages/ai/references/composition.md",
+      "packages/css/src/components/table.css",
+      "docs/component-coverage.md"
+    ],
+    "remaining": "None. Soft/Solid Figma descriptions transferred to composition guidance. Tag dimensions and variables verified against existing code; no token or Tag component change required. Table value now fills its cell and ellipsizes, matching Figma. Verified with npm run check and ADS audit."
+  },
+  "figmaKpi20261211": {
+    "status": "completed",
+    "figma": [
+      "5423:3401",
+      "5423:3357",
+      "5423:3402"
+    ],
+    "implementation": [
+      "packages/ui-web/src/components/CardKpi/CardKpi.tsx",
+      "packages/ui-web/src/components/CardKpi/CardKpi.test.tsx",
+      "code-connect/CardKpi.figma.ts",
+      "ads.config.json",
+      "packages/ai/references/composition.md",
+      "packages/ai/references/recipes/dashboard.md",
+      "docs/component-coverage.md"
+    ],
+    "remaining": "None in code. Metric trend is a single increase/decrease/none value; Multiple defaults to three and supports extra supplied metrics. Figma source still exposes independent Show Increase/Show Decrease toggles that can both be enabled; Code Connect maps that invalid combination to none. npm run check (279 tests), AI example validation and ADS audit passed."
+  },
+  "figmaPageLayoutQA20261214": {
+    "status": "completed",
+    "implementation": [
+      "../ads-implementation-guideline/guides/common-rules.md",
+      "../ads-implementation-guideline/guides/page-composition.md"
+    ],
+    "remaining": "None for guide. Figma wrapper clipping and heading-description Auto Layout spacing checks documented; existing Figma files are not modified."
+  },
+  "websiteGradientGuidance20261214": {
+    "status": "completed",
+    "figma": [
+      "ADS published Color Styles: gradient-2",
+      "gradient-3",
+      "gradient-4",
+      "gradient-5"
+    ],
+    "implementation": [
+      "../ads-implementation-guideline/guides/common-rules.md",
+      "../ads-implementation-guideline/guides/page-composition.md"
+    ],
+    "remaining": "Guide updated for Figma style use and code parity. Gradient export/mapping in ADS code is not implemented; existing ADS components unchanged."
+  },
+  "gradientStyles20261214": {
+    "status": "completed",
+    "figma": [
+      "gradient-1/vertical",
+      "gradient-1/horizontal",
+      "gradient-1/diagonal",
+      "gradient-2",
+      "gradient-3",
+      "gradient-4",
+      "gradient-5"
+    ],
+    "implementation": [
+      "packages/tokens/src/figma.gradients.json",
+      "packages/tokens/src/figma.gradients.test.ts",
+      "scripts/build-figma-tokens.mjs",
+      "packages/tokens/src/generated/figma.css",
+      "packages/tokens/src/generated/figma.resolved.json",
+      "ads.config.json",
+      "docs/page-composition.md"
+    ],
+    "remaining": "None for gradient style token mapping. Figma style keys and paint stops inspected; npm run check passed (280 tests), ADS audit passed. Published Button/Card variants are unchanged."
+  },
+  "policy": "Use cached inventory; inspect only tracked incomplete items. Update this file after each implementation.",
+  "techCompanySiteRefresh20261214": {
+    "status": "in_progress",
+    "figma": [
+      "26:2093",
+      "28:2019",
+      "28:2211",
+      "28:2338",
+      "28:2470"
+    ],
+    "implementation": [
+      "../tech-company-prototype/src/main.tsx",
+      "../tech-company-prototype/src/site.css"
+    ],
+    "remaining": "Four Figma page frames and section wrappers unclipped; published gradient-2 applied to CTA bands and corresponding code token imported. Prototype build and ADS audit passed. Heading/description grouping, full desktop/mobile visual QA, and photography slots remain to be reviewed."
+  }
 }
