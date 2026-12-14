@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "docs/figma-component-inventory.json (cached; no Figma fetch)",
-  "next": null,
+  "next": "Upload",
   "migrationGuideLink": {
     "status": "completed",
     "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md", "../ads-implementation-guideline/guides/migrating-existing-ui.md"],
@@ -43,6 +43,7 @@
     "remaining": "None for documentation. git diff --check passed and commit f01216c was pushed to the guide repository's main branch."
   },
   "components": {
+    "Upload": {"status": "in_progress", "figma": ["5747:166", "5747:138", "5747:147", "5747:156"], "cache": null, "implementation": [], "remaining": "Figma source has Default, Hover, Uploaded variants and review instances. Figma-only deliverable verified visually. Code implementation, ads.config.json selector, Code Connect, and publication remain pending; do not use in consuming products yet."},
     "Dialog": {
       "status": "completed",
       "figma": ["2322:1675", "2322:2002"],
@@ -177,5 +178,8 @@
   "tableComposition20261211": {"status": "completed", "figma": ["2992:2895", "2988:2508", "2987:2505", "2989:2553", "2990:2669"], "implementation": ["AGENTS.md", "packages/ai/references/table-composition.md", "packages/ai/references/composition.md", "packages/css/src/components/table.css", "packages/ui-web/src/components/TableCell/TableCell.tsx", "packages/ui-web/src/components/TableHeaderCell/TableHeaderCell.tsx", "ads.config.json", "packages/ui-web/src/components/Table/Table.test.tsx"], "remaining": "None. Header and row action columns share 140px right alignment; body cells use existing Tag colors and variants; localized action header, truncation titles, and cell selection guidance verified with npm run check (278 tests) and ADS audit."},
   "figmaTagsTableValue20261211": {"status": "completed", "figma": ["2768:2266", "2779:2953", "2989:344"], "implementation": ["packages/ai/references/tag-usage.md", "packages/ai/references/table-composition.md", "packages/ai/references/composition.md", "packages/css/src/components/table.css", "docs/component-coverage.md"], "remaining": "None. Soft/Solid Figma descriptions transferred to composition guidance. Tag dimensions and variables verified against existing code; no token or Tag component change required. Table value now fills its cell and ellipsizes, matching Figma. Verified with npm run check and ADS audit."},
   "figmaKpi20261211": {"status": "completed", "figma": ["5423:3401", "5423:3357", "5423:3402"], "implementation": ["packages/ui-web/src/components/CardKpi/CardKpi.tsx", "packages/ui-web/src/components/CardKpi/CardKpi.test.tsx", "code-connect/CardKpi.figma.ts", "ads.config.json", "packages/ai/references/composition.md", "packages/ai/references/recipes/dashboard.md", "docs/component-coverage.md"], "remaining": "None in code. Metric trend is a single increase/decrease/none value; Multiple defaults to three and supports extra supplied metrics. Figma source still exposes independent Show Increase/Show Decrease toggles that can both be enabled; Code Connect maps that invalid combination to none. npm run check (279 tests), AI example validation and ADS audit passed."},
+  "figmaPageLayoutQA20261214": {"status": "completed", "implementation": ["../ads-implementation-guideline/guides/common-rules.md", "../ads-implementation-guideline/guides/page-composition.md"], "remaining": "None for guide. Figma wrapper clipping and heading-description Auto Layout spacing checks documented; existing Figma files are not modified."},
+  "websiteGradientGuidance20261214": {"status": "completed", "figma": ["ADS published Color Styles: gradient-2", "gradient-3", "gradient-4", "gradient-5"], "implementation": ["../ads-implementation-guideline/guides/common-rules.md", "../ads-implementation-guideline/guides/page-composition.md"], "remaining": "Guide updated for Figma style use and code parity. Gradient export/mapping in ADS code is not implemented; existing ADS components unchanged."},
+  "gradientStyles20261214": {"status": "completed", "figma": ["gradient-1/vertical", "gradient-1/horizontal", "gradient-1/diagonal", "gradient-2", "gradient-3", "gradient-4", "gradient-5"], "implementation": ["packages/tokens/src/figma.gradients.json", "packages/tokens/src/figma.gradients.test.ts", "scripts/build-figma-tokens.mjs", "packages/tokens/src/generated/figma.css", "packages/tokens/src/generated/figma.resolved.json", "ads.config.json", "docs/page-composition.md"], "remaining": "None for gradient style token mapping. Figma style keys and paint stops inspected; npm run check passed (280 tests), ADS audit passed. Published Button/Card variants are unchanged."},
   "policy": "Use cached inventory; inspect only tracked incomplete items. Update this file after each implementation."
 }
