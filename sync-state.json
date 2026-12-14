@@ -2,6 +2,7 @@
   "version": 1,
   "source": "docs/figma-component-inventory.json (cached; no Figma fetch)",
   "next": "Upload",
+  "testDesktopWebsiteDesign": {"status": "completed", "figmaNodes": {"page": "65:2618", "home": "67:2415", "heroPhoto": "68:2635"}, "remaining": "Desktop pass verified in Figma: nine ADS headers, hero image fill, three distinct card images and contact destinations, three CTA reading surfaces. Final Home render inspected."},
   "migrationGuideLink": {
     "status": "completed",
     "implementation": ["../ads-implementation-guideline/README.md", "../ads-implementation-guideline/prompts/add-to-existing-project.md", "../ads-implementation-guideline/prompts/migrate-ui-batch.md", "../ads-implementation-guideline/guides/migrating-existing-ui.md"],
