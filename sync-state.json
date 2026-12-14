@@ -582,5 +582,17 @@
       "../tech-company-prototype/src/site.css"
     ],
     "remaining": "Four Figma page frames and section wrappers unclipped; published gradient-2 applied to CTA bands and corresponding code token imported. Prototype build and ADS audit passed. Heading/description grouping, full desktop/mobile visual QA, and photography slots remain to be reviewed."
+  },
+  "navigationNaming20261214": {
+    "status": "completed",
+    "source": "Navigation page 2334:3742",
+    "figmaNodes": {
+      "Desktop/Navigation/Top": "2334:5664",
+      "MobileWeb/Navigation/Top": "2517:555",
+      "MobileWeb/Footer": "2517:647",
+      "MobileApp/Navigation/TopBar": "5640:2574",
+      "MobileApp/Navigation/BottomBar": "5641:4124"
+    },
+    "remaining": "Naming and selection guidance verified. Native app implementation coverage not assessed."
   }
 }
