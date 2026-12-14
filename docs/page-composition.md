@@ -32,7 +32,9 @@ when the ADS version changes.
 | Outbound link card | `CardExternalLink` |
 | FAQ | `Accordion` |
 | Labels and filters | `Tag`, `Chip`, `ChipGroup` |
-| Navigation / footer | `NavigationGroup`, `NavigationItem`, `Footer` |
+| Website header | Use the full `Desktop/Navigation/Top` or `MobileWeb/Navigation/Top` instance (`TopNavigation` in React). `Navigation-Item` is a link and navigation groups represent expanded menus. |
+| Website footer | `Desktop/Footer` or `MobileWeb/Footer` (`Footer` in React) |
+| Native mobile app bars | `MobileApp/Navigation/TopBar` and `MobileApp/Navigation/BottomBar`. Verify platform implementation coverage before coding. |
 | Page heading area | `PageHeader`; text via `Text` |
 
 Rules:
