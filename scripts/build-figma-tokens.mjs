@@ -9,6 +9,7 @@ const jsonPath = resolve(root, "packages/tokens/src/generated/figma.resolved.jso
 const checkOnly = process.argv.includes("--check");
 
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+const gradientManifest = JSON.parse(await readFile(resolve(root, "packages/tokens/src/figma.gradients.json"), "utf8"));
 const allVariables = [...manifest.variables, ...(manifest.dependencies ?? [])];
 const variablesById = new Map(allVariables.map((variable) => [variable.id, variable]));
 const collectionsById = new Map(
@@ -141,10 +142,27 @@ const darkVariables = allVariables.filter((variable) => {
   return collection.modes.some((mode) => mode.name === "Dark");
 });
 
+const gradientNames = new Set();
+const gradientDeclarations = gradientManifest.styles.map((style) => {
+  const name = `--ads-gradient-${slug(style.name)}`;
+  if (gradientNames.has(name) || cssNames.has(name)) throw new Error(`Duplicate gradient token ${name}`);
+  gradientNames.add(name);
+  if (!style.figmaStyleKey || !["to right", "to bottom", "to bottom right"].includes(style.direction) || style.stops.length < 2) {
+    throw new Error(`Invalid Figma gradient style ${style.name}`);
+  }
+  for (const stop of style.stops) {
+    if (stop.position < 0 || stop.position > 1 || !/^(#[0-9a-f]{6}|var\(--ads-[a-z0-9-]+\))$/.test(stop.color)) {
+      throw new Error(`Invalid gradient stop in ${style.name}`);
+    }
+  }
+  return `  ${name}: linear-gradient(${style.direction}, ${style.stops.map((stop) => `${stop.color} ${stop.position * 100}%`).join(", ")});`;
+}).join("\n");
+
 const css = `/* Generated from ADS Figma variables. Do not edit manually. */
 :root,
 [data-ads-theme="light"] {
 ${declarations("Light", defaultVariables)}
+${gradientDeclarations}
 }
 
 [data-ads-theme="dark"] {
@@ -156,6 +174,7 @@ const resolved = {
   schemaVersion: 1,
   source: manifest.source,
   collections: manifest.collections,
+  gradientStyles: gradientManifest.styles.map((style) => ({ ...style, cssName: `--ads-gradient-${slug(style.name)}` })),
   tokens: allVariables.map((variable) => {
     const collection = collectionsById.get(variable.variableCollectionId);
     return {

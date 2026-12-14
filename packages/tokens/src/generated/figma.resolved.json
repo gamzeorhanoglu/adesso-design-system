@@ -68,6 +68,120 @@
       "defaultModeId": "2021:2"
     }
   ],
+  "gradientStyles": [
+    {
+      "name": "gradient-1/vertical",
+      "figmaStyleKey": "6858f6624e098f89107df4c231a2b2b6a646ce7a",
+      "direction": "to bottom",
+      "stops": [
+        {
+          "position": 0,
+          "color": "#28dcaa"
+        },
+        {
+          "position": 1,
+          "color": "#0062b2"
+        }
+      ],
+      "cssName": "--ads-gradient-gradient-1-vertical"
+    },
+    {
+      "name": "gradient-1/horizontal",
+      "figmaStyleKey": "c330bec946d7104a85c392f62caaf1a0d6983001",
+      "direction": "to right",
+      "stops": [
+        {
+          "position": 0,
+          "color": "#28dcaa"
+        },
+        {
+          "position": 1,
+          "color": "#0062b2"
+        }
+      ],
+      "cssName": "--ads-gradient-gradient-1-horizontal"
+    },
+    {
+      "name": "gradient-1/diagonal",
+      "figmaStyleKey": "33e42e0fdaedb58a36759e096fd0401427d24490",
+      "direction": "to bottom right",
+      "stops": [
+        {
+          "position": 0,
+          "color": "#28dcaa"
+        },
+        {
+          "position": 1,
+          "color": "#0062b2"
+        }
+      ],
+      "cssName": "--ads-gradient-gradient-1-diagonal"
+    },
+    {
+      "name": "gradient-2",
+      "figmaStyleKey": "63036366bcc388852ca36757e97f34575c5349e9",
+      "direction": "to right",
+      "stops": [
+        {
+          "position": 0,
+          "color": "var(--ads-color-color-background-accent-inverse)"
+        },
+        {
+          "position": 1,
+          "color": "#0062b2"
+        }
+      ],
+      "cssName": "--ads-gradient-gradient-2"
+    },
+    {
+      "name": "gradient-3",
+      "figmaStyleKey": "985fe235441ed53a5d5f2d93df41212c8076f0c2",
+      "direction": "to right",
+      "stops": [
+        {
+          "position": 0,
+          "color": "#f8a4d1"
+        },
+        {
+          "position": 1,
+          "color": "#006ec7"
+        }
+      ],
+      "cssName": "--ads-gradient-gradient-3"
+    },
+    {
+      "name": "gradient-4",
+      "figmaStyleKey": "3047c5cf45dbffb294ac68e5855b9c3fe317f82f",
+      "direction": "to right",
+      "stops": [
+        {
+          "position": 0,
+          "color": "#8ace51"
+        },
+        {
+          "position": 1,
+          "color": "#006ec7"
+        }
+      ],
+      "cssName": "--ads-gradient-gradient-4"
+    },
+    {
+      "name": "gradient-5",
+      "figmaStyleKey": "f19b02506c723c7c45b6cd4aaa1a146c169ce468",
+      "direction": "to right",
+      "stops": [
+        {
+          "position": 0,
+          "color": "#ff9868"
+        },
+        {
+          "position": 1,
+          "color": "#006ec7"
+        }
+      ],
+      "cssName": "--ads-gradient-gradient-5"
+    }
+  ],
   "tokens": [
     {
       "id": "VariableID:5466:10",

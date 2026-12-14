@@ -93,6 +93,7 @@
       "manifest": "packages/tokens/src/figma.tokens.json",
       "generatedCss": "packages/tokens/src/generated/figma.css",
       "resolvedJson": "packages/tokens/src/generated/figma.resolved.json",
+      "gradientStyles": "packages/tokens/src/figma.gradients.json",
       "localVariableCount": 900,
       "dependencyCount": 7,
       "collections": {

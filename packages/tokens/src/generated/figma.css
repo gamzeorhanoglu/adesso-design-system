@@ -908,6 +908,13 @@
   --layout-space-md: var(--ads-primitives-size-24);
   --layout-space-sm: var(--ads-primitives-size-16);
   --layout-space-xs: var(--ads-primitives-size-12);
+  --ads-gradient-gradient-1-vertical: linear-gradient(to bottom, #28dcaa 0%, #0062b2 100%);
+  --ads-gradient-gradient-1-horizontal: linear-gradient(to right, #28dcaa 0%, #0062b2 100%);
+  --ads-gradient-gradient-1-diagonal: linear-gradient(to bottom right, #28dcaa 0%, #0062b2 100%);
+  --ads-gradient-gradient-2: linear-gradient(to right, var(--ads-color-color-background-accent-inverse) 0%, #0062b2 100%);
+  --ads-gradient-gradient-3: linear-gradient(to right, #f8a4d1 0%, #006ec7 100%);
+  --ads-gradient-gradient-4: linear-gradient(to right, #8ace51 0%, #006ec7 100%);
+  --ads-gradient-gradient-5: linear-gradient(to right, #ff9868 0%, #006ec7 100%);
 }
 
 [data-ads-theme="dark"] {
