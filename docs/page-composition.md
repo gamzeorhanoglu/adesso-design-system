@@ -83,6 +83,20 @@ Unless the brief says otherwise, a landing or marketing page must include:
 
 If the brief mentions a carousel, gallery, or slider, building it is required.
 
+## ADS gradient fill styles
+
+ADS Figma Color Styles `gradient-1/vertical`, `gradient-1/horizontal`,
+`gradient-1/diagonal`, and `gradient-2` through `gradient-5` are mapped in
+`packages/tokens/src/figma.gradients.json`. The generated CSS exposes
+`--ads-gradient-gradient-1-vertical`, `--ads-gradient-gradient-1-horizontal`,
+`--ads-gradient-gradient-1-diagonal`, and `--ads-gradient-gradient-2` through
+`--ads-gradient-gradient-5`. Use them as `background-image: var(--ads-gradient-…);`
+on a product composition such as a hero or closing CTA band. Check text contrast
+across the entire fill. `gradient-2` starts from the theme-aware ADS inverse
+accent variable. Do not override the fill of a published Button or Card variant
+or present these as `Section.surface` options; that component still exposes
+neutral surfaces only. In Figma, bind the corresponding published fill style.
+
 ## 3. Section rhythm
 
 - Alternate surface tones so that no two adjacent sections share the same
