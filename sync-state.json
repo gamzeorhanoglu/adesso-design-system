@@ -1,6 +1,7 @@
 {
   "version": 1,
   "source": "docs/figma-component-inventory.json (cached; no Figma fetch)",
+  "employeeDeviceMarketplace": {"status": "in_progress", "figma": {"page": "85:1719", "desktop": "86:3533", "mobile": "86:4994"}, "implementation": ["../calisan-portali/src", "../calisan-portali/calisan-portali.html"], "remaining": "16 Figma frames and 68 connections. Production build, ADS audit and desktop/mobile DOM flows for both devices passed. Browser viewport QA pending: local server and local file preview blocked."},
   "next": "Upload",
   "testDesktopWebsiteDesign": {"status": "completed", "figmaNodes": {"page": "65:2618", "home": "67:2415", "heroPhoto": "68:2635"}, "remaining": "Desktop pass verified in Figma: nine ADS headers, hero image fill, three distinct card images and contact destinations, three CTA reading surfaces. Final Home render inspected."},
   "migrationGuideLink": {
