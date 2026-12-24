@@ -7,13 +7,23 @@ const instance = figma.selectedInstance;
 const state = instance.getEnum("State", { default: "default", empty: "empty" }) ?? "default";
 const showFooter = instance.getBoolean("Show Footer");
 
+const header = instance.findConnectedInstance("ads-table-header")?.executeTemplate().example;
+const rows = instance.findConnectedInstances((node) => node.codeConnectId() === "ads-table-row");
+const empty = instance.findConnectedInstance("ads-table-empty")?.executeTemplate().example;
+const footer = instance.findConnectedInstance("ads-table-footer")?.executeTemplate().example;
+
 export default {
   example: figma.code`<Table aria-label="Records">
-  <TableHeader />
-  ${state === "empty" ? "<TableEmpty />" : "<TableRow />"}
-  ${showFooter ? "<TableFooter />" : ""}
+  ${header}
+  ${state === "empty" ? empty : rows[0]?.executeTemplate().example}
+  ${state === "default" ? rows[1]?.executeTemplate().example : ""}
+  ${state === "default" ? rows[2]?.executeTemplate().example : ""}
+  ${state === "default" ? rows[3]?.executeTemplate().example : ""}
+  ${state === "default" ? rows[4]?.executeTemplate().example : ""}
+  ${state === "default" ? rows[5]?.executeTemplate().example : ""}
+  ${showFooter ? footer : ""}
 </Table>`,
-  imports: ['import { Table, TableEmpty, TableFooter, TableHeader, TableRow } from "@ads/ui-web"'],
+  imports: ['import { Table } from "@ads/ui-web"'],
   id: "ads-table",
   metadata: {
     nestable: true,

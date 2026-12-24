@@ -19,14 +19,16 @@ const showText = instance.getBoolean("Show Text");
 const showIcon = instance.getBoolean("Show Icon");
 const showArrow = instance.getBoolean("Show Arrow");
 const showBadge = instance.getBoolean("Show Badge");
-const icons = instance.findConnectedInstances((node) => node.name.startsWith("icon/"));
-const icon = icons[0]?.executeTemplate().example;
+const iconSwap = instance.getInstanceSwap("Icon");
+const icon = showIcon && iconSwap?.type === "INSTANCE" && iconSwap.hasCodeConnect()
+  ? iconSwap.executeTemplate().example
+  : undefined;
 
 export default {
   example: figma.code`<SidebarItem
   href="#"
   theme="${theme}"
-  ${showText ? "" : figma.code`showText={false}`}
+  ${showText ? "" : figma.code`showText={false} aria-label="${label}"`}
   ${showIcon ? "" : figma.code`showIcon={false}`}
   ${showArrow ? "showArrow" : ""}
   ${showBadge ? figma.code`badge="Lorem Ipsum"` : ""}

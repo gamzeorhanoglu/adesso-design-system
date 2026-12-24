@@ -10,19 +10,34 @@ const showNotifications = instance.getBoolean("Show Notifications");
 const showSettings = instance.getBoolean("Show Settings");
 const showAvatar = instance.getBoolean("Show Avatar");
 
+const breadcrumb = instance.findInstance("Breadcrumb");
+const breadcrumbCode = showBreadcrumb && breadcrumb.type === "INSTANCE" && breadcrumb.hasCodeConnect()
+  ? breadcrumb.executeTemplate().example
+  : undefined;
+const avatar = instance.findInstance("User Avatar");
+const avatarCode = showAvatar && avatar.type === "INSTANCE" && avatar.hasCodeConnect()
+  ? avatar.executeTemplate().example
+  : undefined;
+const initials = instance.findText("Initials");
+
 export default {
   example: figma.code`<PageHeader
   title="${title}"
-  ${showBreadcrumb ? "breadcrumb={<Breadcrumb aria-label=\"Page hierarchy\">{/* BreadcrumbItems */}</Breadcrumb>}" : ""}
+  ${breadcrumbCode ? figma.code`breadcrumb={${breadcrumbCode}}` : ""}
   actions={
     <>
-      ${showNotifications ? '<Button variant="icon-only" size="small" aria-label="Notifications"><BellIcon size="sm" showBadge /></Button>' : ""}
+      ${showNotifications ? '<Button variant="icon-only" size="small" aria-label="Notifications"><BellIcon size="sm" /></Button>' : ""}
       ${showSettings ? '<Button variant="icon-only" size="small" aria-label="Settings"><SettingsIcon size="sm" /></Button>' : ""}
-      ${showAvatar ? '<Avatar initials="AB" aria-label="User avatar" />' : ""}
+      ${avatarCode ?? (showAvatar && initials.type === "TEXT"
+        ? figma.code`<Avatar initials="${initials.textContent}" aria-label="User avatar" />`
+        : "")}
     </>
   }
 />`,
-  imports: ['import { Avatar, Breadcrumb, Button, PageHeader } from "@ads/ui-web"'],
+  imports: [
+    'import { Avatar, Button, PageHeader } from "@ads/ui-web"',
+    'import { BellIcon, SettingsIcon } from "@ads/icons"'
+  ],
   id: "ads-page-header",
   metadata: { nestable: false, props: {} }
 };

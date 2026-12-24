@@ -3,6 +3,59 @@
   "source": "docs/figma-component-inventory.json (cached; no Figma fetch)",
   "employeeDeviceMarketplace": {"status": "in_progress", "figma": {"page": "85:1719", "desktop": "86:3533", "mobile": "86:4994"}, "implementation": ["../calisan-portali/src", "../calisan-portali/calisan-portali.html"], "remaining": "16 Figma frames and 68 connections. Production build, ADS audit and desktop/mobile DOM flows for both devices passed. Browser viewport QA pending: local server and local file preview blocked."},
   "next": "Upload",
+  "webAppCodeConnect": {
+    "status": "completed",
+    "label": "React",
+    "figma": {
+      "PageHeader": [
+        "5701:25"
+      ],
+      "Sidebar": [
+        "5301:998",
+        "5301:815",
+        "5301:2928"
+      ],
+      "Stepper": [
+        "2751:579",
+        "2747:1616",
+        "2751:917",
+        "2747:1570"
+      ],
+      "Table": [
+        "2992:2895",
+        "2988:2508",
+        "2987:2505",
+        "2990:2669",
+        "2989:2553",
+        "2991:218",
+        "2996:3110"
+      ]
+    },
+    "cache": "docs/figma-component-inventory.json",
+    "implementation": [
+      "ads.config.json",
+      "packages/ai/catalog/figma.json"
+    ],
+    "codeConnect": [
+      "code-connect/DesktopStep.figma.ts",
+      "code-connect/MobileStep.figma.ts",
+      "code-connect/PageHeader.figma.ts",
+      "code-connect/Sidebar.figma.ts",
+      "code-connect/SidebarItem.figma.ts",
+      "code-connect/SidebarProfile.figma.ts",
+      "code-connect/Stepper.figma.ts",
+      "code-connect/StepperConnector.figma.ts",
+      "code-connect/Table.figma.ts",
+      "code-connect/TableCell.figma.ts",
+      "code-connect/TableEmpty.figma.ts",
+      "code-connect/TableFooter.figma.ts",
+      "code-connect/TableHeader.figma.ts",
+      "code-connect/TableHeaderCell.figma.ts",
+      "code-connect/TableRow.figma.ts"
+    ],
+    "verification": "15 React mappings confirmed through Figma Code Connect readback across 56 components and variants, matching component names and GitHub main TSX sources. Figma suggestions returned no missing mappings within the four families. All 15 local templates parsed and matched the current Figma properties.",
+    "remaining": "Figma reports hasTemplate=false for all 56 mapped nodes. The CLI requires FIGMA_ACCESS_TOKEN to publish Dev Mode examples. Other nested component families are outside this sync."
+  },
   "webAppComponentSizing": {
     "status": "completed",
     "figma": {
@@ -30,7 +83,7 @@
       "code-connect/PageHeader.figma.ts",
       "docs/component-coverage.md"
     ],
-    "remaining": "Chrome at 1300/1410: 220 px sidebar, 1080/1190 px header. At 850/990: 64 px sidebar, 786/926 px header. Toggle retained focus. Sidebar items 40 px, icons 16 px. Header title heading/xs, 4 px gap, 78 px total with one line and breadcrumb. At all four widths and 390 px: Checkbox and RadioButton 20 px, step markers 48/32 px, table header, row and footer 48 px, header cell 40 px. Local Code Connect templates checked. Figma MCP returned Checkbox and RadioButton mappings. Remote PageHeader, Sidebar, Table and Stepper publication is unverified."
+    "remaining": "Chrome at 1300/1410: 220 px sidebar, 1080/1190 px header. At 850/990: 64 px sidebar, 786/926 px header. Toggle retained focus. Sidebar items 40 px, icons 16 px. Header title heading/xs, 4 px gap, 78 px total with one line and breadcrumb. At all four widths and 390 px: Checkbox and RadioButton 20 px, step markers 48/32 px, table header, row and footer 48 px, header cell 40 px. Local Code Connect templates checked. Figma MCP returned Checkbox and RadioButton mappings. React source mappings verified in webAppCodeConnect."
   },
   "webAppHeaderLayoutGuidance": {
     "status": "completed",
@@ -436,7 +489,7 @@
       "codeConnect": [
         "code-connect/PageHeader.figma.ts"
       ],
-      "remaining": "Figma component 5701:25 (Breadcrumb + title left, actions right; 12/16 padding, bottom border, heading-xs title) implemented as PageHeader with title, titleAs, breadcrumb and actions slots composed from ADS Text, Breadcrumb, Button icon-only and Avatar. Verified with npm run ai:build and full npm run check (276 tests). Code Connect template not yet published (npm run code-connect:publish); template property names (Title, Show Breadcrumb/Notifications/Settings/Avatar) follow the Figma design context and should be confirmed on publish."
+      "remaining": "Figma component 5701:25 (Breadcrumb + title left, actions right; 12/16 padding, bottom border, heading-xs title) implemented as PageHeader with title, titleAs, breadcrumb and actions slots composed from ADS Text, Breadcrumb, Button icon-only and Avatar. Verified with npm run ai:build and full npm run check (276 tests). Source mapping verified in webAppCodeConnect. Title and visibility properties match the current Figma definitions."
     },
     "inventoryPending": {
       "status": "completed",

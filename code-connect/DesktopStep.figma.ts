@@ -9,7 +9,6 @@ const state = instance.getEnum("State", {
   active: "active",
   completed: "completed",
   "completed-active": "completed-active",
-  disabled: "disabled",
 }) ?? "default";
 const showTitle = instance.getBoolean("Show Title");
 const numberLayer = instance.findText("Page Number");

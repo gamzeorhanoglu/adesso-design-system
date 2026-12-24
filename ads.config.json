@@ -554,9 +554,7 @@
         "componentNodeId": "2988:2508",
         "code": "packages/ui-web/src/components/TableHeader/TableHeader.tsx",
         "codeConnect": "code-connect/TableHeader.figma.ts",
-        "properties": {
-          "Selectable": "boolean"
-        },
+        "properties": {},
         "primitives": ["Checkbox", "TableHeaderCell"]
       },
       "tableHeaderCell": {
@@ -578,8 +576,10 @@
         "types": ["value", "person", "identity", "status", "tag", "actions", "checkbox"],
         "properties": {
           "Type": ["value", "person", "identity", "status", "tag", "actions", "checkbox"],
-          "Tag Color": "tagColor (existing ADS Tag color)",
-          "Tag Variant": "tagVariant (existing ADS Tag variant)"
+          "Value": "string",
+          "Name": "string",
+          "Supporting text": "string",
+          "Show Avatar": "boolean"
         },
         "primitives": ["Avatar", "Button", "Checkbox", "Tag"]
       },
@@ -590,7 +590,7 @@
         "states": ["default", "hover", "selected", "disabled"],
         "properties": {
           "State": ["default", "hover", "selected", "disabled"],
-          "Selectable": "boolean"
+          "Show Selection": "boolean"
         },
         "primitives": ["TableCell"]
       },

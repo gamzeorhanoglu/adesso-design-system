@@ -6,7 +6,6 @@ import figma from "figma";
 const instance = figma.selectedInstance;
 const theme = instance.getEnum("Theme", { light: "light", dark: "dark" }) ?? "light";
 const state = instance.getEnum("State", {
-  Default: "open",
   open: "open",
   closed: "closed",
 }) ?? "open";

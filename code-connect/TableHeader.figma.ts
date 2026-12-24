@@ -4,13 +4,20 @@
 import figma from "figma";
 
 const instance = figma.selectedInstance;
-const selectable = instance.getBoolean("Selectable");
+const cells = instance.findConnectedInstances(
+  (node) => node.codeConnectId() === "ads-table-header-cell"
+);
 
 export default {
-  example: figma.code`<TableHeader ${selectable ? "" : "selectable={false}"}>
-  <TableHeaderCell label="Column label" />
+  example: figma.code`<TableHeader>
+  ${cells[0]?.executeTemplate().example}
+  ${cells[1]?.executeTemplate().example}
+  ${cells[2]?.executeTemplate().example}
+  ${cells[3]?.executeTemplate().example}
+  ${cells[4]?.executeTemplate().example}
+  ${cells[5]?.executeTemplate().example}
 </TableHeader>`,
-  imports: ['import { TableHeader, TableHeaderCell } from "@ads/ui-web"'],
+  imports: ['import { TableHeader } from "@ads/ui-web"'],
   id: "ads-table-header",
   metadata: {
     nestable: true,
