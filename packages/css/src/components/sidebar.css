@@ -1,7 +1,10 @@
 .ads-sidebar {
   box-sizing: border-box;
   width: 240px;
-  height: 1113px;
+  height: 100vh;
+  height: 100dvh;
+  flex-shrink: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -31,15 +34,19 @@
 }
 
 .ads-sidebar-top {
+  min-height: 0;
+  overflow-y: auto;
   gap: var(--ads-layout-space-lg);
 }
 
 .ads-sidebar-bottom {
+  flex-shrink: 0;
   gap: var(--layout-space-2xs);
 }
 
 .ads-sidebar-logo {
   box-sizing: border-box;
+  flex-shrink: 0;
   height: 48px;
   display: flex;
   align-items: center;

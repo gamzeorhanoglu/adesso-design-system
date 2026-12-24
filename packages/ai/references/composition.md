@@ -6,10 +6,13 @@ components. Values refer to props in `<ai>/catalog/layout.md`.
 ## Page skeleton
 
 - Marketing/content pages: `TopNavigation` → `Section`s → `Footer`.
-- Application pages: `Sidebar` beside `Section as="main"` (in `Stack direction="horizontal" gap="xs" align="stretch"`); the main area stacks its own `Section`s.
+- Application pages: use the [dashboard shell](recipes/dashboard.md). Place the
+  full-height `Sidebar` flush against the flexible main column. Start that column
+  with a full-width `PageHeader` aligned to the top of the Sidebar. Apply
+  `Section` spacing and `Container` width limits only below the header.
 - Responsive switches use `useBreakpoint()` (catalog → Hooks), never CSS:
-  - `mobile` (< 768): render `TopNavigation device="mobile"` above the main
-    `Section` instead of the `Sidebar`; pass `device` to every component and
+  - `mobile` (< 768): replace the Sidebar with `TopNavigation device="mobile"`
+    above the main column. Pass `device` to every component and
     `Container` that has a `device` prop.
   - `tablet` (768–1199): keep the `Sidebar` with `defaultOpen={isDesktop}` so it
     starts collapsed.

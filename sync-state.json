@@ -3,6 +3,32 @@
   "source": "docs/figma-component-inventory.json (cached; no Figma fetch)",
   "employeeDeviceMarketplace": {"status": "in_progress", "figma": {"page": "85:1719", "desktop": "86:3533", "mobile": "86:4994"}, "implementation": ["../calisan-portali/src", "../calisan-portali/calisan-portali.html"], "remaining": "16 Figma frames and 68 connections. Production build, ADS audit and desktop/mobile DOM flows for both devices passed. Browser viewport QA pending: local server and local file preview blocked."},
   "next": "Upload",
+  "webAppHeaderLayoutGuidance": {
+    "status": "completed",
+    "figmaNodes": {
+      "Sidebar": "5301:998",
+      "PageHeader": "5701:25"
+    },
+    "implementation": [
+      "../AGENTS.md",
+      "../.agents/skills/adeso-design-system/references/page-composition.md",
+      "packages/ai/references/composition.md",
+      "packages/ai/references/recipes/dashboard.md",
+      "../ads.config.json",
+      "packages/css/src/components/sidebar.css",
+      "packages/css/src/components/page-header.css",
+      "scripts/build-static-navigation.mjs",
+      "scripts/navigation-example.tsx",
+      "../dist/components/navigation.html",
+      "../dist/components/navigation.css",
+      "../dist/components/navigation.js",
+      "../dist/components/navigation-example.css",
+      "../dist/docs/docs.js",
+      "../dist/docs/docs.css",
+      "../README.md"
+    ],
+    "remaining": "None for static Sidebar and PageHeader. Verified config against Code Connect, CSS against package sources and both components in the docs preview. Chrome resize 1300×780 and 1410×1060: 240px sidebar, header 1060 and 1170px. At 990×420 and 850×320: 64px sidebar, header 926 and 786px. Sidebar matched viewport at 240–1280px height. Menu scroll, footer visibility, toggle and keyboard focus verified. 7 component tests passed. ADS audit passed on 21 files with two existing docs icon grid warnings."
+  },
   "webAppSurfaceGuidance": {
     "status": "completed",
     "implementation": [
