@@ -41,7 +41,7 @@ export function Step({
     >
       <span className="ads-step-marker" aria-hidden="true">
         {completed ? (
-          <CheckIcon size={device === "desktop" ? "xl" : "md"} />
+          <CheckIcon size={device === "desktop" ? "lg" : "md"} />
         ) : (
           <span className="ads-step-number">{number}</span>
         )}

@@ -1,6 +1,6 @@
 .ads-sidebar {
   box-sizing: border-box;
-  width: 240px;
+  width: 220px;
   height: 100vh;
   height: 100dvh;
   flex-shrink: 0;
@@ -8,7 +8,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: var(--ads-layout-space-lg) var(--layout-space-sm) var(--layout-space-sm);
+  padding: var(--layout-space-md) var(--layout-space-sm) var(--layout-space-sm);
   border: var(--ads-layout-layout-stroke-weight-sm) solid
     var(--ads-component-color-sidebar-border-light-default);
   background: var(--ads-component-color-sidebar-background-light-default);
@@ -36,12 +36,12 @@
 .ads-sidebar-top {
   min-height: 0;
   overflow-y: auto;
-  gap: var(--ads-layout-space-lg);
+  gap: var(--layout-space-md);
 }
 
 .ads-sidebar-bottom {
   flex-shrink: 0;
-  gap: var(--layout-space-2xs);
+  gap: var(--ads-layout-space-3xs);
 }
 
 .ads-sidebar-logo {
@@ -71,19 +71,19 @@
 .ads-sidebar-item {
   box-sizing: border-box;
   width: 208px;
-  height: 52px;
+  height: var(--ads-primitives-size-40);
   display: flex;
   flex: 0 0 auto;
   align-items: center;
   gap: var(--layout-space-2xs);
-  padding: var(--layout-space-sm) var(--layout-space-2xs);
+  padding: var(--layout-space-xs) var(--layout-space-2xs);
   overflow: hidden;
   color: var(--ads-component-color-sidebar-text-light-default);
   background: transparent;
-  font-family: var(--ads-typography-text-label-md-standard-font);
-  font-size: var(--ads-typography-text-label-md-standard-size);
-  font-weight: var(--ads-typography-text-label-md-standard-weight);
-  letter-spacing: var(--ads-typography-text-label-md-standard-letter-spacing);
+  font-family: var(--ads-typography-text-body-sm-regular-font);
+  font-size: var(--ads-typography-text-body-sm-regular-size);
+  font-weight: var(--ads-typography-text-body-sm-regular-weight);
+  letter-spacing: var(--ads-typography-text-body-sm-regular-letter-spacing);
   /* Figma's 100% line height is unitless; the generated token currently serializes as 1px. */
   line-height: 1;
   text-decoration: none;
@@ -99,18 +99,24 @@
   display: flex;
   flex: 1 1 auto;
   align-items: center;
-  gap: var(--layout-space-xs);
+  gap: var(--layout-space-2xs);
 }
 
 .ads-sidebar-item-icon,
 .ads-sidebar-item-arrow {
-  width: var(--ads-size-icon-sm);
-  height: var(--ads-size-icon-sm);
+  width: var(--ads-size-icon-xs);
+  height: var(--ads-size-icon-xs);
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   color: var(--ads-component-color-sidebar-icon-light-default);
+}
+
+.ads-sidebar-item-icon .ads-icon,
+.ads-sidebar-item-icon .ads-icon > svg {
+  width: 100%;
+  height: 100%;
 }
 
 .ads-sidebar-item-label {
@@ -229,7 +235,7 @@
   height: 48px;
   display: flex;
   align-items: center;
-  gap: var(--layout-space-xs);
+  gap: var(--layout-space-2xs);
   padding: var(--layout-space-2xs) var(--ads-layout-space-3xs);
   overflow: hidden;
 }
@@ -242,7 +248,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--ads-layout-layout-stroke-weight-lg);
+  gap: var(--ads-layout-space-none);
 }
 
 .ads-sidebar-profile-name,

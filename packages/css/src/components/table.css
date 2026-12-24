@@ -18,8 +18,8 @@
   align-items: center;
   gap: var(--layout-space-2xs);
   width: 100%;
-  height: 56px;
-  padding: var(--layout-space-2xs) var(--layout-space-sm);
+  height: var(--ads-layout-layout-scale-lg);
+  padding: 0 var(--layout-space-sm);
   background: var(--ads-color-table-background-secondary);
 }
 
@@ -30,7 +30,7 @@
   align-items: center;
   gap: var(--layout-space-2xs);
   min-width: 0;
-  height: 40px;
+  height: var(--ads-primitives-size-40);
   padding: var(--layout-space-2xs) var(--layout-space-xs);
   color: var(--ads-component-color-table-text-default);
   font-family: var(--ads-typography-text-body-sm-medium-font);
@@ -75,7 +75,7 @@
   align-items: center;
   gap: var(--layout-space-2xs);
   width: 100%;
-  height: 64px;
+  height: var(--ads-layout-layout-scale-lg);
   padding: 0 var(--layout-space-sm);
   background: var(--ads-component-color-table-background-default);
   border-bottom: var(--ads-layout-layout-stroke-weight-sm) solid var(--ads-component-color-table-border-default);
@@ -110,6 +110,10 @@
   font-size: var(--ads-typography-text-body-sm-regular-size);
   font-weight: 400;
   line-height: 1.2;
+}
+
+.ads-table-cell:is(.type-person, .type-identity) {
+  padding-block: var(--ads-layout-space-3xs);
 }
 
 .ads-table-cell.type-checkbox {
@@ -167,8 +171,8 @@
   justify-content: space-between;
   gap: var(--layout-space-sm);
   width: 100%;
-  height: 64px;
-  padding: var(--layout-space-xs) var(--layout-space-sm);
+  height: var(--ads-layout-layout-scale-lg);
+  padding: var(--layout-space-2xs) var(--layout-space-sm);
   color: var(--ads-component-color-table-text-default);
   font-family: var(--ads-typography-text-body-sm-regular-font);
   font-size: var(--ads-typography-text-body-sm-regular-size);

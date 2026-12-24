@@ -429,7 +429,7 @@ _composes: Button_
 - `title?`: `string` = `"Lorem ipsum dolor sit amet"`
 
 ### PageHeader
-Page context bar: breadcrumb and title on the left, page-wide actions on the right.
+Web App Navigation page header: breadcrumb and title on the left, page-wide actions on the right.
 _composes: Text, Breadcrumb, Button, Avatar_
 - `actions?`: `ReactNode` — Trailing slot for page-wide actions (icon-only Buttons, Avatar).
 - `breadcrumb?`: `ReactNode` — Hierarchy slot, normally an ADS `Breadcrumb`.

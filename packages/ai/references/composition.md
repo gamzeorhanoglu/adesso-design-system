@@ -8,7 +8,8 @@ components. Values refer to props in `<ai>/catalog/layout.md`.
 - Marketing/content pages: `TopNavigation` → `Section`s → `Footer`.
 - Application pages: use the [dashboard shell](recipes/dashboard.md). Place the
   full-height `Sidebar` flush against the flexible main column. Start that column
-  with a full-width `PageHeader` aligned to the top of the Sidebar. Apply
+  with a full-width `PageHeader` from Web App Navigation aligned to the top of
+  the Sidebar. Apply
   `Section` spacing and `Container` width limits only below the header.
 - Responsive switches use `useBreakpoint()` (catalog → Hooks), never CSS:
   - `mobile` (< 768): replace the Sidebar with `TopNavigation device="mobile"`

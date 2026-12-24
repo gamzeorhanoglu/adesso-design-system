@@ -12,7 +12,7 @@ describe("PageHeader", () => {
     expect(screen.getByRole("banner")).toHaveClass("ads-page-header");
     expect(screen.getByRole("heading", { level: 1, name: "Account Management" })).toHaveClass(
       "ads-text",
-      "variant-heading-sm"
+      "variant-heading-xs"
     );
   });
 

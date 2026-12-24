@@ -10,9 +10,9 @@ import { Sidebar } from "../packages/ui-web/src/components/Sidebar/Sidebar";
 const { sidebar, pageHeader } = require("../../ads.config.json").figma.mappings;
 
 const items = [
-  { id: "home", label: "Home", href: "../index.html", icon: <HomeIcon size="sm" /> },
+  { id: "home", label: "Home", href: "../index.html", icon: <HomeIcon size="xs" /> },
   { id: "accounts", label: "Accounts", href: "#accounts", active: true },
-  { id: "settings", label: "Settings", href: "#settings", icon: <SettingsIcon size="sm" /> },
+  { id: "settings", label: "Settings", href: "#settings", icon: <SettingsIcon size="xs" /> },
 ];
 
 function renderSidebar(open: boolean) {
@@ -40,8 +40,8 @@ export const header = renderToStaticMarkup(
     }
     actions={
       <>
-        <Button variant="icon-only" aria-label="Notifications"><BellIcon size="md" /></Button>
-        <Button variant="icon-only" aria-label="Settings"><SettingsIcon size="md" /></Button>
+        <Button variant="icon-only" size="small" aria-label="Notifications"><BellIcon size="sm" /></Button>
+        <Button variant="icon-only" size="small" aria-label="Settings"><SettingsIcon size="sm" /></Button>
         <Avatar initials="JD" aria-label="John Doe" />
       </>
     }

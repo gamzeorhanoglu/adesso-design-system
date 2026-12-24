@@ -16,6 +16,7 @@ describe("Stepper", () => {
     const items = screen.getAllByRole("listitem");
 
     expect(items[0]).toHaveAttribute("data-state", "completed");
+    expect(items[0]?.querySelector('[data-icon="CheckIcon"]')).toHaveAttribute("data-size", "lg");
     expect(items[1]).toHaveAttribute("data-state", "active");
     expect(items[2]).toHaveAttribute("data-state", "default");
     expect(items[3]).toHaveAttribute("data-state", "disabled");

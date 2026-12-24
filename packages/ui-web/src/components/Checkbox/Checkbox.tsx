@@ -45,10 +45,10 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
       />
       <span className="ads-selection-control" aria-hidden="true">
         <span className="ads-selection-mark ads-checkbox-check">
-          <CheckIcon size="sm" />
+          <CheckIcon size="xs" />
         </span>
         <span className="ads-selection-mark ads-checkbox-minus">
-          <MinusIcon size="sm" />
+          <MinusIcon size="xs" />
         </span>
       </span>
     </label>

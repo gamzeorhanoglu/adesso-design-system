@@ -44,7 +44,7 @@ const defaultItems: readonly SidebarNavigationItem[] = Array.from(
     id: `sidebar-item-${index + 1}`,
     label: "Lorem Ipsum",
     href: `#sidebar-item-${index + 1}`,
-    icon: <LayersIcon size="sm" />,
+    icon: <LayersIcon size="xs" />,
   }),
 );
 

@@ -6,13 +6,13 @@ taramasıdır. İki `--` sayfası dosya ayıracıdır ve ürün komponenti içer
 ## Özet
 
 - 343 component seti
-- 38 standalone component
-- 2.324 varyant veya standalone öğe
+- 39 standalone component
+- 2.325 varyant veya standalone öğe
 - 281 icon seti kodda hazır: 280 ADS ikonu + 10 varyantlı `Flag` component seti
 - İkonlar dışında 63 component seti
 - Kod kapsamındaki non-icon set: 63 (önceki kapsam + layout primitive'leri `Section`, `Container`, `Stack`, `Grid`, `GridItem`, `Text`, `Card-Content`, `Card-ExternalLink`, `Card-KPI`, `Card-News&Blog`, `Notification/List`, `Notification/Message`, `Messages`, `Logo Tile` ve Table ailesi: `Table`, `Table/Cell`, `Table/Empty`, `Table/Footer`, `Table/Header Cell`, `Table/Row`)
 - Eksik non-icon set: 0
-- Kod kapsamındaki standalone component: 31 (önceki kapsam + `tabgroup/primary`, `tabgroup/secondary`, `Card-Stats`, `notificationgroup`, `Desktop/Carousel`, `Mobile/Carousel`, `Logo Asset / Akbank`, `Partner Logo Grid/6` ve Table `Header`)
+- Kod kapsamındaki standalone component: 32 (önceki kapsam + `tabgroup/primary`, `tabgroup/secondary`, `Card-Stats`, `notificationgroup`, `Desktop/Carousel`, `Mobile/Carousel`, `Logo Asset / Akbank`, `Partner Logo Grid/6`, Table `Header` ve `Page Header`)
 
 Button ailesindeki altı ayrı Figma seti tek `Button` React API'sine karşılık
 gelir. Input, Search ve TextArea form kontrolleri hazırdır.
@@ -42,7 +42,7 @@ gelir. Input, Search ve TextArea form kontrolleri hazırdır.
 | Partner Logo Grid | 1 | 2 | 4 | 3 | 0 |
 | Progress Bar | 1 | 0 | 15 | 1 | 0 |
 | Selection | 2 | 2 | 16 | 4 | 0 |
-| Sidebar | 3 | 0 | 18 | 3 | 0 |
+| ↪ Web App Navigation | 3 | 1 | 19 | 4 | 0 |
 | Stepper | 3 | 1 | 14 | 4 | 0 |
 | Switch | 3 | 1 | 16 | 4 | 0 |
 | Tab | 2 | 2 | 26 | 4 | 0 |
@@ -118,6 +118,15 @@ Grids are responsive through `layout/breakpoint/tablet` (768) and
 columns, while 12-column grids keep their spans. `useBreakpoint()` exposes the same breakpoints to pages for
 structural switches (e.g. Sidebar ↔ mobile TopNavigation) without CSS. The Stack set shows each
 Align/Justify/Wrap value once on the horizontal md stack instead of the full matrix.
+
+The Web App Navigation page (`5277:516`) groups Page Header (`5701:25`) with
+Sidebar. PageHeader uses heading/xs, a 4 px breadcrumb gap and 12 px vertical
+padding. The open and closed Sidebar widths are 220 and 64 px. Sidebar items fill the
+available width and are 40 px tall with 16 px icons. Checkbox and RadioButton
+use 20 px controls. Step markers are 48 px on desktop and 32 px on mobile.
+
+Table headers, rows, cells and footers are 48 px tall. Header cells are 40 px
+tall and centered within the header.
 
 The Table page is implemented as a composition family: `Table` (container),
 `TableHeader` + `TableHeaderCell` (sort default/ascending/descending/actions via

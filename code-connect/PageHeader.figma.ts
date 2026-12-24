@@ -16,8 +16,8 @@ export default {
   ${showBreadcrumb ? "breadcrumb={<Breadcrumb aria-label=\"Page hierarchy\">{/* BreadcrumbItems */}</Breadcrumb>}" : ""}
   actions={
     <>
-      ${showNotifications ? '<Button variant="icon-only" aria-label="Notifications"><BellIcon showBadge /></Button>' : ""}
-      ${showSettings ? '<Button variant="icon-only" aria-label="Settings"><SettingsIcon /></Button>' : ""}
+      ${showNotifications ? '<Button variant="icon-only" size="small" aria-label="Notifications"><BellIcon size="sm" showBadge /></Button>' : ""}
+      ${showSettings ? '<Button variant="icon-only" size="small" aria-label="Settings"><SettingsIcon size="sm" /></Button>' : ""}
       ${showAvatar ? '<Avatar initials="AB" aria-label="User avatar" />' : ""}
     </>
   }

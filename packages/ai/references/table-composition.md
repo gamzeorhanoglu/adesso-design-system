@@ -4,6 +4,9 @@ Read this before building a table with the ADS Table family. Use the published
 `Table`, `TableHeader`, `TableHeaderCell`, `TableRow`, `TableCell`, `TableFooter`,
 and `TableEmpty` primitives. Do not build a parallel table from local controls.
 
+Keep the header, rows and footer at 48 px. Use the 20 px ADS Checkbox in the
+48 px selection column.
+
 ## Plan the columns
 
 1. List the actual fields and actions in the source data. Give each field one

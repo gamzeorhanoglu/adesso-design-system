@@ -39,9 +39,9 @@ describe("Checkbox", () => {
     expect(container.querySelector(".ads-checkbox")).toHaveAttribute("data-error", "true");
   });
 
-  it("uses canonical ADS check and minus icons", () => {
+  it("fits the 16px check and minus icons inside the 20px control", () => {
     const { container } = render(<Checkbox aria-label="Item" />);
-    expect(container.querySelector('[data-icon="CheckIcon"]')).toBeInTheDocument();
-    expect(container.querySelector('[data-icon="MinusIcon"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-icon="CheckIcon"]')).toHaveAttribute("data-size", "xs");
+    expect(container.querySelector('[data-icon="MinusIcon"]')).toHaveAttribute("data-size", "xs");
   });
 });

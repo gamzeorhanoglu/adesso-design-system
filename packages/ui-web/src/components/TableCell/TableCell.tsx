@@ -102,13 +102,13 @@ export function TableCell({
       {type === "actions" ? (
         <>
           <Button aria-label={editLabel} onClick={onEdit} size="small" variant="icon-only">
-            <EditIcon size="sm" />
+            <EditIcon size="xs" />
           </Button>
           <Button aria-label={viewLabel} onClick={onView} size="small" variant="icon-only">
-            <EyeIcon size="sm" />
+            <EyeIcon size="xs" />
           </Button>
           <Button aria-label={deleteLabel} onClick={onDelete} size="small" variant="icon-only">
-            <TrashIcon size="sm" />
+            <TrashIcon size="xs" />
           </Button>
         </>
       ) : null}

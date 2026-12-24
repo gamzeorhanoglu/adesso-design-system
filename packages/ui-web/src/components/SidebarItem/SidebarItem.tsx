@@ -64,7 +64,7 @@ export function SidebarItem({
       <span className="ads-sidebar-item-content">
         {showIcon ? (
           <span className="ads-sidebar-item-icon" aria-hidden="true">
-            {icon ?? <LayersIcon size="sm" />}
+            {icon ?? <LayersIcon size="xs" />}
           </span>
         ) : null}
         {showText ? <span className="ads-sidebar-item-label">{children}</span> : null}
@@ -76,7 +76,7 @@ export function SidebarItem({
       ) : null}
       {showText && showArrow ? (
         <span className="ads-sidebar-item-arrow" aria-hidden="true">
-          <ChevronDownIcon size="sm" />
+          <ChevronDownIcon size="xs" />
         </span>
       ) : null}
     </a>

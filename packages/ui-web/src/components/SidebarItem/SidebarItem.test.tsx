@@ -22,6 +22,7 @@ describe("SidebarItem", () => {
     expect(item).toHaveAttribute("href", "#reports");
     expect(item).toHaveAttribute("data-theme", "dark");
     expect(container.querySelector('[data-icon="StarIcon"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-icon="ChevronDownIcon"]')).toHaveAttribute("data-size", "xs");
     expect(container.querySelector(".ads-tag")).toHaveClass(
       "variant-solid",
       "color-red",

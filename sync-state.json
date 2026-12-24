@@ -3,6 +3,35 @@
   "source": "docs/figma-component-inventory.json (cached; no Figma fetch)",
   "employeeDeviceMarketplace": {"status": "in_progress", "figma": {"page": "85:1719", "desktop": "86:3533", "mobile": "86:4994"}, "implementation": ["../calisan-portali/src", "../calisan-portali/calisan-portali.html"], "remaining": "16 Figma frames and 68 connections. Production build, ADS audit and desktop/mobile DOM flows for both devices passed. Browser viewport QA pending: local server and local file preview blocked."},
   "next": "Upload",
+  "webAppComponentSizing": {
+    "status": "completed",
+    "figma": {
+      "webAppNavigation": ["5277:516", "5301:998", "5301:815", "5301:2928", "5701:25"],
+      "selection": ["239:1178", "239:1050", "244:1236", "244:1325"],
+      "stepper": ["2747:1616", "2751:917", "2747:1570", "2751:579"],
+      "table": ["2992:2895", "2988:2508", "2987:2505", "2990:2669", "2989:2553", "2991:218"]
+    },
+    "cache": "docs/figma-component-inventory.json",
+    "implementation": [
+      "ads.config.json",
+      "scripts/navigation-example.tsx",
+      "packages/css/src/components/sidebar.css",
+      "packages/css/src/components/page-header.css",
+      "packages/css/src/components/selection.css",
+      "packages/css/src/components/stepper.css",
+      "packages/css/src/components/table.css",
+      "packages/ui-web/src/components/SidebarItem/SidebarItem.tsx",
+      "packages/ui-web/src/components/Sidebar/Sidebar.tsx",
+      "packages/ui-web/src/components/PageHeader/PageHeader.tsx",
+      "packages/ui-web/src/components/Checkbox/Checkbox.tsx",
+      "packages/ui-web/src/components/Step/Step.tsx",
+      "packages/ui-web/src/components/TableCell/TableCell.tsx",
+      "packages/ui-web/src/components/TableHeaderCell/TableHeaderCell.tsx",
+      "code-connect/PageHeader.figma.ts",
+      "docs/component-coverage.md"
+    ],
+    "remaining": "Chrome at 1300/1410: 220 px sidebar, 1080/1190 px header. At 850/990: 64 px sidebar, 786/926 px header. Toggle retained focus. Sidebar items 40 px, icons 16 px. Header title heading/xs, 4 px gap, 78 px total with one line and breadcrumb. At all four widths and 390 px: Checkbox and RadioButton 20 px, step markers 48/32 px, table header, row and footer 48 px, header cell 40 px. Local Code Connect templates checked. Figma MCP returned Checkbox and RadioButton mappings. Remote PageHeader, Sidebar, Table and Stepper publication is unverified."
+  },
   "webAppHeaderLayoutGuidance": {
     "status": "completed",
     "figmaNodes": {
@@ -395,7 +424,7 @@
     "Page-Header": {
       "status": "completed",
       "figma": [
-        "5696:2859",
+        "5277:516",
         "5701:25",
         "5701:66"
       ],
@@ -407,7 +436,7 @@
       "codeConnect": [
         "code-connect/PageHeader.figma.ts"
       ],
-      "remaining": "Figma component 5701:25 (Breadcrumb + title left, actions right; 12/16 padding, bottom border, heading-sm title) implemented as PageHeader with title, titleAs, breadcrumb and actions slots composed from ADS Text, Breadcrumb, Button icon-only and Avatar. Verified with npm run ai:build and full npm run check (276 tests). Code Connect template not yet published (npm run code-connect:publish); template property names (Title, Show Breadcrumb/Notifications/Settings/Avatar) follow the Figma design context and should be confirmed on publish."
+      "remaining": "Figma component 5701:25 (Breadcrumb + title left, actions right; 12/16 padding, bottom border, heading-xs title) implemented as PageHeader with title, titleAs, breadcrumb and actions slots composed from ADS Text, Breadcrumb, Button icon-only and Avatar. Verified with npm run ai:build and full npm run check (276 tests). Code Connect template not yet published (npm run code-connect:publish); template property names (Title, Show Breadcrumb/Notifications/Settings/Avatar) follow the Figma design context and should be confirmed on publish."
     },
     "inventoryPending": {
       "status": "completed",

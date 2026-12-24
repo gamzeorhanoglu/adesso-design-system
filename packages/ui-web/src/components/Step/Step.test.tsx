@@ -13,8 +13,11 @@ describe("Step", () => {
       expect(step).toHaveAttribute("data-state", state);
       expect(screen.getByText("Details")).toBeInTheDocument();
       const checkIcon = container.querySelector('[data-icon="CheckIcon"]');
-      if (state.startsWith("completed")) expect(checkIcon).toBeInTheDocument();
-      else expect(checkIcon).not.toBeInTheDocument();
+      if (state.startsWith("completed")) {
+        expect(checkIcon).toHaveAttribute("data-size", "lg");
+      } else {
+        expect(checkIcon).not.toBeInTheDocument();
+      }
     },
   );
 

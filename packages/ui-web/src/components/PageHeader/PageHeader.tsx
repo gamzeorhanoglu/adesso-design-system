@@ -14,7 +14,7 @@ export interface PageHeaderProps extends Omit<HTMLAttributes<HTMLElement>, "titl
   actions?: ReactNode;
 }
 
-/** Page context bar: breadcrumb and title on the left, page-wide actions on the right. */
+/** Web App Navigation page header: breadcrumb and title on the left, page-wide actions on the right. */
 export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(function PageHeader(
   { actions, breadcrumb, className, title, titleAs = "h1", ...props },
   ref
@@ -26,7 +26,7 @@ export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(function Page
       <div className="ads-page-header-main">
         <div className="ads-page-header-title-block">
           {breadcrumb}
-          <Text as={titleAs} variant="heading-sm" className="ads-page-header-title">
+          <Text as={titleAs} variant="heading-xs" className="ads-page-header-title">
             {title}
           </Text>
         </div>

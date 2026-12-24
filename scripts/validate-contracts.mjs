@@ -310,15 +310,17 @@ if (!buttonTemplate.includes("figma.code") || buttonTemplate.includes("figma.con
 }
 if (
   parsedComponentInventory.summary?.componentSetCount !== 343 ||
-  parsedComponentInventory.summary?.standaloneComponentCount !== 38 ||
+  parsedComponentInventory.summary?.standaloneComponentCount !== 39 ||
   parsedComponentInventory.summary?.implementedIconSetCount !== 281 ||
-  parsedComponentInventory.summary?.implementedStandaloneComponentCount !== 31 ||
+  parsedComponentInventory.summary?.implementedStandaloneComponentCount !== 32 ||
   parsedComponentInventory.summary?.implementedNonIconSetCount !== 63 ||
   parsedComponentInventory.summary?.missingNonIconSetCount !== 0
 ) {
   errors.push("Figma component inventory counts are incomplete or stale.");
 }
 if (
+  parsedConfig.figma.inventory?.standaloneComponentCount !== parsedComponentInventory.summary?.standaloneComponentCount ||
+  parsedConfig.figma.inventory?.implementedStandaloneComponentCount !== parsedComponentInventory.summary?.implementedStandaloneComponentCount ||
   parsedConfig.figma.inventory?.componentSetCount !== 343 ||
   parsedConfig.figma.inventory?.implementedIconSetCount !== 281 ||
   parsedConfig.figma.inventory?.implementedNonIconSetCount !== 63 ||
