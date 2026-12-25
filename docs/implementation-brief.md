@@ -23,7 +23,7 @@ Bölümleri okuma sırasıyla aşağıdaki tabloya yaz. Çok bölümlü ekranlar
 |---|---|---|---|---|
 | [Bölüm adı ve kullanıcı ihtiyacı] | [Başlık, veri, eylem ve hedef] | [Sütun, hizalama, yüzey rolü] | [Doğrulanmış instance veya ürün kompozisyonu] | [Neyin sarıldığı, taşındığı veya gizlendiği] |
 
-Sayfa türüne göre kompozisyon seç. Tanıtım sayfasında görselli hero, kanıt, medya bölümü ve kapanış eylemi için proje kompozisyon rehberini uygula. Dashboard’da Page Header, özet ve detay sırasını kullanıcının kararına göre kur. Formda alanları görev sırasına göre grupla. Mevcut ekranın migrasyonunda ürün içeriğini, logosunu ve akışını koru, karşılığı olan parçaları ADS instance’larıyla değiştir.
+Sayfa türüne göre kompozisyon seç. Tanıtım sayfasında görselli hero, kanıt, medya bölümü ve kapanış eylemi için proje kompozisyon rehberini uygula. Dashboard ve portallarda masaüstünde (≥ 1200 px) Sidebar ve Page Header birlikte zorunludur. Tablet ve mobilde (< 1200 px) yalnızca Web App Mobile Header kullan. Özeti ve detayları kullanıcının kararına göre sırala. Formda alanları görev sırasına göre grupla. Mevcut ekranın migrasyonunda ürün içeriğini, logosunu ve akışını koru, karşılığı olan parçaları ADS instance’larıyla değiştir.
 
 ## 4. Yerleşimi ölçülebilir biçimde tarif et
 

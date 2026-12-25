@@ -6,18 +6,14 @@ components. Values refer to props in `<ai>/catalog/layout.md`.
 ## Page skeleton
 
 - Marketing/content pages: `TopNavigation` → `Section`s → `Footer`.
-- Application pages: use the [dashboard shell](recipes/dashboard.md). Place the
-  full-height `Sidebar` flush against the flexible main column. Start that column
-  with a full-width `PageHeader` from Web App Navigation aligned to the top of
-  the Sidebar. Apply
-  `Section` spacing and `Container` width limits only below the header.
-- Responsive switches use `useBreakpoint()` (catalog → Hooks), never CSS:
-  - `mobile` (< 768): replace the Sidebar with `TopNavigation device="mobile"`
-    above the main column. Pass `device` to every component and
-    `Container` that has a `device` prop.
-  - `tablet` (768–1199): keep the `Sidebar` with `defaultOpen={isDesktop}` so it
-    starts collapsed.
-  - `desktop` (≥ 1200): full layout.
+- Web applications: use the [dashboard shell](recipes/dashboard.md) and
+  `useBreakpoint()` for navigation. Pass `device` to components that support it.
+  - Desktop (≥ 1200 px): require a full-height `Sidebar` (initially open) and
+    a full-width `PageHeader` at the top of the flexible main column. Align
+    their top edges with no gap. Apply content spacing below the header.
+  - Tablet (768–1199 px) and mobile (< 768 px): use only the Web App Mobile Header
+    (`5768:1022`) above content. Omit Sidebar and PageHeader. If the published
+    mapping is missing, record the gap under `Blocked` and request approval.
 - Every `Section` holds one `Container`; pick `size` by page type:
   `narrow` forms, settings and reading · `default` marketing and detail pages ·
   `wide` dashboards and tables · `full` only for edge-to-edge media (`Carousel`).

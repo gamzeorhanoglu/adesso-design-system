@@ -19,7 +19,7 @@ Each rule: what, why, source. `user` rules come from a design decision and alway
 
 ## Defaults (`default`; replace by a `user` rule when told otherwise)
 
-- **H-3 Page header.** Left: breadcrumb → `h1` → one-line context. Right: actions, one primary.
+- **H-3 Page header (desktop only in web applications).** Left: breadcrumb → `h1` → one-line context. Right: actions, one primary.
 - **H-4 Proximity.** Related controls sit close (`gap="sm"`), groups further apart (`md`/`lg`).
   Never give unrelated groups the same gap as related items.
 - **H-5 Reading order.** Summary (what needs attention) → filters → data. Top-left is read first:

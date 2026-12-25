@@ -3,13 +3,13 @@
 App shell, container `wide`, compact density. `const { device, isMobile, isDesktop } = useBreakpoint();`
 
 ```
-Desktop/tablet: horizontal layout, no outer inset or column gap
+Desktop (≥ 1200 px): horizontal layout, no outer inset or column gap
 ├─ Sidebar items=[…] profile={…} errorItemLabel="…" defaultOpen={isDesktop} (full height)
 └─ Main column (fills remaining width)
    ├─ PageHeader title="<page>" breadcrumb={…} actions={…} (full width)
    └─ Content (light theme: background-surface canvas, background-page panels)
 
-Mobile: TopNavigation device="mobile" → PageHeader → Content
+Tablet and mobile (< 1200 px): Navigation / Web App / Mobile Header → Content
 
 Content:
    Section surface=surface spacing=md aria-label="<page> overview"
@@ -26,9 +26,11 @@ Content:
    └─ Optional secondary band: Section surface=surface → Grid columns=3 of CardContent showImage=false
 ```
 
-Keep the Sidebar and PageHeader top edges aligned. Use the published PageHeader
+On desktop, align the Sidebar and PageHeader top edges. Use the published PageHeader
 slots for Breadcrumb above the title and notification, settings and avatar
-actions on the right. Show each action once across mobile navigation and header.
+actions on the right. On tablet and mobile, omit both desktop components.
+Verify the Web App Mobile Header mapping (5768:1022) before coding.
+If missing, record the gap and request approval. Reserve TopNavigation for websites.
 Keep the profile, sign-out action and collapse control at the foot of the Sidebar.
 Set `Sidebar errorItemLabel` (it renders a sign-out style item, e.g. "Sign out").
 Content: domain metrics with units and trends (`increase`/`decrease`), table

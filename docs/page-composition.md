@@ -36,7 +36,8 @@ when the ADS version changes.
 | Website header | Use the full `Desktop/Navigation/Top` or `MobileWeb/Navigation/Top` instance (`TopNavigation` in React). `Navigation-Item` is a link and navigation groups represent expanded menus. |
 | Website footer | `Desktop/Footer` or `MobileWeb/Footer` (`Footer` in React) |
 | Native mobile app bars | `MobileApp/Navigation/TopBar` and `MobileApp/Navigation/BottomBar`. Verify platform implementation coverage before coding. |
-| Page heading area | `PageHeader`; text via `Text` |
+| Desktop web application (≥ 1200 px) | Require both `Sidebar` and `PageHeader` |
+| Tablet and mobile web application (< 1200 px) | Web App Mobile Header only (`5768:1022`). Omit Sidebar and PageHeader. Record a missing mapping before implementation. |
 
 Rules:
 
