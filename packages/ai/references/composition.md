@@ -5,20 +5,30 @@ components. Values refer to props in `<ai>/catalog/layout.md`.
 
 ## Page skeleton
 
-- Marketing/content pages: `TopNavigation` → `Section`s → `Footer`.
+Choose the navigation family by product type and never mix families.
+
+- Websites (marketing/content pages): `TopNavigation` → `Section`s → `Footer`. Below
+  1200 px use their mobile layouts: pass `device={isDesktop ? "desktop" : "mobile"}`
+  to `TopNavigation`, `NavigationGroup` and `Footer`.
 - Web applications: use the [dashboard shell](recipes/dashboard.md) and
   `useBreakpoint()` for navigation. Pass `device` to components that support it.
   - Desktop (≥ 1200 px): require a full-height `Sidebar` (initially open) and
     a full-width `PageHeader` at the top of the flexible main column. Align
     their top edges with no gap. Apply content spacing below the header.
-  - Tablet (768–1199 px) and mobile (< 768 px): use only the Web App Mobile Header
-    (`5768:1022`) above content. Omit Sidebar and PageHeader. If the published
-    mapping is missing, record the gap under `Blocked` and request approval.
+  - Tablet (768–1199 px) and mobile (< 768 px): use the Web App Mobile Header
+    (`5768:1022`) with a Mobile Drawer above content. Omit Sidebar and PageHeader.
+    Neither has a React component yet: record the gap under `Blocked` and request
+    approval. Do not substitute `TopNavigation`.
+  - `PageHeader` renders the page `h1`; do not add a second one in the content.
+- Native mobile apps: Top App Bar, plus the Bottom Navigation Bar on main screens.
+  ADS has no code for them; record the gap under `Blocked`.
 - Every `Section` holds one `Container`; pick `size` by page type:
   `narrow` forms, settings and reading · `default` marketing and detail pages ·
   `wide` dashboards and tables · `full` only for edge-to-edge media (`Carousel`).
 - Known ADS limits (record under `Blocked` when a request depends on them):
   - `Carousel` has fixed frames (desktop 1440×720, mobile 393×720).
+  - `Stack` has no zero gap: the smallest gap (`xs`) stays between `Sidebar` and
+    `PageHeader` when a page is composed from ADS primitives only.
   - Web applications only: use `CardKpi` for performance metrics at every breakpoint.
     Single (361 px) shows one metric without a divider. Place independent cards
     directly in the grid without a shared background. Use Multiple (1200 px)
@@ -82,7 +92,7 @@ Put the section action on the same row with
 
 ## Hierarchy
 
-- One `h1` (`heading-2xl` or `heading-xl`); section titles `h2`; card or group titles `h3`.
+- One `h1` (`heading-2xl` or `heading-xl`; in web applications the `PageHeader` title); section titles `h2`; card or group titles `h3`.
 - At most three text sizes per section.
 - One primary `Button` per view; pair it with at most one secondary/outline.
 - Lead with the most important information: KPIs before tables, summary before detail.

@@ -46,6 +46,6 @@ Renders text in an ADS typography role. Colour is inherited from the surrounding
 ## Hooks
 
 ### useBreakpoint
-Reports the current ADS breakpoint so pages can switch layouts (e.g. Sidebar ↔ mobile TopNavigation) without CSS.
+Reports the current ADS breakpoint so pages can switch layouts (e.g. Sidebar and PageHeader ↔ Web App Mobile Header) without CSS.
 - options: `fallback?: "desktop" | "mobile" | "tablet"` (Breakpoint used during server rendering and where `matchMedia` is unavailable.)
 - returns: `breakpoint: "desktop" | "mobile" | "tablet"`, `device: "desktop" | "mobile"` (`mobile` below `layout/breakpoint/tablet`, otherwise `desktop`.), `isMobile: boolean`, `isTablet: boolean`, `isDesktop: boolean`

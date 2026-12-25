@@ -12,7 +12,7 @@ taramasıdır. İki `--` sayfası dosya ayıracıdır ve ürün komponenti içer
 - İkonlar dışında 63 component seti
 - Kod kapsamındaki non-icon set: 63 (önceki kapsam + layout primitive'leri `Section`, `Container`, `Stack`, `Grid`, `GridItem`, `Text`, `Card-Content`, `Card-ExternalLink`, `Card-KPI`, `Card-News&Blog`, `Notification/List`, `Notification/Message`, `Messages`, `Logo Tile` ve Table ailesi: `Table`, `Table/Cell`, `Table/Empty`, `Table/Footer`, `Table/Header Cell`, `Table/Row`)
 - Eksik non-icon set: 0
-- Kod kapsamındaki standalone component: 32 (önceki kapsam + `tabgroup/primary`, `tabgroup/secondary`, `Card-Stats`, `notificationgroup`, `Desktop/Carousel`, `Mobile/Carousel`, `Logo Asset / Akbank`, `Partner Logo Grid/6`, Table `Header` ve `Page Header`)
+- Kod kapsamındaki standalone component: 32 (önceki kapsam + `tabgroup/primary`, `tabgroup/secondary`, `Card-Stats`, `notificationgroup`, `Desktop/Carousel`, `Mobile/Carousel`, `Logo Asset / Akbank`, `Partner Logo Grid/6`, Table `Header` ve `Navigation / Web App / Page Header`)
 
 Button ailesindeki altı ayrı Figma seti tek `Button` React API'sine karşılık
 gelir. Input, Search ve TextArea form kontrolleri hazırdır.
@@ -55,7 +55,7 @@ gelir. Input, Search ve TextArea form kontrolleri hazırdır.
 
 ### 0. Hazır kapsam
 
-`Destructive-Button`, `Ghost-Button`, `IconOnly-Button`, `Outline-Button`, `Primary-Button`, `Secondary-Button`, `buttongroup/icon+button`, `buttongroup/stack_horizontal`, `buttongroup/stack_vertical`, `flag`, `Accordion`, `Input`, `Input/Search`, `Input/TextArea`, `DropdownList`, `Dropdown`, `Language`, `Calendar`, `Calendar-Item`, `DatePicker`, `Desktop/Dialog`, `Mobile/Dialog`, `Chips-Filter`, `chipsgroup/filter`, `Breadcrumb`, `Breadcrumb-Item`, `Carousel Control`, `Dots`, `Navigation-Item`, `logo/original`, `logo/white`, `favicon/original`, `favicon/white`, `Desktop/Footer`, `MobileWeb/Footer`, `Desktop/navigationgroup/top_open`, `Desktop/Navigation/Top`, `MobileWeb/Navigation/Top`, `Checkbox`, `RadioButton`, `ListItem`, `selectiongroup/label`, `selectiongroup/listing`, `Desktop/Switch Button`, `Mobile/Switch Button`, `switchgroup/label`, `Avatar`, `Tags/Soft`, `Tags/Solid`, `Tooltip`, `ProgressBar`, `Sidebar`, `Sidebar-Item`, `Sidebar-Item/Profile`, `DektoConnector`, `Desktop/Steps`, `Mobile/Steps`, `Stepper`, `Primary Tab`, `Secondary Tab`, `tabgroup/primary`, `tabgroup/secondary`
+`Destructive-Button`, `Ghost-Button`, `IconOnly-Button`, `Outline-Button`, `Primary-Button`, `Secondary-Button`, `buttongroup/icon+button`, `buttongroup/stack_horizontal`, `buttongroup/stack_vertical`, `flag`, `Accordion`, `Input`, `Input/Search`, `Input/TextArea`, `DropdownList`, `Dropdown`, `Language`, `Calendar`, `Calendar-Item`, `DatePicker`, `Desktop/Dialog`, `Mobile/Dialog`, `Chips-Filter`, `chipsgroup/filter`, `Breadcrumb`, `Breadcrumb-Item`, `Carousel Control`, `Dots`, `Navigation / Website / Item`, `logo/original`, `logo/white`, `favicon/original`, `favicon/white`, `Navigation / Website / Footer / Desktop`, `Navigation / Website / Footer / Mobile`, `Navigation / Website / Desktop Menu`, `Navigation / Website / Header / Desktop`, `Navigation / Website / Header / Mobile`, `Checkbox`, `RadioButton`, `ListItem`, `selectiongroup/label`, `selectiongroup/listing`, `Desktop/Switch Button`, `Mobile/Switch Button`, `switchgroup/label`, `Avatar`, `Tags/Soft`, `Tags/Solid`, `Tooltip`, `ProgressBar`, `Sidebar`, `Sidebar-Item`, `Sidebar-Item/Profile`, `DektoConnector`, `Desktop/Steps`, `Mobile/Steps`, `Stepper`, `Primary Tab`, `Secondary Tab`, `tabgroup/primary`, `tabgroup/secondary`
 
 ### 1. Temel primitives
 
@@ -116,11 +116,17 @@ Grids are responsive through `layout/breakpoint/tablet` (768) and
 `layout/breakpoint/desktop` (1200): below tablet every grid is one column and every
 `GridItem` spans the full row; below desktop 3, 4 and 6 columns and ratios become two
 columns, while 12-column grids keep their spans. `useBreakpoint()` exposes the same breakpoints to pages for
-structural switches (e.g. Sidebar ↔ mobile TopNavigation) without CSS. The Stack set shows each
+structural switches (e.g. Sidebar and PageHeader ↔ Web App Mobile Header) without CSS. The Stack set shows each
 Align/Justify/Wrap value once on the horizontal md stack instead of the full matrix.
 
-The Web App Navigation page (`5277:516`) groups Page Header (`5701:25`) with
-Sidebar. PageHeader uses heading/xs, a 4 px breadcrumb gap and 12 px vertical
+Navigation has three families: Website (`2334:3742`), Mobile App (`5768:1086`) and
+Web App (`5277:516`). Web App Mobile Header (`5768:1022`), Top App Bar (`5640:2574`)
+and Bottom Navigation Bar (`5641:4124`) were added after the 2026-12-01 scan, are not
+in the counts above and have no React component. The Mobile Drawer has no Figma
+component either. Usage rules: `docs/page-composition.md#navigation-families`.
+
+The Web App Navigation page groups Page Header (`5701:25`) with
+Sidebar; web applications require both on desktop. PageHeader uses heading/xs, a 4 px breadcrumb gap and 12 px vertical
 padding. The open and closed Sidebar widths are 220 and 64 px. Sidebar items fill the
 available width and are 40 px tall with 16 px icons. Checkbox and RadioButton
 use 20 px controls. Step markers are 48 px on desktop and 32 px on mobile.

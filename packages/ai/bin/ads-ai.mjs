@@ -109,7 +109,7 @@ export function checkSource(path, source) {
     if (name === "Section" && !/\sas=["'](?!section)/.test(attrs) && !/aria-label(ledby)?=/.test(attrs)) {
       add(index, "section-name", "A <Section> landmark needs aria-label or aria-labelledby.");
     }
-    if (/\sas=["']h1["']/.test(attrs) || name === "h1") h1Count += 1;
+    if (/\sas=["']h1["']/.test(attrs) || name === "h1" || (name === "PageHeader" && !/\stitleAs=/.test(attrs))) h1Count += 1;
     if (placeholderDefaults[name] && !/\{\.\.\./.test(attrs)) {
       const missing = placeholderDefaults[name].filter(
         (propName) =>
@@ -389,6 +389,16 @@ export const Bad = () => (
   const badMessages = validatePage(badTree, catalog, placeholders).map((finding) => finding.message).join("\n");
   for (const expected of ["lowercase slug", "`type` must be one of", "must be one of", "not allowed", "not exported", "Icon-only Button", "`section` landmark", "exactly one h1"]) {
     if (!badMessages.includes(expected)) failures.push(`validate: bad tree did not report "${expected}"`);
+  }
+  const shellTree = (children) => ({ page: "x", type: "dashboard", tree: [{ component: "Stack", props: { direction: "horizontal" }, children: [{ component: "Sidebar", props: { items: [], errorItemLabel: "Sign out", showProfile: false } }, ...children] }] });
+  const pairMessage = (tree) => validatePage(tree, catalog, placeholders).filter((finding) => finding.severity !== "warn").map((finding) => finding.message).join("\n");
+  if (!pairMessage(shellTree([{ component: "Text", props: { as: "h1" }, children: "Orders" }])).includes("also needs a `PageHeader`")) {
+    failures.push("validate: a Sidebar without a PageHeader must be reported");
+  }
+  const pairedMessages = pairMessage(shellTree([{ component: "PageHeader", props: { title: "Orders" } }]));
+  if (pairedMessages) failures.push(`validate: Sidebar with PageHeader must pass, got ${pairedMessages}`);
+  if (!pairMessage(shellTree([{ component: "PageHeader", props: { title: "Orders" } }, { component: "Text", props: { as: "h1" }, children: "Orders" }])).includes("exactly one h1")) {
+    failures.push("validate: a second h1 beside PageHeader must be reported");
   }
   const slotTree = { page: "x", type: "other", tree: [{ component: "CardContent", props: { imageSrc: "@slot:a", imageAlt: "@slot:a.alt", other: "@slot:b" } }] };
   const resolved = resolveSlots(slotTree, { slots: [{ slot: "a", file: "m/a.jpg", alt: "A" }, { slot: "b", file: null }] }).tree[0].props;

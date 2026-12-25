@@ -3,7 +3,7 @@
 Marketing density; alternate surfaces strictly.
 
 ```
-TopNavigation device=desktop|mobile
+TopNavigation device=desktop (≥ 1200 px) | mobile (< 1200 px)
 Section surface=base spacing=xl aria-label="Introduction"   (hero)
   Container size=full → Carousel device=… count=1–4 imageSrc=<manifest> buttonLabel="<CTA>"
   — or, without imagery: Container size=default → Stack gap=md align=start:
@@ -18,5 +18,5 @@ Section surface=raised spacing=lg                           (FAQ)
   Container size=narrow → Stack gap=sm → Accordion × 4–6
 Section surface=base spacing=xl                             (closing CTA)
   Container size=narrow → Stack gap=md align=center: Text heading-xl as=h2 · Text body-lg-regular · Button primary large
-Footer device=…
+Footer device=… (same as TopNavigation)
 ```

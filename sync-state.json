@@ -720,5 +720,24 @@
       "MobileApp/Navigation/BottomBar": "5641:4124"
     },
     "remaining": "Naming and selection guidance verified. Native app implementation coverage not assessed."
+  },
+  "navigationFamilies20261225": {
+    "status": "completed",
+    "figmaNodes": {
+      "Website": "2334:3742",
+      "MobileApp": "5768:1086",
+      "WebApp": "5277:516",
+      "WebAppMobileHeader": "5768:1022"
+    },
+    "implementation": [
+      "docs/page-composition.md",
+      "docs/component-coverage.md",
+      "docs/figma-component-inventory.json",
+      "packages/ai/references",
+      "packages/ai/bin/validate-page.mjs",
+      "packages/ai/examples/orders-dashboard/page.json",
+      "../ads-implementation-guideline/guides/page-composition.md"
+    ],
+    "remaining": "Repository rules, component names, validator and example updated; npm run check passed. Figma descriptions and page texts (5301:998, 5701:25, 5768:1022, 5277:521, 5696:2864, 5768:1018) updated by the designer and verified on 2026-12-25 against the repository rules. Separate gap: Web App Mobile Header, Mobile Drawer and native app bars have no React component."
   }
 }

@@ -9,7 +9,7 @@ Desktop (≥ 1200 px): horizontal layout, no outer inset or column gap
    ├─ PageHeader title="<page>" breadcrumb={…} actions={…} (full width)
    └─ Content (light theme: background-surface canvas, background-page panels)
 
-Tablet and mobile (< 1200 px): Navigation / Web App / Mobile Header → Content
+Tablet and mobile (< 1200 px): Navigation / Web App / Mobile Header (opens a Mobile Drawer) → Content
 
 Content:
    Section surface=surface spacing=md aria-label="<page> overview"
@@ -29,8 +29,8 @@ Content:
 On desktop, align the Sidebar and PageHeader top edges. Use the published PageHeader
 slots for Breadcrumb above the title and notification, settings and avatar
 actions on the right. On tablet and mobile, omit both desktop components.
-Verify the Web App Mobile Header mapping (5768:1022) before coding.
-If missing, record the gap and request approval. Reserve TopNavigation for websites.
+The Web App Mobile Header (5768:1022) and Mobile Drawer have no React component yet:
+record the gap and request approval. Reserve TopNavigation for websites.
 Keep the profile, sign-out action and collapse control at the foot of the Sidebar.
 Set `Sidebar errorItemLabel` (it renders a sign-out style item, e.g. "Sign out").
 Content: domain metrics with units and trends (`increase`/`decrease`), table

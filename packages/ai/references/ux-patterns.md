@@ -31,8 +31,9 @@ Never invent a component; if no pattern fits, record it under `Blocked`.
 
 | Need | Pattern | ADS |
 |---|---|---|
-| app with 5+ areas | sidebar | `Sidebar`, `SidebarItem`, `SidebarProfile` |
-| marketing / few areas | top navigation | `TopNavigation`, `NavigationGroup` |
+| web application (dashboard, admin, portal), desktop | sidebar and page header, both required | `Sidebar`, `SidebarItem`, `SidebarProfile`, `PageHeader` |
+| web application below 1200 px | compact header with a drawer | Web App Mobile Header, Mobile Drawer (no React component; report the gap) |
+| website (public, marketing) | top navigation and footer | `TopNavigation`, `NavigationGroup`, `Footer` |
 | where am I | breadcrumb | `Breadcrumb` |
 | multi-step task | stepper with progress | `Stepper`, `Step` |
 | long form | sections with a heading each; `Stepper` when > 1 screen | `Stack`, `Text` |

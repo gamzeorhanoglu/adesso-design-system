@@ -33,11 +33,25 @@ when the ADS version changes.
 | Outbound link card | `CardExternalLink` |
 | FAQ | `Accordion` |
 | Labels and filters | `Tag`, `Chip`, `ChipGroup` |
-| Website header | Use the full `Desktop/Navigation/Top` or `MobileWeb/Navigation/Top` instance (`TopNavigation` in React). `Navigation-Item` is a link and navigation groups represent expanded menus. |
-| Website footer | `Desktop/Footer` or `MobileWeb/Footer` (`Footer` in React) |
-| Native mobile app bars | `MobileApp/Navigation/TopBar` and `MobileApp/Navigation/BottomBar`. Verify platform implementation coverage before coding. |
-| Desktop web application (≥ 1200 px) | Require both `Sidebar` and `PageHeader` |
-| Tablet and mobile web application (< 1200 px) | Web App Mobile Header only (`5768:1022`). Omit Sidebar and PageHeader. Record a missing mapping before implementation. |
+| Navigation | Choose one family by product type; see [Navigation families](#navigation-families) |
+
+### Navigation families
+
+Choose the family by product type, not by screen width, and never mix families.
+The names match the Figma components.
+
+| Product | Desktop (≥ 1200 px) | Tablet and mobile (< 1200 px) |
+| --- | --- | --- |
+| **Website** (public, marketing) | `Navigation / Website / Header / Desktop` + `Navigation / Website / Footer / Desktop`; expanded groups use `Navigation / Website / Desktop Menu` | `Navigation / Website / Header / Mobile` + `Navigation / Website / Mobile Menu` (Main, Detail) + `Navigation / Website / Footer / Mobile` |
+| **Web App** (dashboard, admin, portal) | `Navigation / Web App / Sidebar` **and** `Navigation / Web App / Page Header`; both are required | `Navigation / Web App / Mobile Header` with a Mobile Drawer; omit Sidebar and Page Header |
+| **Mobile App** (native) | Not applicable | `Navigation / Mobile App / Top App Bar`; main screens also use `Navigation / Mobile App / Bottom Navigation Bar` |
+
+- React: Website uses `TopNavigation`, `NavigationItem`, `NavigationGroup` and
+  `Footer`; Web App uses `Sidebar` and `PageHeader`.
+- **ADS gaps:** Web App Mobile Header (`5768:1022`), Top App Bar (`5640:2574`) and
+  Bottom Navigation Bar (`5641:4124`) have no React component. The Mobile Drawer
+  has no Figma component either. Report the gap and request approval; do not
+  substitute `TopNavigation` or a local lookalike.
 
 Rules:
 

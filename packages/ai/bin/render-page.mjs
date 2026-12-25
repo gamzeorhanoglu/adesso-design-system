@@ -73,6 +73,7 @@ export const html = renderToStaticMarkup(
 function findH1Text(nodes) {
   for (const node of nodes) {
     if (node?.component === "Text" && node.props?.as === "h1" && typeof node.children === "string") return node.children;
+    if (node?.component === "PageHeader" && (node.props?.titleAs ?? "h1") === "h1" && typeof node.props?.title === "string") return node.props.title;
     const children = Array.isArray(node?.children) ? node.children : [];
     const found = findH1Text(children.filter((child) => typeof child === "object"));
     if (found) return found;

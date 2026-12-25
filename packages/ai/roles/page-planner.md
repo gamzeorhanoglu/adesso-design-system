@@ -76,7 +76,7 @@ type: <recipe> · mode: quick|full · language: <lang>
 <per `<ai>/roles/visual-designer.md`, one line each with the layout-rule id>
 
 ## Responsive (React only)
-<tablet/mobile switches from composition.md, e.g. Sidebar → TopNavigation device="mobile">
+<tablet/mobile switches from composition.md, e.g. web application: Sidebar + PageHeader → Web App Mobile Header>
 
 ## Image slots
 - <id>: <section>/<component>.<prop> — <subject>, ratio <w:h>

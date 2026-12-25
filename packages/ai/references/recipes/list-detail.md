@@ -3,7 +3,7 @@
 Container `wide`; filters above or beside the results.
 
 ```
-TopNavigation (or the dashboard app shell)
+Web application: dashboard shell (Sidebar + PageHeader) · Website: TopNavigation … Footer
 Section surface=surface spacing=sm aria-label="Filters"
   Container size=wide
   Stack direction=horizontal justify=between align=center wrap gap=md
@@ -12,7 +12,7 @@ Section surface=surface spacing=sm aria-label="Filters"
 Section surface=base spacing=md aria-labelledby=<results heading id>
   Container size=wide
   Stack gap=md
-  ├─ Stack direction=horizontal justify=between align=end: Text heading-lg as=h1 "<Entity> (count)" · Button primary "New <entity>"
+  ├─ Stack direction=horizontal justify=between align=end: Text heading-lg "<Entity> (count)" (as=h2 under PageHeader, as=h1 on a website) · Button primary "New <entity>"
   ├─ Table: TableHeader selectable · TableRow × 8 (TableCell person/identity/status/tag/value/actions) · TableFooter type=pagination
   └─ Empty result: TableEmpty type=no-results inside Table instead of rows
 ```

@@ -20,5 +20,9 @@ Section surface=surface spacing=sm → Text body-sm-regular help/contact line
 Footer
 ```
 
+Web application: use the [dashboard shell](dashboard.md) instead of `TopNavigation`
+and `Footer`. The `PageHeader` title is the `h1`;
+omit the `Text as=h1` and Breadcrumb above the form.
+
 Every field has a real `label`, `supportingText` where the format is not obvious,
 and an example `errorMessage` only in error-state demos.

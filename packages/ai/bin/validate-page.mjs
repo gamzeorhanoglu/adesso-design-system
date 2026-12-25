@@ -72,6 +72,8 @@ export function validatePage(page, catalog, placeholderDefaults = {}) {
   let primaryButtons = 0;
   const iconNames = new Set(catalog.icons);
   let h1Count = 0;
+  let sidebarPath = null;
+  let hasPageHeader = false;
 
   const isIcon = (name) => iconNames.has(name);
 
@@ -138,6 +140,14 @@ export function validatePage(page, catalog, placeholderDefaults = {}) {
     const labelSurvivesHiding = name === "Dropdown";
     if (needsField.has(name) && !labelOf(props) && !(typeof props.label === "string" && props.label.trim() && (props.showLabel !== false || labelSurvivesHiding))) {
       add(here, `${name} needs a visible \`label\` (or \`aria-label\` when \`showLabel\` is false).`);
+    }
+    if (name === "Sidebar") sidebarPath ??= here;
+    if (name === "PageHeader") {
+      hasPageHeader = true;
+      // PageHeader renders its title as a heading (h1 unless `titleAs` says otherwise).
+      const titleLevel = Number((props.titleAs ?? "h1").slice(1));
+      headings.push({ level: titleLevel, here });
+      if (titleLevel === 1) h1Count += 1;
     }
     if (name === "Text") {
       const level = /^h([1-6])$/.exec(props.as ?? "")?.[1] ?? (String(props.variant ?? "").startsWith("heading") && !props.as ? "2" : null);
@@ -287,7 +297,8 @@ export function validatePage(page, catalog, placeholderDefaults = {}) {
     add("tree", "`tree` must be a non-empty array of nodes.");
   } else {
     page.tree.forEach((node, index) => checkNode(node, `tree[${index}]`));
-    if (h1Count !== 1) add("tree", `A page needs exactly one h1 (\`Text as="h1"\`); found ${h1Count}.`);
+    if (h1Count !== 1) add("tree", `A page needs exactly one h1 (\`Text as="h1"\` or the \`PageHeader\` title); found ${h1Count}.`);
+    if (sidebarPath && !hasPageHeader) add(sidebarPath, "A web application with a `Sidebar` also needs a `PageHeader`.");
     let previous = 0;
     for (const heading of headings) {
       if (heading.level > previous + 1) add(heading.here, `Heading level jumps from h${previous || "none"} to h${heading.level}; do not skip levels.`);

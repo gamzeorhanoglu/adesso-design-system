@@ -49,7 +49,7 @@ export interface UseBreakpointResult {
   isDesktop: boolean;
 }
 
-/** Reports the current ADS breakpoint so pages can switch layouts (e.g. Sidebar ↔ mobile TopNavigation) without CSS. */
+/** Reports the current ADS breakpoint so pages can switch layouts (e.g. Sidebar and PageHeader ↔ Web App Mobile Header) without CSS. */
 export function useBreakpoint({ fallback = "desktop" }: UseBreakpointOptions = {}): UseBreakpointResult {
   const breakpoint = useSyncExternalStore(
     subscribe,
