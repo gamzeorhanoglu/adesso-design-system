@@ -141,8 +141,10 @@ column alignment.
 states, editable title and description, and an optional ADS Secondary Button
 action.
 
-`Card-KPI` is implemented as `CardKpi` with Single for one metric and Multiple
-for grouped related metrics with dividers. A metric has exactly one optional
+Use `CardKpi` (`Card-KPI`) only in web applications such as dashboards, admin
+panels, portals, analytics and reporting tools. Pair the number with context
+and a change indicator. Single shows one metric without a divider. Multiple
+separates related metrics with dividers. A metric has exactly one optional
 `trend`: green increase, red decrease, or none. Never show both directions for
 the same value. Three related KPIs should use Multiple; larger groups must
 remain readable or split into balanced rows. Several Single cards do not need
@@ -151,8 +153,10 @@ a shared background simply to group them.
 `Card-News&Blog` is implemented as `CardNewsBlog` with blog/news types,
 default/hover states, editable date and title, and an optional category label.
 
-`Card-Stats` is implemented as `CardStats` with editable label, value and
-caption. Its width fills the parent so adjacent cards share the available space.
+Use `CardStats` (`Card-Stats`) only on websites for static figures, achievements
+and milestones on landing pages, company overviews and online annual reports.
+Explain the value with a label and optional caption. Set each card to Fill
+Container and give adjacent cards equal widths and consistent gaps.
 
 `Notification/List` is implemented as `NotificationList` with desktop/mobile
 devices, default/open/read/read-open states, optional icon, description and ghost

@@ -335,7 +335,7 @@
           "Show Decrease": "boolean"
         },
         "metricTrend": ["none", "increase", "decrease"],
-        "usage": "Choose one trend per metric. Multiple groups related KPIs with dividers; split cramped groups into balanced rows.",
+        "usage": "KPI Cards are for web applications only, including dashboards, admin panels, portals, analytics platforms, and reporting interfaces. They combine a numerical value, contextual information, and a change indicator to help users assess performance at a glance.\nThe component supports two layout variants:\nSingle: Use to highlight one metric independently, without a divider. When several Single cards appear in the same section, avoid adding a shared background solely to group them.\nMultiple: Use this variant whenever you display three related KPIs as a group. Separate the metrics with dividers. You can include more than three metrics if each remains readable. If space is limited, split them into balanced rows, such as three above and two below.\nChange indicator: Show only one direction per metric. Use the green success indicator when the value increases and the red decrease indicator when it falls. Never display both arrows on the same metric.",
         "primitives": []
       },
       "cardNewsBlog": {
@@ -361,6 +361,7 @@
           "Value": "string",
           "Caption": "string"
         },
+        "usage": "Stats Cards are for websites only. They highlight standalone figures, achievements, and milestones on landing pages, in company overview sections, and in online annual reports.\nEach card emphasizes a numerical value and uses a supporting label to explain what it represents. Stats Cards present static information. Use KPI Cards to track performance or changes over time.\nSet the width of each Stats Card to Fill Container so it adapts to the available space. When placing multiple cards side by side, give them equal widths and use consistent spacing between them.",
         "primitives": []
       },
       "notificationList": {

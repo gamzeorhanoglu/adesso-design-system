@@ -18,5 +18,5 @@ Section surface=base spacing=md aria-labelledby=<results heading id>
 ```
 
 Detail variant: `Grid ratio="8-4"` — left the selected record (`Stack` of
-`Text`+`ListItem`s or `Accordion`s), right a summary `CardStats` column and actions.
+`Text`+`ListItem`s or `Accordion`s), right a summary column of `Text` and actions.
 Opening details in place uses `Dialog`.

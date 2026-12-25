@@ -21,7 +21,8 @@ Never invent a component; if no pattern fits, record it under `Blocked`.
 |---|---|---|
 | compare, sort, scan rows | table | `Table`, `TableHeader`, `TableRow`, `TableCell` types |
 | browse visual items | card grid | `CardContent`, `CardNewsBlog` |
-| headline numbers | KPI row (3–4) | `CardKpi` (desktop), `CardStats` (fluid) |
+| static website figures | equal-width cards with consistent gaps | `CardStats` (Fill Container) |
+| web application performance | one metric or three related KPIs | `CardKpi` (Single or Multiple) |
 | long result sets | paging | `Pagination` |
 | no data yet | empty state with next action | `TableEmpty` + a primary `Button` |
 | hierarchy of detail | progressive disclosure | `Accordion` |

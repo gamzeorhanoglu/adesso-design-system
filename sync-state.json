@@ -279,7 +279,7 @@
       "codeConnect": [
         "code-connect/CardKpi.figma.ts"
       ],
-      "remaining": "Verified with npm run build and full npm run check (168 tests). ADS audit skipped by user decision: audit-ads.mjs is outside the repo and no dist/ exists."
+      "remaining": "None for description sync. Figma description matches the inventory and ads.config.json usage (web application performance metrics only). Documentation and AI references updated. npm run check passed (280 tests) and ADS component source audit passed."
     },
     "Card-News&Blog": {
       "status": "completed",
@@ -309,7 +309,7 @@
       "codeConnect": [
         "code-connect/CardStats.figma.ts"
       ],
-      "remaining": "Verified with npm run build, full npm run check (172 tests), and ADS audit on packages/ui-web/src, packages/css/src and apps/playground/src. All Cards page items are done; next is the first missing phase 4 item in the inventory."
+      "remaining": "None for description sync. Figma description matches the inventory and ads.config.json usage (static website figures only). Documentation and AI references updated. npm run check passed (280 tests) and ADS component source audit passed."
     },
     "Notification/List": {
       "status": "completed",

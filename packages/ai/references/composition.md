@@ -23,8 +23,16 @@ components. Values refer to props in `<ai>/catalog/layout.md`.
   `wide` dashboards and tables · `full` only for edge-to-edge media (`Carousel`).
 - Known ADS limits (record under `Blocked` when a request depends on them):
   - `Carousel` has fixed frames (desktop 1440×720, mobile 393×720).
-  - `CardKpi` is a fixed 361 px card: beside an open `Sidebar` use at most
-    `Grid columns={2}` on desktop; on tablet and mobile use the fluid `CardStats`.
+  - Web applications only: use `CardKpi` for performance metrics at every breakpoint.
+    Single (361 px) shows one metric without a divider. Place independent cards
+    directly in the grid without a shared background. Use Multiple (1200 px)
+    for three related metrics with dividers. Add more only if readable.
+    Split crowded groups into balanced rows (e.g. 3 + 2). Check the available
+    content width after navigation and gutters. Record a sizing gap under
+    `Blocked` if the required layout cannot fit.
+  - Websites only: use `CardStats` for static figures and milestones. Explain
+    the number with a label. Set each card to Fill Container and use equal
+    columns with consistent gaps.
   - `Table` does not reflow; on mobile show at most 2–3 columns (drop secondary
     columns with `isMobile`). For cell selection, status color mapping, and
     header/row alignment, read `references/table-composition.md` before building

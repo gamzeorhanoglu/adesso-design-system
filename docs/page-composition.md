@@ -27,7 +27,8 @@ when the ADS version changes.
 | Carousel / hero slider | `Carousel` (+ `CarouselControl`, `CarouselDot`): image, title, subtitle, optional button, `count`, controlled `selectedIndex` |
 | Image + text + action card | `CardContent` (`showImage`, `showText`, `showButton`) |
 | News / blog card | `CardNewsBlog` |
-| Number highlights | `CardStats`, `CardKpi` |
+| Static figures and milestones on websites only | `CardStats` (Fill Container, equal widths and consistent gaps) |
+| Performance metrics in web applications only | `CardKpi` (Single for one metric, Multiple for three related metrics) |
 | Partner / client logos | `PartnerLogoGrid` + `LogoTile` |
 | Outbound link card | `CardExternalLink` |
 | FAQ | `Accordion` |
