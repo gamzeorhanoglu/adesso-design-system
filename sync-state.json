@@ -1,5 +1,23 @@
 {
   "version": 1,
+  "adsPlanningContext": {
+    "status": "completed",
+    "implementation": [
+      "scripts/build-ai-catalog.mjs",
+      "packages/ai/catalog/brief",
+      "packages/ai/catalog/components",
+      "../ads-implementation-guideline/guides/common-rules.md",
+      "../ads-implementation-guideline/guides/page-composition.md",
+      "../ads-implementation-guideline/tests/planning-context.cjs"
+    ],
+    "source": [
+      "docs/implementation-brief.md",
+      "ads.config.json",
+      "packages/ai/catalog/components.json"
+    ],
+    "verification": "74 config records match. Brief sections recombine exactly. Three fixed prompt and guide replays: mean 8259.67 to 5553 o200k_base tokens (-32.77%). npm run check: 280 tests passed. Workspace dist audit: 21 files passed, two existing width reviews.",
+    "remaining": "Admin publication of both repositories. Live session usage and visual comparison of generated outputs unverified."
+  },
   "source": "docs/figma-component-inventory.json (cached; no Figma fetch)",
   "employeeDeviceMarketplace": {"status": "in_progress", "figma": {"page": "85:1719", "desktop": "86:3533", "mobile": "86:4994"}, "implementation": ["../calisan-portali/src", "../calisan-portali/calisan-portali.html"], "remaining": "16 Figma frames and 68 connections. Production build, ADS audit and desktop/mobile DOM flows for both devices passed. Browser viewport QA pending: local server and local file preview blocked."},
   "next": "Upload",

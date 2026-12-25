@@ -1,0 +1,1 @@
+{"key":"carouselDot","figma":{"componentSetNodeId":"2496:407","code":"packages/ui-web/src/components/CarouselDot/CarouselDot.tsx","codeConnect":"code-connect/CarouselDot.figma.ts","states":["default","hover","selected"]},"react":{"element":"button","props":{"selected":{"optional":true,"type":"boolean","default":"false"}}}}

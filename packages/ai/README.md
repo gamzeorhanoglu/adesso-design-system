@@ -65,3 +65,16 @@ document base (box-sizing, body margin and font). Serve the folder over HTTP to 
 
 `npm run check` in the ADS repository fails when the catalog is stale
 (`npm run ai:build`) or when `ads-ai selftest` fails.
+
+## Targeted GitHub reads
+
+At one pinned revision, use `catalog/brief/plan.md` for sections 1–7 of
+`docs/implementation-brief.md` and `catalog/brief/review.md` for mandatory
+acceptance (§8). Audits use both. Fall back to the full brief if unavailable.
+
+Read `catalog/components/Button.json` for Button, substituting the exact export
+name for other controls. `key` identifies the original `figma.components` key
+in `ads.config.json`. `figma` retains the whole mapping, `react` the UI catalog
+contract. Verify device and package exports at that revision. For a missing
+record, null export or conflict inspect the config and source and flag gaps.
+Regenerate with `npm run ai:build` and verify with `npm run ai:check`.

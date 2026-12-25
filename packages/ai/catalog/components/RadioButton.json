@@ -1,0 +1,1 @@
+{"key":"radioButton","figma":{"componentSetNodeId":"239:1050","code":"packages/ui-web/src/components/RadioButton/RadioButton.tsx","codeConnect":"code-connect/RadioButton.figma.ts"},"react":{"element":"input","props":{"aria-label":{"optional":false,"type":"string"},"error":{"optional":true,"type":"boolean","default":"false"}}}}

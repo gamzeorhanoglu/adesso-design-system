@@ -1,7 +1,7 @@
 // Generates the compact, AI-facing ADS catalog in packages/ai/catalog/ from the
 // @ads/ui-web and @ads/icons sources. Agents read these files instead of component
 // source, which keeps their context small. Run with --check to verify freshness.
-import { readFile, readdir, writeFile, mkdir } from "node:fs/promises";
+import { readFile, readdir, writeFile, mkdir, unlink } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
@@ -345,6 +345,34 @@ const outputs = new Map([
   [join(outDir, "icons.md"), iconsMd]
 ]);
 
+// Preserve the canonical brief verbatim. Planning includes all accessibility
+// criteria. Delivery adds the full acceptance and visual review checklist.
+const brief = await readFile(join(root, "docs/implementation-brief.md"), "utf8");
+const acceptance = brief.search(/^## 8\. /m);
+if (acceptance < 0) throw new Error("Missing ADS acceptance section in implementation brief");
+outputs.set(join(outDir, "brief/plan.md"), brief.slice(0, acceptance).trimEnd() + "\n");
+outputs.set(join(outDir, "brief/review.md"), brief.slice(acceptance));
+
+// Keep the original config key and all fields, including unimplemented mappings.
+// A missing export is a gap, never an invitation to synthesize a component.
+const recordDir = join(outDir, "components");
+for (const [key, figma] of Object.entries(config.figma.components)) {
+  const name = key[0].toUpperCase() + key.slice(1);
+  const record = { key, figma, react: catalogJson.components[name] ?? null };
+  outputs.set(join(recordDir, name + ".json"), JSON.stringify(record) + "\n");
+}
+
+// A removed mapping must not remain discoverable through an old raw URL.
+for (const file of await readdir(recordDir).catch(error => {
+  if (error.code === "ENOENT") return [];
+  throw error;
+})) {
+  const path = join(recordDir, file);
+  if (!file.endsWith(".json") || outputs.has(path)) continue;
+  if (checkOnly) throw new Error(`${relative(root, path)} is obsolete. Run npm run ai:build.`);
+  await unlink(path);
+}
+
 if (checkOnly) {
   for (const [path, expected] of outputs) {
     let actual = "";
@@ -357,7 +385,9 @@ if (checkOnly) {
   }
   console.log(`ADS AI catalog is current: ${entries.length} components, ${iconNames.length} icons.`);
 } else {
-  await mkdir(outDir, { recursive: true });
+  for (const directory of new Set([...outputs.keys()].map(dirname))) {
+    await mkdir(directory, { recursive: true });
+  }
   for (const [path, content] of outputs) await writeFile(path, content);
   console.log(`Generated ADS AI catalog: ${entries.length} components, ${iconNames.length} icons.`);
 }

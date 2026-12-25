@@ -1,0 +1,1 @@
+{"key":"breadcrumb","figma":{"componentNodeId":"2332:3164","code":"packages/ui-web/src/components/Breadcrumb/Breadcrumb.tsx","codeConnect":"code-connect/Breadcrumb.figma.ts","primitives":["BreadcrumbItem","ChevronRightIcon"]},"react":{"element":null,"props":{"aria-label":{"optional":true,"type":"string"},"children":{"optional":false,"type":"ReactNode"}}}}
